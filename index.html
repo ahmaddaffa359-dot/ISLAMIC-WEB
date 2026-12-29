@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Islami Harian</title>
+    <style>
+        /* Definisi Tema Hijau Islami & Putih (Liquid Glassmorphism) */
+        :root[data-theme="dark"] {
+            --bg-gradient: radial-gradient(circle at top, #064e3b, #022c22);
+            --card-bg: rgba(6, 78, 59, 0.55);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --text-color: #f0fdf4;
+            --text-muted: #86efac;
+            --accent-color: #34d399;
+            --select-bg: #064e3b;
+            --item-bg: rgba(2, 44, 34, 0.6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        :root[data-theme="light"] {
+            --bg-gradient: radial-gradient(circle at top, #ecfdf5, #d1fae5);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(5, 150, 105, 0.15);
+            --text-color: #064e3b;
+            --text-muted: #047857;
+            --accent-color: #059669;
+            --select-bg: #ffffff;
+            --item-bg: rgba(209, 250, 229, 0.5);
+            --shadow: 0 10px 30px rgba(5, 150, 105, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Siluet Masjid */
+        .mosque-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%2334d399' opacity='1' d='M0,300 L0,200 L30,200 L35,160 L45,160 L50,200 L90,200 L95,130 L110,130 L115,200 L200,200 L205,110 L230,110 L235,200 L350,200 L360,150 L370,150 L380,200 L500,200 L510,90 L550,90 L560,200 L700,200 L710,140 L725,140 L735,200 L850,200 L860,120 L885,120 L895,200 L1020,200 L1025,150 L1035,150 L1040,200 L1200,200 L1200,300 Z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: cover;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 22px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            width: 100%;
+            max-width: 520px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+            position: relative;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .theme-btn {
+            background: var(--item-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hijriah-banner {
+            background: var(--item-bg);
+            border: 1px solid var(--card-border);
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .hijriah-banner h4 {
+            margin: 0;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .hijriah-banner p {
+            margin: 2px 0 0 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* --- NAVBAR IKONIS DENGAN LABEL KECIL & LIQUID GLASS --- */
+        .tabs {
+            display: flex;
+            position: relative;
+            background: var(--item-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            padding: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 2px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .tab-icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .tab-label {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .tab-btn.active {
+            color: var(--text-color);
+        }
+
+        .tab-indicator {
+            position: absolute;
+            bottom: 4px;
+            top: 4px;
+            left: 4px;
+            width: calc(20% - 4px);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        /* --- TRANSISI SMOOTH ANTAR TAB --- */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 4px;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .location-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--select-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .location-select option {
+            background: var(--select-bg);
+            color: var(--text-color);
+        }
+
+        .schedule-item, .article-card {
+            background: var(--item-bg);
+            margin: 8px 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .article-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 15px;
+            color: var(--accent-color);
+        }
+
+        .article-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .verse-card, .hadith-card {
+            background: var(--item-bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .badge {
+            font-size: 11px;
+            color: #ffffff;
+            background: var(--accent-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .verse-number {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .arabic-text {
+            font-size: 22px;
+            text-align: right;
+            direction: rtl;
+            margin-bottom: 12px;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            line-height: 1.8;
+        }
+
+        .translation-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Tombol WhatsApp Report */
+        .wa-report-btn {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--item-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent-color);
+            padding: 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        .wa-report-btn:hover {
+            background: var(--card-border);
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mosque-silhouette"></div>
+
+    <div class="container">
+        <div class="app-header">
+            <span style="font-size: 14px; font-weight: bold;">🕌 Muslim Companion</span>
+            <button class="theme-btn" onclick="toggleTheme()">☀️ / 🌙 Tema</button>
+        </div>
+
+        <div class="hijriah-banner">
+            <h4>Kalender Hijriah Hari Ini</h4>
+            <p id="hijriDateText">Memuat tanggal Hijriah...</p>
+        </div>
+
+        <!-- Navbar Ikonis + Label Kecil (5 Tab dengan Underline Liquid Glass) -->
+        <div class="tabs">
+            <div class="tab-indicator" id="tabIndicator"></div>
+            <button class="tab-btn active" onclick="switchTab(0, 'salat')">
+                <span class="tab-icon">⏳</span>
+                <span class="tab-label">Jadwal</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(1, 'quran')">
+                <span class="tab-icon">📖</span>
+                <span class="tab-label">Al-Qur'an</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(2, 'hadith')">
+                <span class="tab-icon">📜</span>
+                <span class="tab-label">Hadis</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(3, 'khutbah')">
+                <span class="tab-icon">🎙️</span>
+                <span class="tab-label">Khotbah</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(4, 'zikir')">
+                <span class="tab-icon">📿</span>
+                <span class="tab-label">Zikir</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: JADWAL SALAT -->
+        <div id="salat-tab" class="tab-content active">
+            <h1>Jadwal Salat</h1>
+            <select id="citySelect" class="location-select" onchange="getJadwalSalat()">
+                <option value="1301">Jakarta Pusat</option>
+            </select>
+            <div id="date" style="text-align:center; font-size:13px; color:var(--text-muted); margin-bottom:12px;">Memuat tanggal...</div>
+            <div id="schedule">
+                <div style="text-align: center; font-style: italic; color: var(--text-muted);">Memuat jadwal salat...</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: AL-QUR'AN -->
+        <div id="quran-tab" class="tab-content">
+            <div style="margin-bottom: 12px;">
+                <h1>Al-Qur'an Digital</h1>
+                <select id="surahSelect" class="location-select" onchange="loadSurah()">
+                </select>
+            </div>
+            <div id="verseContainer">
+                <div style="text-align: center; font-style: italic; color: var(--text-muted);">Memuat surah...</div>
+            </div>
+        </div>
+
+        <!-- TAB 3: HADIS PILIHAN -->
+        <div id="hadith-tab" class="tab-content">
+            <div style="margin-bottom: 12px;">
+                <h1>Hadis Pilihan Harian</h1>
+                <select id="hadithTopicSelect" class="location-select" onchange="filterHadith()">
+                    <option value="all">Semua Topik / Rekomendasi Hari Ini</option>
+                    <option value="niat">Tentang Niat & Keikhlasan</option>
+                    <option value="sabar">Tentang Sabar & Ujian</option>
+                    <option value="akhlak">Tentang Akhlak & Kebaikan</option>
+                    <option value="ilmu">Tentang Menuntut Ilmu</option>
+                </select>
+            </div>
+            <div id="hadithContainer"></div>
+        </div>
+
+        <!-- TAB 4: KHOTBAH & KULTUM -->
+        <div id="khutbah-tab" class="tab-content">
+            <div style="margin-bottom: 12px;">
+                <h1>Pustaka Khotbah & Kultum</h1>
+                <select id="khutbahTypeSelect" class="location-select" onchange="filterKhutbah()">
+                    <option value="all">Semua Materi (Terbaru)</option>
+                    <option value="jumat">Khotbah Jumat Pilihan</option>
+                    <option value="kultum">Kultum Singkat Harian</option>
+                </select>
+            </div>
+            <div id="khutbahContainer">
+                <div style="text-align: center; font-style: italic; color: var(--text-muted);">Memuat daftar pustaka dari file JSON...</div>
+            </div>
+        </div>
+
+        <!-- TAB 5: ZIKIR PAGI & PETANG -->
+        <div id="zikir-tab" class="tab-content">
+            <div style="margin-bottom: 12px;">
+                <h1>Zikir Pagi & Petang</h1>
+                <select id="zikirTypeSelect" class="location-select" onchange="filterZikir()">
+                    <option value="all">Semua Zikir Harian</option>
+                    <option value="pagi">Zikir Pagi</option>
+                    <option value="petang">Zikir Petang</option>
+                </select>
+            </div>
+            <div id="zikirContainer"></div>
+        </div>
+
+        <!-- Tombol Lapor Bug / Request ke WhatsApp -->
+        <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20ingin%20melaporkan%20bug%20atau%20request%20fitur%20berikut:%0A%0A- Jenis%20(Bug/Request):%20%0A- Keterangan:%20" 
+           target="_blank" 
+           class="wa-report-btn">
+           💬 Request Fitur / Lapor Bug via WhatsApp
+        </a>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        function switchTab(index, tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            const indicator = document.getElementById('tabIndicator');
+            indicator.style.transform = `translateX(${index * 100}%)`;
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons[index].classList.add('active');
+
+            if (tabName === 'salat') {
+                document.getElementById('salat-tab').classList.add('active');
+            } else if (tabName === 'quran') {
+                document.getElementById('quran-tab').classList.add('active');
+                if(document.getElementById('surahSelect').options.length <= 1) initSurahList();
+            } else if (tabName === 'hadith') {
+                document.getElementById('hadith-tab').classList.add('active');
+                loadHadiths();
+            } else if (tabName === 'khutbah') {
+                document.getElementById('khutbah-tab').classList.add('active');
+                loadKhutbahsFromJSON();
+            } else if (tabName === 'zikir') {
+                document.getElementById('zikir-tab').classList.add('active');
+                loadZikirs();
+            }
+        }
+
+        const zikirList = [
+            {
+                type: "pagi", title: "Membaca Ayat Kursi", count: "1x",
+                arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
+                translation: "Allah, tidak ada tuhan selain Dia, Yang Maha Hidup, Yang terus menerus mengurus makhluk-Nya..."
+            },
+            {
+                type: "pagi", title: "Membaca Surat Al-Ikhlas, Al-Falaq, dan An-Nas", count: "3x",
+                arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. قُلْ هُوَ اللَّهُ أَحَدٌ...",
+                translation: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa..."
+            },
+            {
+                type: "petang", title: "Doa Masuk Waktu Petang", count: "1x",
+                arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ...",
+                translation: "Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah..."
+            },
+            {
+                type: "petang", title: "Membaca Sayyidul Istighfar", count: "1x",
+                arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ...",
+                translation: "Ya Allah, Engkau adalah Tuhanku, tidak ada tuhan selain Engkau. Engkau yang menciptakanku dan aku adalah hamba-Mu..."
+            }
+        ];
+
+        function loadZikirs() { renderZikirList(zikirList); }
+        function filterZikir() {
+            const val = document.getElementById('zikirTypeSelect').value;
+            if (val === 'all') renderZikirList(zikirList);
+            else renderZikirList(zikirList.filter(z => z.type === val));
+        }
+        function renderZikirList(list) {
+            const container = document.getElementById('zikirContainer');
+            let html = '';
+            list.forEach(z => {
+                html += `
+                    <div class="hadith-card">
+                        <div class="verse-number">
+                            <span class="badge">Dibaca ${z.count}</span>
+                            <span style="text-transform: uppercase; font-weight: bold;">Zikir ${z.type}</span>
+                        </div>
+                        <h3 style="margin: 0 0 8px 0; font-size: 15px; color: var(--accent-color);">${z.title}</h3>
+                        <div class="arabic-text">${z.arabic}</div>
+                        <div class="translation-text"><strong>Artinya:</strong> ${z.translation}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        let globalKhutbahData = [];
+
+        async function loadKhutbahsFromJSON() {
+            const container = document.getElementById('khutbahContainer');
+            if (globalKhutbahData.length > 0) return;
+
+            try {
+                const res = await fetch('khutbah.json');
+                const result = await res.json();
+                globalKhutbahData = result.data;
+                renderKhutbahList(globalKhutbahData);
+            } catch (e) {
+                container.innerHTML = '<p style="text-align: center; color: #f87171;">Gagal memuat data khutbah. Pastikan file khutbah.json sudah diunggah di GitHub.</p>';
+            }
+        }
+
+        function filterKhutbah() {
+            const val = document.getElementById('khutbahTypeSelect').value;
+            if (val === 'all') renderKhutbahList(globalKhutbahData);
+            else renderKhutbahList(globalKhutbahData.filter(item => item.type === val));
+        }
+
+        function renderKhutbahList(list) {
+            const container = document.getElementById('khutbahContainer');
+            if (!list || list.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Tidak ada data.</p>';
+                return;
+            }
+            let html = '';
+            list.forEach(item => {
+                html += `
+                    <div class="article-card">
+                        <span class="badge" style="margin-bottom: 6px; display:inline-block;">${item.category}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        async function loadHijriDate() {
+            try {
+                const today = new Date();
+                const dd = String(today.getDate()).padStart(2, '0');
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const yyyy = today.getFullYear();
+                const res = await fetch(`https://api.aladhan.com/v1/gToH?date=${dd}-${mm}-${yyyy}`);
+                const data = await res.json();
+                if (data.code === 200) {
+                    const h = data.data.hijri;
+                    document.getElementById('hijriDateText').innerText = `${h.day} ${h.month.en} (${h.month.ar}) ${h.year} H`;
+                }
+            } catch (e) {
+                document.getElementById('hijriDateText').innerText = "Kalender Hijriah aktif";
+            }
+        }
+
+        const recommendedHadiths = [
+            {
+                topic: "niat", narrator: "HR. Bukhari & Muslim", number: "Hadis No. 1",
+                arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ ما نَوَى",
+                translation: "Sesungguhnya setiap amalan tergantung pada niatnya..."
+            },
+            {
+                topic: "akhlak", narrator: "HR. Tirmidzi", number: "Hadis No. 1987",
+                arabic: "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا",
+                translation: "Orang mukmin yang paling sempurna imannya adalah yang paling baik akhlaknya."
+            }
+        ];
+
+        function loadHadiths() { renderHadithList(recommendedHadiths); }
+        function filterHadith() {
+            const val = document.getElementById('hadithTopicSelect').value;
+            if (val === 'all') renderHadithList(recommendedHadiths);
+            else renderHadithList(recommendedHadiths.filter(h => h.topic === val));
+        }
+        function renderHadithList(list) {
+            const container = document.getElementById('hadithContainer');
+            let html = '';
+            list.forEach(h => {
+                html += `
+                    <div class="hadith-card">
+                        <div class="verse-number">
+                            <span class="badge">${h.narrator}</span>
+                            <span>${h.number}</span>
+                        </div>
+                        <div class="arabic-text">${h.arabic}</div>
+                        <div class="translation-text"><strong>Artinya:</strong> ${h.translation}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        async function loadCities() {
+            try {
+                const res = await fetch('https://api.myquran.com/v2/sholat/kota/semua');
+                const result = await res.json();
+                if (result.status) {
+                    const select = document.getElementById('citySelect');
+                    select.innerHTML = '';
+                    result.data.forEach(city => {
+                        const opt = document.createElement('option');
+                        opt.value = city.id;
+                        opt.textContent = city.lokasi;
+                        if (city.id === '1301') opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                }
+            } catch (e) { console.error('Gagal memuat kota', e); }
+        }
+
+        async function getJadwalSalat() {
+            const cityId = document.getElementById('citySelect').value;
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            
+            try {
+                const response = await fetch(`https://api.myquran.com/v2/sholat/jadwal/${cityId}/${year}/${month}/${day}`);
+                const data = await response.json();
+                if (data.status) {
+                    const jadwal = data.data.jadwal;
+                    document.getElementById('date').innerText = jadwal.tanggal;
+                    const times = [
+                        { name: 'Imsak', time: jadwal.imsak },
+                        { name: 'Subuh', time: jadwal.subuh },
+                        { name: 'Terbit', time: jadwal.terbit },
+                        { name: 'Dzuhur', time: jadwal.dzuhur },
+                        { name: 'Ashar', time: jadwal.ashar },
+                        { name: 'Maghrib', time: jadwal.maghrib },
+                        { name: 'Isya', time: jadwal.isya }
+                    ];
+                    let htmlContent = '';
+                    times.forEach(item => {
+                        htmlContent += `
+                            <div class="schedule-item">
+                                <span>${item.name}</span>
+                                <span style="font-weight:bold;">${item.time}</span>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('schedule').innerHTML = htmlContent;
+                }
+            } catch (error) { console.error('Error:', error); }
+        }
+
+        async function initSurahList() {
+            try {
+                const res = await fetch('https://equran.id/api/v2/surat');
+                const result = await res.json();
+                const select = document.getElementById('surahSelect');
+                select.innerHTML = '';
+                result.data.forEach(surah => {
+                    const opt = document.createElement('option');
+                    opt.value = surah.nomor;
+                    opt.textContent = `${surah.nomor}. ${surah.namaLatin} (${surah.arti})`;
+                    select.appendChild(opt);
+                });
+                loadSurah();
+            } catch (e) { console.error('Gagal memuat surah', e); }
+        }
+
+        async function loadSurah() {
+            const surahNum = document.getElementById('surahSelect').value || 1;
+            const container = document.getElementById('verseContainer');
+            container.innerHTML = '<div style="text-align: center; color: var(--text-muted);">Memuat ayat...</div>';
+
+            try {
+                const res = await fetch(`https://equran.id/api/v2/surat/${surahNum}`);
+                const result = await res.json();
+                if (result.status) {
+                    let html = `<h2 style="text-align: center; margin-bottom: 12px; font-size: 18px;">${result.data.namaLatin}</h2>`;
+                    result.data.ayat.forEach(ayat => {
+                        html += `
+                            <div class="verse-card">
+                                <div class="verse-number">
+                                    <span>Ayat ${ayat.nomor}</span>
+                                </div>
+                                <div class="arabic-text">${ayat.teksArab}</div>
+                                <div class="translation-text"><strong>Artinya:</strong> ${ayat.teksIndonesia}</div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="text-align: center; color: #f87171;">Gagal memuat ayat.</p>';
+            }
+        }
+
+        loadHijriDate();
+        loadCities();
+        getJadwalSalat();
+    </script>
+</body>
+</html>

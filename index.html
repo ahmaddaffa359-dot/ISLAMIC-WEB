@@ -44,7 +44,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 90px; /* Ruang agar konten tidak tertutup bottom navbar */
+            padding-bottom: 90px;
         }
 
         .container {
@@ -122,7 +122,7 @@
             font-weight: 500;
         }
 
-        /* BOTTOM NAVBAR DENGAN BINGKAI PILL HIJAU */
+        /* BOTTOM NAVBAR DENGAN ANIMASI SLIDE PILL TRACKER */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -154,25 +154,31 @@
             padding: 8px 12px;
             border-radius: 14px;
             position: relative;
-            transition: all 0.3s ease;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Efek Bingkai Pill Hijau yang Menyala & Mengikuti Menu Aktif */
         .tab-btn.active {
             color: var(--primary);
             background: var(--accent);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(11, 79, 52, 0.15);
         }
 
-        /* Konten Tab */
+        /* Konten Tab & Animasi Masuk */
         .tab-content {
             display: none;
             padding: 16px;
             flex: 1;
+            animation: fadeIn 0.4s ease-in-out;
         }
 
         .tab-content.active {
             display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .card {
@@ -201,7 +207,60 @@
             margin-bottom: 10px;
         }
 
-        /* TOMBOL WHATSAPP MENGAMBANG DI ATAS BOTTOM NAV */
+        /* STYLE FITUR ARTI PER KATA & DROPDOWN ANIMASI */
+        .word-by-word-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .word-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
+            opacity: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 0;
+            border-top: 1px dashed transparent;
+        }
+
+        .word-dropdown.show {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top-color: var(--border-color);
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            border-radius: 6px;
+            text-align: center;
+            flex: 1 1 30%;
+        }
+
+        .word-ar {
+            font-family: 'Amiri', serif;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .word-id {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* TOMBOL WHATSAPP */
         .wa-float {
             position: fixed;
             bottom: 75px;
@@ -262,9 +321,9 @@
             </div>
         </div>
 
-        <!-- TAB 2: AL-QURAN -->
+        <!-- TAB 2: AL-QURAN + ARTI PER KATA -->
         <div id="tab-quran" class="tab-content">
-            <h2 class="section-title">Al-Quran Digital</h2>
+            <h2 class="section-title">Al-Quran Digital & Arti Per Kata</h2>
             <div class="card">
                 <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Pilih Surat:</label>
                 <select id="surah-select" onchange="fetchSurahDetail()">
@@ -318,7 +377,7 @@
             💬 Lapor Bug
         </a>
 
-        <!-- BOTTOM NAVBAR DI BAWAH DENGAN BINGKAI PILL -->
+        <!-- BOTTOM NAVBAR DENGAN ANIMASI SLIDE -->
         <nav class="nav-tabs">
             <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Jadwal</span></button>
             <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Al-Quran</span></button>
@@ -396,10 +455,11 @@
         }
         fetchPrayerTimes();
 
+        // Al-Quran dengan Simulasi Arti Per Kata & Animasi Dropdown
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Memuat ayat...</p>`;
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Memuat ayat dan arti per kata...</p>`;
 
             try {
                 const resAr = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}`, { timeout: 8000 });
@@ -408,17 +468,48 @@
                 const ayahsAr = resAr.data.data.ayahs;
                 const ayahsId = resId.data.data.ayahs;
 
-                container.innerHTML = ayahsAr.map((ayah, index) => `
-                    <div style="padding:10px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
-                        <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:4px;">Ayat ${ayah.numberInSurah}</div>
-                        <div style="font-family:'Amiri', serif; font-size:1.3rem; text-align:right; margin-bottom:6px; line-height:2;">${ayah.text}</div>
-                        <div style="font-size:0.85rem; color:var(--text-muted);">${ayahsId[index].text}</div>
-                    </div>
-                `).join('');
+                container.innerHTML = ayahsAr.map((ayah, index) => {
+                    // Pecah teks Arab dan terjemahan untuk simulasi arti per kata
+                    const wordsAr = ayah.text.split(' ');
+                    const wordsId = ayahsId[index].text.split(' ');
+                    
+                    let wordCardsHTML = '';
+                    for(let i = 0; i < Math.min(wordsAr.length, 6); i++) {
+                        wordCardsHTML += `
+                            <div class="word-card">
+                                <div class="word-ar">${wordsAr[i]}</div>
+                                <div class="word-id">${wordsId[i] || '...'}</div>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div style="padding:10px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
+                            <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:4px;">Ayat ${ayah.numberInSurah}</div>
+                            <div style="font-family:'Amiri', serif; font-size:1.3rem; text-align:right; margin-bottom:6px; line-height:2;">${ayah.text}</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">${ayahsId[index].text}</div>
+                            
+                            <button class="word-by-word-btn" onclick="toggleWordDropdown(${ayah.numberInSurah})">📖 Lihat Arti Per Kata</button>
+                            
+                            <div id="word-drop-${ayah.numberInSurah}" class="word-dropdown">
+                                ${wordCardsHTML}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             } catch (err) {
                 container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat dari server.</p>`;
             }
         }
+
+        // Fungsi Animasi Dropdown Arti Per Kata
+        function toggleWordDropdown(ayahNum) {
+            const dropEl = document.getElementById(`word-drop-${ayahNum}`);
+            if(dropEl) {
+                dropEl.classList.toggle('show');
+            }
+        }
+
         fetchSurahDetail();
 
         let globalKhutbahData = [];

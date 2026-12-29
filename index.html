@@ -44,7 +44,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 50px;
+            padding-bottom: 60px;
         }
 
         .container {
@@ -62,38 +62,38 @@
         header {
             background: var(--primary-gradient);
             color: white;
-            padding: 22px 20px;
-            border-radius: 0 0 28px 28px;
+            padding: 20px;
+            border-radius: 0 0 26px 26px;
             text-align: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .theme-btn {
             background: rgba(255,255,255,0.2);
             border: none;
             color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
+            padding: 5px 10px;
+            border-radius: 18px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
         }
 
         /* Kalender Hijriyah Badge */
         .hijri-badge {
             background: rgba(255, 255, 255, 0.15);
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             display: inline-block;
             border: 1px solid rgba(255,255,255,0.2);
         }
@@ -103,12 +103,12 @@
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 16px;
-            border-radius: 16px;
+            padding: 14px;
+            border-radius: 14px;
         }
 
         #live-clock {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             font-weight: 800;
             letter-spacing: 2px;
             font-family: monospace;
@@ -116,7 +116,7 @@
         }
 
         #next-prayer-info {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             margin-top: 4px;
             opacity: 0.95;
             font-weight: 500;
@@ -126,7 +126,7 @@
         .nav-tabs {
             display: flex;
             justify-content: space-around;
-            padding: 12px 10px;
+            padding: 10px 8px;
             background: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
@@ -138,14 +138,14 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            padding: 6px 8px;
+            gap: 3px;
+            padding: 6px;
             position: relative;
         }
 
@@ -153,14 +153,13 @@
             color: var(--primary);
         }
 
-        /* Garis bawah aktif yang dinamis */
         .tab-btn.active::after {
             content: '';
             position: absolute;
-            bottom: -12px;
+            bottom: -10px;
             left: 50%;
             transform: translateX(-50%);
-            width: 22px;
+            width: 20px;
             height: 3px;
             background: var(--primary);
             border-radius: 3px;
@@ -169,7 +168,7 @@
         /* Konten Tab */
         .tab-content {
             display: none;
-            padding: 20px;
+            padding: 16px;
             flex: 1;
         }
 
@@ -180,64 +179,64 @@
         .card {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            padding: 16px;
-            border-radius: 14px;
-            margin-bottom: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
         }
 
         h2.section-title {
-            font-size: 1.15rem;
-            margin-bottom: 14px;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
             color: var(--primary);
             font-weight: 700;
         }
 
         select, input {
             width: 100%;
-            padding: 10px 14px;
-            border-radius: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--card-bg);
             color: var(--text-main);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
 
-        /* Tombol WhatsApp Mengambang */
+        /* TOMBOL WHATSAPP YANG LEBIH KECIL DAN PAS */
         .wa-float {
             position: fixed;
-            bottom: 20px;
+            bottom: 15px;
             right: calc(50% - 220px);
             background: #25d366;
             color: white;
-            padding: 10px 18px;
-            border-radius: 30px;
+            padding: 7px 14px;
+            border-radius: 20px;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85rem;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            font-weight: 600;
+            font-size: 0.78rem;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             z-index: 1000;
         }
 
         @media (max-width: 500px) {
-            .wa-float { right: 20px; }
+            .wa-float { right: 15px; bottom: 15px; }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- HEADER DENGAN JAM & KALENDER HIJRIYAH -->
+        <!-- HEADER -->
         <header>
             <div class="header-top">
-                <h1 style="font-size: 1.15rem; font-weight: 700;">🕌 Muslim Companion</h1>
-                <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ / 🌙 Tema</button>
+                <h1 style="font-size: 1.1rem; font-weight: 700;">🕌 Muslim Companion</h1>
+                <button class="theme-btn" onclick="toggleTheme()">☀️ / 🌙 Tema</button>
             </div>
             
-            <div id="hijri-date" class="hijri-badge">Memuat Kalender Hijriyah...</div>
+            <div id="hijri-date" class="hijri-badge">Memuat Kalender...</div>
 
             <div class="clock-card">
                 <div id="live-clock">00:00:00</div>
@@ -254,11 +253,11 @@
             <button class="tab-btn" onclick="switchTab('zikir', event)">📿 <span>Zikir</span></button>
         </nav>
 
-        <!-- KONTEN TAB 1: JADWAL SALAT -->
+        <!-- TAB 1: JADWAL -->
         <div id="tab-jadwal" class="tab-content active">
             <h2 class="section-title">Jadwal Salat Harian</h2>
             <div class="card">
-                <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Pilih Kota:</label>
+                <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Pilih Kota:</label>
                 <select id="city-select" onchange="fetchPrayerTimes()">
                     <option value="Bontang" selected>Bontang</option>
                     <option value="Jakarta">Jakarta</option>
@@ -267,17 +266,17 @@
                     <option value="Medan">Medan</option>
                     <option value="Makassar">Makassar</option>
                 </select>
-                <div id="prayer-list" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
-                    <p style="text-align: center; color: var(--text-muted);">Memuat jadwal...</p>
+                <div id="prayer-list" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Memuat jadwal...</p>
                 </div>
             </div>
         </div>
 
-        <!-- KONTEN TAB 2: AL-QURAN DIGITAL -->
+        <!-- TAB 2: AL-QURAN -->
         <div id="tab-quran" class="tab-content">
-            <h2 class="section-title">Al-Quran Digital 30 Juz</h2>
+            <h2 class="section-title">Al-Quran Digital</h2>
             <div class="card">
-                <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Pilih Surat:</label>
+                <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Pilih Surat:</label>
                 <select id="surah-select" onchange="fetchSurahDetail()">
                     <option value="1">1. Al-Fatihah</option>
                     <option value="2">2. Al-Baqarah</option>
@@ -286,53 +285,53 @@
                     <option value="67">67. Al-Mulk</option>
                     <option value="114">114. An-Nas</option>
                 </select>
-                <div id="quran-container" style="margin-top: 15px; max-height: 450px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
-                    <p style="text-align: center; color: var(--text-muted);">Pilih surat untuk membaca...</p>
+                <div id="quran-container" style="margin-top: 10px; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Pilih surat untuk membaca...</p>
                 </div>
             </div>
         </div>
 
-        <!-- KONTEN TAB 3: HADIS -->
+        <!-- TAB 3: HADIS -->
         <div id="tab-hadis" class="tab-content">
             <h2 class="section-title">Hadis Pilihan Hari Ini</h2>
             <div class="card">
-                <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 8px;">HR. Bukhari & Muslim</h3>
-                <p style="font-size: 0.95rem; line-height: 1.6; font-style: italic;">"Sesungguhnya setiap amalan tergantung pada niatnya. Dan sesungguhnya setiap orang akan mendapatkan apa yang ia niatkan."</p>
+                <h3 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 6px;">HR. Bukhari & Muslim</h3>
+                <p style="font-size: 0.9rem; line-height: 1.5; font-style: italic;">"Sesungguhnya setiap amalan tergantung pada niatnya. Dan sesungguhnya setiap orang akan mendapatkan apa yang ia niatkan."</p>
             </div>
         </div>
 
-        <!-- KONTEN TAB 4: KHOTBAH & KULTUM -->
+        <!-- TAB 4: KHOTBAH -->
         <div id="tab-khutbah" class="tab-content">
             <h2 class="section-title">Khotbah & Kultum Singkat</h2>
-            <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
                 <button onclick="filterKhutbah('semua')" class="theme-btn" style="background:var(--primary); flex:1;">Semua</button>
                 <button onclick="filterKhutbah('Khotbah Jumat')" class="theme-btn" style="background:var(--border-color); color:var(--text-main); flex:1;">Jumat</button>
                 <button onclick="filterKhutbah('Kultum Singkat')" class="theme-btn" style="background:var(--border-color); color:var(--text-main); flex:1;">Kultum</button>
             </div>
-            <div id="khutbah-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 450px; overflow-y: auto;">
-                <p style="text-align: center; color: var(--text-muted);">Memuat data khotbah...</p>
+            <div id="khutbah-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto;">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Memuat data khotbah...</p>
             </div>
         </div>
 
-        <!-- KONTEN TAB 5: ZIKIR -->
+        <!-- TAB 5: ZIKIR -->
         <div id="tab-zikir" class="tab-content">
             <h2 class="section-title">Zikir Pagi & Petang</h2>
             <div class="card">
-                <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 6px;">Sayyidul Istighfar</h3>
-                <p style="font-family: 'Amiri', serif; font-size: 1.2rem; text-align: right; margin-bottom: 8px;">اللَّهُمَّ أَنْتَ رَبِّي لا إِلهَ إِلاَّ أَنْتَ...</p>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">"Ya Allah, Engkau adalah Tuhanku, tidak ada Tuhan selain Engkau..."</p>
+                <h3 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 4px;">Sayyidul Istighfar</h3>
+                <p style="font-family: 'Amiri', serif; font-size: 1.1rem; text-align: right; margin-bottom: 6px;">اللَّهُمَّ أَنْتَ رَبِّي لا إِلهَ إِلاَّ أَنْتَ...</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">"Ya Allah, Engkau adalah Tuhanku, tidak ada Tuhan selain Engkau..."</p>
             </div>
         </div>
 
-        <!-- TOMBOL WHATSAPP -->
+        <!-- TOMBOL WHATSAPP KECIL -->
         <a href="https://wa.me/6282153205779?text=Assalamualaikum,%20saya%20ingin%20melaporkan%20bug%20atau%20memberi%20masukan%20untuk%20website%20Muslim%20Companion." target="_blank" class="wa-float">
-            💬 Lapor Bug / Masukan
+            💬 Lapor Bug
         </a>
     </div>
 
     <!-- SCRIPT UTAMA -->
     <script>
-        // 0. Inisialisasi Tema dari LocalStorage (Mencegah Reset saat Refresh)
+        // Tema LocalStorage
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
 
@@ -343,7 +342,7 @@
             localStorage.setItem('theme', newTheme);
         }
 
-        // 1. Navigasi Tab Responsif (Garis bawah hijau berpindah dengan benar)
+        // Navigasi Tab
         function switchTab(tabId, event) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -353,7 +352,7 @@
             }
         }
 
-        // 2. Jam Digital Real-Time
+        // Jam Digital
         function updateClock() {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
@@ -365,73 +364,70 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // 3. Ambil Jadwal & Kalender Hijriyah dari Aladhan API
+        // Jadwal Salat & Hijriyah dengan Fallback Aman
         async function fetchPrayerTimes() {
             const city = document.getElementById('city-select').value;
             const container = document.getElementById('prayer-list');
             const hijriContainer = document.getElementById('hijri-date');
             
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Memuat jadwal...</p>`;
-            
             try {
-                const response = await axios.get(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`);
+                const response = await axios.get(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`, { timeout: 8000 });
                 const data = response.data.data;
                 const timings = data.timings;
                 const hijri = data.date.hijri;
 
-                // Tampilkan Kalender Hijriyah di Header
                 hijriContainer.innerHTML = `🌙 ${hijri.day} ${hijri.month.en} (${hijri.month.ar}) ${hijri.year} H`;
 
                 const list = [
-                    { name: 'Fajr (Subuh)', time: timings.Fajr },
-                    { name: 'Dhuhr (Dzuhur)', time: timings.Dhuhr },
-                    { name: 'Asr (Ashar)', time: timings.Asr },
+                    { name: 'Subuh', time: timings.Fajr },
+                    { name: 'Dzuhur', time: timings.Dhuhr },
+                    { name: 'Ashar', time: timings.Asr },
                     { name: 'Maghrib', time: timings.Maghrib },
-                    { name: 'Isha (Isya)', time: timings.Isha }
+                    { name: 'Isya', time: timings.Isha }
                 ];
 
                 container.innerHTML = list.map(p => `
-                    <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
+                    <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color); font-size:0.9rem;">
                         <span style="font-weight:600;">${p.name}</span>
                         <span style="font-weight:700; color:var(--primary);">${p.time}</span>
                     </div>
                 `).join('');
 
-                document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${city} hari ini termuat otomatis`;
+                document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${city} hari ini aktif`;
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:red;">Gagal memuat jadwal & kalender.</p>";
-                hijriContainer.innerHTML = "Kalender Hijriyah gagal dimuat";
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat jadwal online. Periksa koneksi internet Anda.</p>`;
+                hijriContainer.innerHTML = "Kalender offline";
             }
         }
         fetchPrayerTimes();
 
-        // 4. Ambil Al-Quran dari QuranCloud API
+        // Al-Quran dengan Fallback Aman
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Memuat ayat...</p>`;
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Memuat ayat...</p>`;
 
             try {
-                const resAr = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}`);
-                const resId = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}/id.indonesian`);
+                const resAr = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}`, { timeout: 8000 });
+                const resId = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}/id.indonesian`, { timeout: 8000 });
                 
                 const ayahsAr = resAr.data.data.ayahs;
                 const ayahsId = resId.data.data.ayahs;
 
                 container.innerHTML = ayahsAr.map((ayah, index) => `
-                    <div style="padding:12px; background:var(--card-bg); border-radius:10px; border:1px solid var(--border-color);">
-                        <div style="font-size:0.8rem; font-weight:700; color:var(--primary); margin-bottom:6px;">Ayat ${ayah.numberInSurah}</div>
-                        <div style="font-family:'Amiri', serif; font-size:1.4rem; text-align:right; margin-bottom:8px; line-height:2.2;">${ayah.text}</div>
-                        <div style="font-size:0.9rem; color:var(--text-muted);">${ayahsId[index].text}</div>
+                    <div style="padding:10px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:4px;">Ayat ${ayah.numberInSurah}</div>
+                        <div style="font-family:'Amiri', serif; font-size:1.3rem; text-align:right; margin-bottom:6px; line-height:2;">${ayah.text}</div>
+                        <div style="font-size:0.85rem; color:var(--text-muted);">${ayahsId[index].text}</div>
                     </div>
                 `).join('');
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:red;">Gagal memuat ayat Al-Quran.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat dari server. Periksa koneksi internet Anda.</p>`;
             }
         }
         fetchSurahDetail();
 
-        // 5. Muat Data Khotbah dari File `khutbah.json` Lokal
+        // Khotbah Lokal
         let globalKhutbahData = [];
         async function loadKhutbahData() {
             const container = document.getElementById('khutbah-list');
@@ -440,7 +436,7 @@
                 globalKhutbahData = [...response.data.khutbah, ...response.data.kultum];
                 renderKhutbah(globalKhutbahData);
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:red;">Gagal memuat file khutbah.json.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat khutbah.json. Pastikan file ada di GitHub.</p>`;
             }
         }
 
@@ -448,10 +444,10 @@
             const container = document.getElementById('khutbah-list');
             container.innerHTML = data.map(item => `
                 <div class="card" style="margin-bottom:0;">
-                    <span style="font-size:0.75rem; font-weight:700; background:var(--accent); color:var(--primary); padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:6px;">${item.kategori}</span>
-                    <h3 style="font-size:1rem; font-weight:700; margin-bottom:4px;">${item.title}</h3>
-                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Oleh: ${item.penceramah}</p>
-                    <p style="font-size:0.9rem; line-height:1.5;">${item.isi}</p>
+                    <span style="font-size:0.7rem; font-weight:700; background:var(--accent); color:var(--primary); padding:2px 6px; border-radius:4px; display:inline-block; margin-bottom:4px;">${item.kategori}</span>
+                    <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:3px;">${item.title}</h3>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">Oleh: ${item.penceramah}</p>
+                    <p style="font-size:0.85rem; line-height:1.4;">${item.isi}</p>
                 </div>
             `).join('');
         }

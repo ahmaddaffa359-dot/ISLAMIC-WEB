@@ -44,7 +44,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 60px;
+            padding-bottom: 90px; /* Ruang untuk bottom navbar */
         }
 
         .container {
@@ -122,47 +122,46 @@
             font-weight: 500;
         }
 
-        /* Navigasi Tab / Liquid Glass Navbar */
+        /* BOTTOM NAVBAR DENGAN PILL TRACKER HIJAU */
         .nav-tabs {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
             display: flex;
             justify-content: space-around;
             padding: 10px 8px;
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            z-index: 1000;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.06);
+            backdrop-filter: blur(10px);
         }
 
         .tab-btn {
-            background: none;
+            background: transparent;
             border: none;
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 3px;
-            padding: 6px;
+            padding: 8px 10px;
+            border-radius: 14px;
             position: relative;
+            transition: all 0.3s ease;
         }
 
+        /* Bingkai/Pill Tracker Hijau yang Mengikuti Menu Aktif */
         .tab-btn.active {
             color: var(--primary);
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 3px;
-            background: var(--primary);
-            border-radius: 3px;
+            background: var(--accent);
+            transform: translateY(-2px);
         }
 
         /* Konten Tab */
@@ -202,27 +201,27 @@
             margin-bottom: 10px;
         }
 
-        /* TOMBOL WHATSAPP YANG LEBIH KECIL DAN PAS */
+        /* TOMBOL WHATSAPP (Disesuaikan posisinya di atas bottom navbar) */
         .wa-float {
             position: fixed;
-            bottom: 15px;
+            bottom: 75px;
             right: calc(50% - 220px);
             background: #25d366;
             color: white;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 20px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
             display: flex;
             align-items: center;
             gap: 6px;
-            z-index: 1000;
+            z-index: 900;
         }
 
         @media (max-width: 500px) {
-            .wa-float { right: 15px; bottom: 15px; }
+            .wa-float { right: 15px; }
         }
     </style>
 </head>
@@ -243,15 +242,6 @@
                 <div id="next-prayer-info">Memuat waktu salat...</div>
             </div>
         </header>
-
-        <!-- NAVIGASI TAB -->
-        <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Jadwal</span></button>
-            <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Al-Quran</span></button>
-            <button class="tab-btn" onclick="switchTab('hadis', event)">📜 <span>Hadis</span></button>
-            <button class="tab-btn" onclick="switchTab('khutbah', event)">🎙️ <span>Khotbah</span></button>
-            <button class="tab-btn" onclick="switchTab('zikir', event)">📿 <span>Zikir</span></button>
-        </nav>
 
         <!-- TAB 1: JADWAL -->
         <div id="tab-jadwal" class="tab-content active">
@@ -323,15 +313,23 @@
             </div>
         </div>
 
-        <!-- TOMBOL WHATSAPP KECIL -->
+        <!-- TOMBOL WHATSAPP MENGAMBANG DI ATAS BOTTOM NAV -->
         <a href="https://wa.me/6282153205779?text=Assalamualaikum,%20saya%20ingin%20melaporkan%20bug%20atau%20memberi%20masukan%20untuk%20website%20Muslim%20Companion." target="_blank" class="wa-float">
             💬 Lapor Bug
         </a>
+
+        <!-- BOTTOM NAVBAR DENGAN PILL TRACKER HIJAU -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Jadwal</span></button>
+            <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Al-Quran</span></button>
+            <button class="tab-btn" onclick="switchTab('hadis', event)">📜 <span>Hadis</span></button>
+            <button class="tab-btn" onclick="switchTab('khutbah', event)">🎙️ <span>Khotbah</span></button>
+            <button class="tab-btn" onclick="switchTab('zikir', event)">📿 <span>Zikir</span></button>
+        </nav>
     </div>
 
     <!-- SCRIPT UTAMA -->
     <script>
-        // Tema LocalStorage
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
 
@@ -342,7 +340,6 @@
             localStorage.setItem('theme', newTheme);
         }
 
-        // Navigasi Tab
         function switchTab(tabId, event) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -352,7 +349,6 @@
             }
         }
 
-        // Jam Digital
         function updateClock() {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
@@ -364,7 +360,6 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Jadwal Salat & Hijriyah dengan Fallback Aman
         async function fetchPrayerTimes() {
             const city = document.getElementById('city-select').value;
             const container = document.getElementById('prayer-list');
@@ -395,13 +390,12 @@
 
                 document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${city} hari ini aktif`;
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat jadwal online. Periksa koneksi internet Anda.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat jadwal online.</p>`;
                 hijriContainer.innerHTML = "Kalender offline";
             }
         }
         fetchPrayerTimes();
 
-        // Al-Quran dengan Fallback Aman
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');
@@ -422,12 +416,11 @@
                     </div>
                 `).join('');
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat dari server. Periksa koneksi internet Anda.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat dari server.</p>`;
             }
         }
         fetchSurahDetail();
 
-        // Khotbah Lokal
         let globalKhutbahData = [];
         async function loadKhutbahData() {
             const container = document.getElementById('khutbah-list');
@@ -436,7 +429,7 @@
                 globalKhutbahData = [...response.data.khutbah, ...response.data.kultum];
                 renderKhutbah(globalKhutbahData);
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat khutbah.json. Pastikan file ada di GitHub.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat khutbah.json.</p>`;
             }
         }
 

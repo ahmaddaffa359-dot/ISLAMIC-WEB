@@ -58,6 +58,7 @@
             position: relative;
         }
 
+        /* Header dengan Siluet Masjid di Background */
         header {
             background: var(--primary-gradient);
             color: white;
@@ -65,6 +66,22 @@
             border-radius: 0 0 26px 26px;
             text-align: center;
             box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dekorasi Siluet Masjid CSS Murni di Header */
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 55px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L1200,120 L1200,90 C1150,90 1130,50 1110,50 C1090,50 1070,90 1020,90 L950,90 L950,40 C950,25 930,10 915,10 C900,10 880,25 880,40 L880,90 L750,90 L750,30 C750,15 730,0 715,0 C700,0 680,15 680,30 L680,90 L520,90 L520,20 C520,8 505,0 495,0 C485,0 470,8 470,20 L470,90 L320,90 L320,50 C320,35 300,20 285,20 C270,20 250,35 250,50 L250,90 L120,90 L120,45 C120,30 100,15 85,15 C70,15 50,30 50,45 L50,90 L0,90 Z' fill='%23ffffff' opacity='0.08'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: contain;
+            pointer-events: none;
         }
 
         .header-top {
@@ -72,6 +89,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
         }
 
         .theme-btn {
@@ -94,6 +113,8 @@
             margin-bottom: 8px;
             display: inline-block;
             border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 2;
         }
 
         .clock-card {
@@ -102,20 +123,44 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 14px;
             border-radius: 14px;
+            position: relative;
+            z-index: 2;
         }
 
-        #live-clock {
+        .clock-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
             font-size: 2.3rem;
             font-weight: 800;
-            letter-spacing: 2px;
             font-family: monospace;
             text-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            animation: slideUpNum 0.5s ease-out;
         }
 
-        @keyframes slideUpNum {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .anim-digit {
+            display: inline-block;
+            animation: slideUpDigit 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUpDigit {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .blink-colon {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
         }
 
         #next-prayer-info {
@@ -129,6 +174,7 @@
             display: inline-block;
         }
 
+        /* BOTTOM NAVBAR DENGAN ANIMASI SLIDE PILL */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -229,6 +275,18 @@
             gap: 6px;
         }
 
+        .prayer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
         .word-by-word-btn {
             background: var(--accent);
             color: var(--primary);
@@ -307,7 +365,7 @@
 <body>
 
     <div class="container">
-        <!-- HEADER -->
+        <!-- HEADER DENGAN SILUET MASJID -->
         <header>
             <div class="header-top">
                 <h1 style="font-size: 1.1rem; font-weight: 700;">🕌 Muslim Companion</h1>
@@ -317,14 +375,16 @@
             <div id="hijri-date" class="hijri-badge">Memuat Kalender...</div>
 
             <div class="clock-card">
-                <div id="live-clock">00:00:00</div>
+                <div id="live-clock" class="clock-container">
+                    <span>00</span><span class="blink-colon">:</span><span>00</span><span class="blink-colon">:</span><span>00</span>
+                </div>
                 <div id="next-prayer-info">Menghitung waktu salat...</div>
             </div>
         </header>
 
-        <!-- TAB 1: JADWAL & LOKASI GPS -->
+        <!-- TAB 1: JADWAL & LOKASI -->
         <div id="tab-jadwal" class="tab-content active">
-            <h2 class="section-title">Jadwal Salat & Lokasi</h2>
+            <h2 class="section-title">Jadwal Salat Harian</h2>
             <div class="card">
                 <button class="gps-btn" onclick="detectLocationGPS()">📍 Deteksi Lokasi Saya (GPS)</button>
                 
@@ -431,15 +491,25 @@
             }
         }
 
+        let lastH = "", lastM = "", lastS = "";
+
         function updateClock() {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
             const m = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
+
             const clockEl = document.getElementById('live-clock');
-            if(clockEl) clockEl.textContent = `${h}:${m}:${s}`;
+            if (clockEl) {
+                const htmlH = h !== lastH ? `<span class="anim-digit">${h}</span>` : `<span>${h}</span>`;
+                const htmlM = m !== lastM ? `<span class="anim-digit">${m}</span>` : `<span>${m}</span>`;
+                const htmlS = s !== lastS ? `<span class="anim-digit">${s}</span>` : `<span>${s}</span>`;
+
+                clockEl.innerHTML = `${htmlH}<span class="blink-colon">:</span>${htmlM}<span class="blink-colon">:</span>${htmlS}`;
+                
+                lastH = h; lastM = m; lastS = s;
+            }
             
-            // Perbarui hitung mundur tiap detik jika data jadwal ada
             if(window.currentPrayerTimings) {
                 updateCountdown(window.currentPrayerTimings);
             }
@@ -447,7 +517,6 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Hitung Mundur Waktu Salat Menuju Azan
         function updateCountdown(timings) {
             const now = new Date();
             const prayers = [
@@ -473,7 +542,6 @@
                 }
             }
 
-            // Jika semua salat hari ini sudah lewat, targetnya Subuh esok hari
             if (!nextPrayer) {
                 nextPrayer = 'Subuh (Besok)';
                 const [pHour, pMin] = prayers[0].time.split(':').map(Number);
@@ -529,7 +597,7 @@
                 const response = await axios.get(url, { timeout: 8000 });
                 const data = response.data.data;
                 const timings = data.timings;
-                window.currentPrayerTimings = timings; // Simpan untuk hitung mundur
+                window.currentPrayerTimings = timings;
                 const hijri = data.date.hijri;
 
                 hijriContainer.innerHTML = `🌙 ${hijri.day} ${hijri.month.en} (${hijri.month.ar}) ${hijri.year} H`;
@@ -543,7 +611,7 @@
                 ];
 
                 container.innerHTML = list.map(p => `
-                    <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color); font-size:0.9rem;">
+                    <div class="prayer-row">
                         <span style="font-weight:600;">${p.name}</span>
                         <span style="font-weight:700; color:var(--primary);">${p.time}</span>
                     </div>
@@ -555,7 +623,6 @@
 
         fetchPrayerTimesByCity();
 
-        // Al-Quran dengan Arti Per Kata & Dropdown Animasi
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');

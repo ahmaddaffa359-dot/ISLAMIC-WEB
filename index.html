@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muslim Companion - Islamic Web</title>
-    <!-- Google Fonts & Tailwind / CSS Styling -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <style>
@@ -63,7 +62,7 @@
         header {
             background: var(--primary-gradient);
             color: white;
-            padding: 25px 20px;
+            padding: 22px 20px;
             border-radius: 0 0 28px 28px;
             text-align: center;
             box-shadow: 0 6px 20px rgba(0,0,0,0.15);
@@ -73,7 +72,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .theme-btn {
@@ -87,18 +86,29 @@
             font-weight: 600;
         }
 
+        /* Kalender Hijriyah Badge */
+        .hijri-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
         /* Jam & Hitung Mundur Header */
         .clock-card {
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 18px;
+            padding: 16px;
             border-radius: 16px;
-            margin-top: 10px;
         }
 
         #live-clock {
-            font-size: 2.6rem;
+            font-size: 2.5rem;
             font-weight: 800;
             letter-spacing: 2px;
             font-family: monospace;
@@ -106,8 +116,8 @@
         }
 
         #next-prayer-info {
-            font-size: 0.9rem;
-            margin-top: 6px;
+            font-size: 0.85rem;
+            margin-top: 4px;
             opacity: 0.95;
             font-weight: 500;
         }
@@ -128,7 +138,7 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -143,13 +153,14 @@
             color: var(--primary);
         }
 
+        /* Garis bawah aktif yang dinamis */
         .tab-btn.active::after {
             content: '';
             position: absolute;
             bottom: -12px;
             left: 50%;
             transform: translateX(-50%);
-            width: 24px;
+            width: 22px;
             height: 3px;
             background: var(--primary);
             border-radius: 3px;
@@ -175,7 +186,7 @@
         }
 
         h2.section-title {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 14px;
             color: var(--primary);
             font-weight: 700;
@@ -216,16 +227,18 @@
         }
     </style>
 </head>
-<body data-theme="light">
+<body>
 
     <div class="container">
-        <!-- HEADER DENGAN JAM BESAR -->
+        <!-- HEADER DENGAN JAM & KALENDER HIJRIYAH -->
         <header>
             <div class="header-top">
                 <h1 style="font-size: 1.15rem; font-weight: 700;">🕌 Muslim Companion</h1>
-                <button id="theme-toggle" class="theme-btn">☀️ / 🌙 Tema</button>
+                <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ / 🌙 Tema</button>
             </div>
             
+            <div id="hijri-date" class="hijri-badge">Memuat Kalender Hijriyah...</div>
+
             <div class="clock-card">
                 <div id="live-clock">00:00:00</div>
                 <div id="next-prayer-info">Memuat waktu salat...</div>
@@ -234,20 +247,20 @@
 
         <!-- NAVIGASI TAB -->
         <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab('jadwal')">⏳ <span>Jadwal</span></button>
-            <button class="tab-btn" onclick="switchTab('quran')">📖 <span>Al-Quran</span></button>
-            <button class="tab-btn" onclick="switchTab('hadis')">📜 <span>Hadis</span></button>
-            <button class="tab-btn" onclick="switchTab('khutbah')">🎙️ <span>Khotbah</span></button>
-            <button class="tab-btn" onclick="switchTab('zikir')">📿 <span>Zikir</span></button>
+            <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Jadwal</span></button>
+            <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Al-Quran</span></button>
+            <button class="tab-btn" onclick="switchTab('hadis', event)">📜 <span>Hadis</span></button>
+            <button class="tab-btn" onclick="switchTab('khutbah', event)">🎙️ <span>Khotbah</span></button>
+            <button class="tab-btn" onclick="switchTab('zikir', event)">📿 <span>Zikir</span></button>
         </nav>
 
-        <!-- KONTEN TAB 1: JADWAL SALAT (Aladhan API) -->
+        <!-- KONTEN TAB 1: JADWAL SALAT -->
         <div id="tab-jadwal" class="tab-content active">
             <h2 class="section-title">Jadwal Salat Harian</h2>
             <div class="card">
                 <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Pilih Kota:</label>
                 <select id="city-select" onchange="fetchPrayerTimes()">
-                    <option value="Bontang">Bontang</option>
+                    <option value="Bontang" selected>Bontang</option>
                     <option value="Jakarta">Jakarta</option>
                     <option value="Surabaya">Surabaya</option>
                     <option value="Bandung">Bandung</option>
@@ -260,7 +273,7 @@
             </div>
         </div>
 
-        <!-- KONTEN TAB 2: AL-QURAN DIGITAL (QuranCloud API) -->
+        <!-- KONTEN TAB 2: AL-QURAN DIGITAL -->
         <div id="tab-quran" class="tab-content">
             <h2 class="section-title">Al-Quran Digital 30 Juz</h2>
             <div class="card">
@@ -279,7 +292,7 @@
             </div>
         </div>
 
-        <!-- KONTEN TAB 3: HADIS HARIAN -->
+        <!-- KONTEN TAB 3: HADIS -->
         <div id="tab-hadis" class="tab-content">
             <h2 class="section-title">Hadis Pilihan Hari Ini</h2>
             <div class="card">
@@ -288,7 +301,7 @@
             </div>
         </div>
 
-        <!-- KONTEN TAB 4: KHOTBAH & KULTUM (JSON Lokal) -->
+        <!-- KONTEN TAB 4: KHOTBAH & KULTUM -->
         <div id="tab-khutbah" class="tab-content">
             <h2 class="section-title">Khotbah & Kultum Singkat</h2>
             <div style="display: flex; gap: 10px; margin-bottom: 12px;">
@@ -301,7 +314,7 @@
             </div>
         </div>
 
-        <!-- KONTEN TAB 5: ZIKIR PAGI & PETANG -->
+        <!-- KONTEN TAB 5: ZIKIR -->
         <div id="tab-zikir" class="tab-content">
             <h2 class="section-title">Zikir Pagi & Petang</h2>
             <div class="card">
@@ -311,52 +324,63 @@
             </div>
         </div>
 
-        <!-- TOMBOL LAPOR / WHATSAPP -->
+        <!-- TOMBOL WHATSAPP -->
         <a href="https://wa.me/6282153205779?text=Assalamualaikum,%20saya%20ingin%20melaporkan%20bug%20atau%20memberi%20masukan%20untuk%20website%20Muslim%20Companion." target="_blank" class="wa-float">
             💬 Lapor Bug / Masukan
         </a>
     </div>
 
-    <!-- SCRIPT UTAMA APLIKASI -->
+    <!-- SCRIPT UTAMA -->
     <script>
-        // 1. Ganti Tema Gelap/Terang
-        const themeBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        themeBtn.addEventListener('click', () => {
-            const currentTheme = body.getAttribute('data-theme');
-            body.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
-        });
+        // 0. Inisialisasi Tema dari LocalStorage (Mencegah Reset saat Refresh)
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
 
-        // 2. Navigasi Antar Tab
-        function switchTab(tabId) {
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // 1. Navigasi Tab Responsif (Garis bawah hijau berpindah dengan benar)
+        function switchTab(tabId, event) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            if(event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
         }
 
-        // 3. Jam Digital Real-Time & Hitung Mundur Salat
-        let prayerTimings = {};
+        // 2. Jam Digital Real-Time
         function updateClock() {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
             const m = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('live-clock').textContent = `${h}:${m}:${s}`;
+            const clockEl = document.getElementById('live-clock');
+            if(clockEl) clockEl.textContent = `${h}:${m}:${s}`;
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // 4. Ambil Jadwal Salat dari Aladhan API
+        // 3. Ambil Jadwal & Kalender Hijriyah dari Aladhan API
         async function fetchPrayerTimes() {
             const city = document.getElementById('city-select').value;
             const container = document.getElementById('prayer-list');
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Memuat jadwal ${city}...</p>`;
+            const hijriContainer = document.getElementById('hijri-date');
+            
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Memuat jadwal...</p>`;
             
             try {
                 const response = await axios.get(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`);
-                const timings = response.data.data.timings;
-                prayerTimings = timings;
+                const data = response.data.data;
+                const timings = data.timings;
+                const hijri = data.date.hijri;
+
+                // Tampilkan Kalender Hijriyah di Header
+                hijriContainer.innerHTML = `🌙 ${hijri.day} ${hijri.month.en} (${hijri.month.ar}) ${hijri.year} H`;
 
                 const list = [
                     { name: 'Fajr (Subuh)', time: timings.Fajr },
@@ -375,12 +399,13 @@
 
                 document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${city} hari ini termuat otomatis`;
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:red;">Gagal memuat jadwal salat.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:red;">Gagal memuat jadwal & kalender.</p>";
+                hijriContainer.innerHTML = "Kalender Hijriyah gagal dimuat";
             }
         }
         fetchPrayerTimes();
 
-        // 5. Ambil Al-Quran dari QuranCloud API
+        // 4. Ambil Al-Quran dari QuranCloud API
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');
@@ -406,7 +431,7 @@
         }
         fetchSurahDetail();
 
-        // 6. Muat Data Khotbah dari File `khutbah.json` Lokal
+        // 5. Muat Data Khotbah dari File `khutbah.json` Lokal
         let globalKhutbahData = [];
         async function loadKhutbahData() {
             const container = document.getElementById('khutbah-list');

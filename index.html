@@ -58,7 +58,6 @@
             position: relative;
         }
 
-        /* Header Style */
         header {
             background: var(--primary-gradient);
             color: white;
@@ -86,7 +85,6 @@
             font-weight: 600;
         }
 
-        /* Kalender Hijriyah Badge */
         .hijri-badge {
             background: rgba(255, 255, 255, 0.15);
             padding: 6px 12px;
@@ -98,7 +96,6 @@
             border: 1px solid rgba(255,255,255,0.2);
         }
 
-        /* Jam & Hitung Mundur Header */
         .clock-card {
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
@@ -122,7 +119,6 @@
             font-weight: 500;
         }
 
-        /* BOTTOM NAVBAR DENGAN ANIMASI SLIDE PILL TRACKER */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -164,7 +160,6 @@
             box-shadow: 0 4px 12px rgba(11, 79, 52, 0.15);
         }
 
-        /* Konten Tab & Animasi Masuk */
         .tab-content {
             display: none;
             padding: 16px;
@@ -207,7 +202,23 @@
             margin-bottom: 10px;
         }
 
-        /* STYLE FITUR ARTI PER KATA & DROPDOWN ANIMASI */
+        .gps-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
         .word-by-word-btn {
             background: var(--accent);
             color: var(--primary);
@@ -260,7 +271,6 @@
             color: var(--text-muted);
         }
 
-        /* TOMBOL WHATSAPP */
         .wa-float {
             position: fixed;
             bottom: 75px;
@@ -302,12 +312,14 @@
             </div>
         </header>
 
-        <!-- TAB 1: JADWAL -->
+        <!-- TAB 1: JADWAL & LOKASI GPS -->
         <div id="tab-jadwal" class="tab-content active">
-            <h2 class="section-title">Jadwal Salat Harian</h2>
+            <h2 class="section-title">Jadwal Salat & Lokasi</h2>
             <div class="card">
-                <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Pilih Kota:</label>
-                <select id="city-select" onchange="fetchPrayerTimes()">
+                <button class="gps-btn" onclick="detectLocationGPS()">📍 Deteksi Lokasi Saya (GPS)</button>
+                
+                <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Atau Pilih Kota Manual:</label>
+                <select id="city-select" onchange="fetchPrayerTimesByCity()">
                     <option value="Bontang" selected>Bontang</option>
                     <option value="Jakarta">Jakarta</option>
                     <option value="Surabaya">Surabaya</option>
@@ -315,13 +327,14 @@
                     <option value="Medan">Medan</option>
                     <option value="Makassar">Makassar</option>
                 </select>
-                <div id="prayer-list" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                
+                <div id="prayer-list" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
                     <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Memuat jadwal...</p>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 2: AL-QURAN + ARTI PER KATA -->
+        <!-- TAB 2: AL-QURAN -->
         <div id="tab-quran" class="tab-content">
             <h2 class="section-title">Al-Quran Digital & Arti Per Kata</h2>
             <div class="card">
@@ -377,7 +390,7 @@
             💬 Lapor Bug
         </a>
 
-        <!-- BOTTOM NAVBAR DENGAN ANIMASI SLIDE -->
+        <!-- BOTTOM NAVBAR -->
         <nav class="nav-tabs">
             <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Jadwal</span></button>
             <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Al-Quran</span></button>
@@ -419,13 +432,45 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        async function fetchPrayerTimes() {
+        // 1. Ambil Berdasarkan Kota Manual
+        async function fetchPrayerTimesByCity() {
             const city = document.getElementById('city-select').value;
+            loadPrayerAPI(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`, `Kota ${city}`);
+        }
+
+        // 2. Deteksi Lokasi GPS Otomatis Perangkat
+        function detectLocationGPS() {
+            const container = document.getElementById('prayer-list');
+            const hijriContainer = document.getElementById('hijri-date');
+            
+            if (!navigator.geolocation) {
+                alert("GPS tidak didukung oleh browser Anda.");
+                return;
+            }
+
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Mendeteksi lokasi GPS perangkat...</p>`;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    // Menggunakan endpoint koordinat GPS Aladhan
+                    loadPrayerAPI(`https://api.aladhan.com/v1/timings/D?latitude=${lat}&longitude=${lon}&method=11`, `Lokasi GPS Anda`);
+                },
+                (error) => {
+                    container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagalmendapatkan GPS. Pastikan izin lokasi aktif.</p>`;
+                },
+                { timeout: 10000 }
+            );
+        }
+
+        // Fungsi Umum Panggil API Jadwal
+        async function loadPrayerAPI(url, locationName) {
             const container = document.getElementById('prayer-list');
             const hijriContainer = document.getElementById('hijri-date');
             
             try {
-                const response = await axios.get(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`, { timeout: 8000 });
+                const response = await axios.get(url, { timeout: 8000 });
                 const data = response.data.data;
                 const timings = data.timings;
                 const hijri = data.date.hijri;
@@ -447,19 +492,20 @@
                     </div>
                 `).join('');
 
-                document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${city} hari ini aktif`;
+                document.getElementById('next-prayer-info').innerHTML = `✨ Jadwal ${locationName} aktif`;
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat jadwal online.</p>`;
-                hijriContainer.innerHTML = "Kalender offline";
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat jadwal dari server.</p>`;
             }
         }
-        fetchPrayerTimes();
 
-        // Al-Quran dengan Simulasi Arti Per Kata & Animasi Dropdown
+        // Muat awal pakai kota default
+        fetchPrayerTimesByCity();
+
+        // Al-Quran dengan Arti Per Kata & Dropdown Animasi
         async function fetchSurahDetail() {
             const surahId = document.getElementById('surah-select').value;
             const container = document.getElementById('quran-container');
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Memuat ayat dan arti per kata...</p>`;
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Memuat ayat...</p>`;
 
             try {
                 const resAr = await axios.get(`https://api.alquran.cloud/v1/surah/${surahId}`, { timeout: 8000 });
@@ -469,7 +515,6 @@
                 const ayahsId = resId.data.data.ayahs;
 
                 container.innerHTML = ayahsAr.map((ayah, index) => {
-                    // Pecah teks Arab dan terjemahan untuk simulasi arti per kata
                     const wordsAr = ayah.text.split(' ');
                     const wordsId = ayahsId[index].text.split(' ');
                     
@@ -498,16 +543,13 @@
                     `;
                 }).join('');
             } catch (err) {
-                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat dari server.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:orange; font-size:0.85rem;">Gagal memuat ayat.</p>`;
             }
         }
 
-        // Fungsi Animasi Dropdown Arti Per Kata
         function toggleWordDropdown(ayahNum) {
             const dropEl = document.getElementById(`word-drop-${ayahNum}`);
-            if(dropEl) {
-                dropEl.classList.toggle('show');
-            }
+            if(dropEl) dropEl.classList.toggle('show');
         }
 
         fetchSurahDetail();

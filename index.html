@@ -13,7 +13,7 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
             --primary: #0d5c3f;
-            --primary-gradient: linear-gradient(135deg, #0d5c3f 0%, #15803d 100%);
+            --primary-gradient: linear-gradient(135deg, #0a4d33 0%, #166534 100%);
             --accent: #e6f4ea;
             --border-color: #e2e8f0;
             --radius: 18px;
@@ -25,7 +25,7 @@
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --primary: #34d399;
-            --primary-gradient: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            --primary-gradient: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
             --accent: #064e3b;
             --border-color: #334155;
         }
@@ -45,7 +45,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding-bottom: 90px;
+            padding-bottom: 95px;
         }
 
         .container {
@@ -60,11 +60,11 @@
             overflow-x: hidden;
         }
 
-        /* Header dengan Siluet Masjid */
+        /* Header dengan Siluet Masjid yang Lebih Jelas */
         header {
             background: var(--primary-gradient);
             color: white;
-            padding: 24px 20px;
+            padding: 24px 20px 36px 20px;
             border-radius: 0 0 32px 32px;
             text-align: center;
             position: relative;
@@ -77,8 +77,8 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 60px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L1200,120 L1200,90 C1150,90 1130,50 1110,50 C1090,50 1070,90 1020,90 L950,90 L950,40 C950,25 930,10 915,10 C900,10 880,25 880,40 L880,90 L750,90 L750,30 C750,15 730,0 715,0 C700,0 680,15 680,30 L680,90 L520,90 L520,20 C520,8 505,0 495,0 C485,0 470,8 470,20 L470,90 L320,90 L320,50 C320,35 300,20 285,20 C270,20 250,35 250,50 L250,90 L120,90 L120,45 C120,30 100,15 85,15 C70,15 50,30 50,45 L50,90 L0,90 Z' fill='%23ffffff' opacity='0.07'%3E%3C/path%3E%3C/svg%3E");
+            height: 50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L1200,120 L1200,90 C1150,90 1130,50 1110,50 C1090,50 1070,90 1020,90 L950,90 L950,40 C950,25 930,10 915,10 C900,10 880,25 880,40 L880,90 L750,90 L750,30 C750,15 730,0 715,0 C700,0 680,15 680,30 L680,90 L520,90 L520,20 C520,8 505,0 495,0 C485,0 470,8 470,20 L470,90 L320,90 L320,50 C320,35 300,20 285,20 C270,20 250,35 250,50 L250,90 L120,90 L120,45 C120,30 100,15 85,15 C70,15 50,30 50,45 L50,90 L0,90 Z' fill='%23ffffff' opacity='0.18'%3E%3C/path%3E%3C/svg%3E");
             background-repeat: repeat-x;
             background-size: contain;
             pointer-events: none;
@@ -94,43 +94,44 @@
         }
 
         .theme-btn {
-            background: rgba(255,255,255,0.18);
-            border: none;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
             color: white;
             padding: 6px 12px;
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.75rem;
             font-weight: 600;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(6px);
             transition: transform 0.2s ease;
         }
         .theme-btn:active { transform: scale(0.95); }
 
         .hijri-badge {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255,255,255,0.3);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.78rem;
             font-weight: 600;
             margin-bottom: 12px;
             display: inline-block;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(6px);
             position: relative;
             z-index: 2;
         }
 
-        /* Kotak Jam */
+        /* Kotak Jam dengan Efek Kaca */
         .clock-card {
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             padding: 14px;
             border-radius: var(--radius);
             position: relative;
             z-index: 2;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
 
         .clock-container {
@@ -164,35 +165,7 @@
             font-weight: 500;
         }
 
-        /* HIGHLIGHT BERITA SLIDER (Tanpa Link / Tombol Eksternal) */
-        .news-slider-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            margin: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .news-img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .news-slide-content {
-            padding: 16px;
-            animation: fadeInSlide 0.5s ease-in-out;
-        }
-
-        @keyframes fadeInSlide {
-            from { opacity: 0; transform: translateX(10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        /* JADWAL SALAT HORIZONTAL MINIMALIS & IKONIS */
+        /* JADWAL SALAT HORIZONTAL MINIMALIS DI ATAS */
         .horizontal-prayer-bar {
             display: flex;
             justify-content: space-between;
@@ -200,9 +173,9 @@
             border: 1px solid var(--border-color);
             padding: 12px 14px;
             border-radius: var(--radius);
-            margin: 16px;
+            margin: 16px 16px 12px 16px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            gap: 8px;
+            gap: 6px;
         }
 
         .prayer-mini-item {
@@ -217,6 +190,34 @@
         .prayer-icon { font-size: 1.1rem; margin-bottom: 2px; }
         .prayer-name-sm { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
         .prayer-time-sm { font-size: 0.76rem; font-weight: 700; color: var(--text-main); margin-top: 2px; }
+
+        /* HIGHLIGHT BERITA / HIKMAH DI BAWAH JADWAL SALAT */
+        .news-slider-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin: 0 16px 16px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-slide-content {
+            padding: 16px;
+            animation: fadeInSlide 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* Tab Content */
         .tab-content { display: none; padding: 0 16px 16px 16px; flex: 1; }
@@ -246,7 +247,7 @@
             outline: none;
         }
 
-        /* BOTTOM NAVBAR DENGAN EFEK KACA YANG DIPERKUAT (Glassmorphism) */
+        /* BOTTOM NAVBAR DENGAN EFEK KACA YANG SANGAT JELAS */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -254,21 +255,21 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 480px;
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
             display: flex;
             justify-content: space-around;
             padding: 10px 12px;
             z-index: 1000;
-            box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
         }
 
         [data-theme="dark"] .nav-tabs {
-            background: rgba(15, 23, 42, 0.82);
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 -8px 25px rgba(0,0,0,0.3);
+            background: rgba(15, 23, 42, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
         }
 
         .tab-btn {
@@ -290,7 +291,6 @@
         }
 
         .tab-btn:active { transform: scale(0.92); }
-
         .tab-btn.active { color: var(--primary); }
 
         .tab-btn.active::before {
@@ -330,23 +330,23 @@
             </div>
         </header>
 
-        <!-- HIGHLIGHT BERITA / MUTIARA ISLAM SLIDER (Tanpa Link Luar) -->
-        <div class="news-slider-card">
-            <img id="news-img" src="" alt="Thumbnail Berita" class="news-img">
-            <div class="news-slide-content">
-                <span style="font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">📰 Wawasan & Hikmah Islam</span>
-                <h3 id="news-title" style="font-size: 0.92rem; font-weight: 700; margin: 6px 0 4px 0;">Memuat wawasan terbaru...</h3>
-                <p id="news-snippet" style="font-size: 0.81rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 2px;"></p>
-            </div>
-        </div>
-
-        <!-- JADWAL SALAT HORIZONTAL MINIMALIS & IKONIS -->
+        <!-- 1. JADWAL SALAT HORIZONTAL (Dipindah ke atas, pas di bawah header) -->
         <div class="horizontal-prayer-bar" id="horizontal-prayer-list">
             <div class="prayer-mini-item"><span class="prayer-icon">🌅</span><span class="prayer-name-sm">Subuh</span><span class="prayer-time-sm">--:--</span></div>
             <div class="prayer-mini-item"><span class="prayer-icon">☀️</span><span class="prayer-name-sm">Dzuhur</span><span class="prayer-time-sm">--:--</span></div>
             <div class="prayer-mini-item"><span class="prayer-icon">🌤️</span><span class="prayer-name-sm">Ashar</span><span class="prayer-time-sm">--:--</span></div>
             <div class="prayer-mini-item"><span class="prayer-icon">🌇</span><span class="prayer-name-sm">Maghrib</span><span class="prayer-time-sm">--:--</span></div>
             <div class="prayer-mini-item"><span class="prayer-icon">🌙</span><span class="prayer-name-sm">Isya</span><span class="prayer-time-sm">--:--</span></div>
+        </div>
+
+        <!-- 2. HIGHLIGHT WAWASAN & HIKMAH ISLAM (Dipindah ke bawah jadwal salat) -->
+        <div class="news-slider-card">
+            <img id="news-img" src="" alt="Thumbnail Wawasan" class="news-img">
+            <div class="news-slide-content">
+                <span style="font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">📰 Wawasan & Hikmah Islam</span>
+                <h3 id="news-title" style="font-size: 0.92rem; font-weight: 700; margin: 6px 0 4px 0;">Memuat wawasan terbaru...</h3>
+                <p id="news-snippet" style="font-size: 0.81rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 2px;"></p>
+            </div>
         </div>
 
         <!-- TAB 1: BERANDA -->
@@ -388,7 +388,7 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVBAR DENGAN EFEK KACA YANG KUAT -->
+        <!-- BOTTOM NAVBAR DENGAN EFEK KACA YANG JELAS -->
         <nav class="nav-tabs">
             <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Beranda</span></button>
             <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Quran</span></button>

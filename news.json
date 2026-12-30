@@ -1,64 +1,86 @@
-{
-  "articles": [
-    {
-      "title": "Meraih Keberkahan Pagi Hari Melalui Shalat Dhuha",
-      "snippet": "Pagi hari adalah waktu yang penuh berkah untuk memulai aktivitas. Membuka hari dengan shalat Dhuha dan zikir pagi diyakini melancarkan rezeki dan ketenangan hati.",
-      "url": "https://www.republika.co.id/posts/46660/menjemput-berkah-pagi-dengan-shalat-dhuha",
-      "image": "https://images.unsplash.com/photo-1564121211835-e88c852648ab?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Pentingnya Menjaga Konsistensi Amalan Kecil dalam Islam",
-      "snippet": "Rasulullah SAW mencintai amalan yang istiqomah meski jumlahnya sedikit. Penjelasan mengenai bagaimana menjaga kebiasaan baik di tengah kesibukan harian.",
-      "url": "https://www.nu.or.id/syariah/amalan-yang-paling-dicintai-allah-yang-istiqomah-meski-sedikit-h9x2Y",
-      "image": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Menumbuhkan Etos Kerja Islami Bagi Seorang Developer Muslim",
-      "snippet": "Bekerja dan menulis kode (coding) dengan niat ibadah mendatangkan nilai pahala. Pelajari bagaimana menyeimbangkan produktivitas teknologi dengan nilai spiritual.",
-      "url": "https://kumparan.com/kumparantech/membangun-etos-kerja-berbasis-nilai-islam-di-era-digital-21StP",
-      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Keutamaan Silaturahmi dalam Memperpanjang Umur dan Rezeki",
-      "snippet": "Menjaga hubungan baik dengan keluarga dan sesama manusia memiliki dampak psikologis yang luar biasa serta dijanjikan kelapangan rezeki oleh Allah SWT.",
-      "url": "https://www.republika.co.id/posts/46512/keutamaan-menyambung-silaturahmi",
-      "image": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Mengelola Waktu Produktif Berdasarkan Jadwal Shalat Fardhu",
-      "snippet": "Menjadikan azan sebagai pengingat utama jeda aktivitas terbukti membantu menjaga kesehatan fisik dan mental seorang pekerja modern.",
-      "url": "https://www.nu.or.id/nasional/manajemen-waktu-muslim-produktif-berdasarkan-waktu-shalat-5Kz1x",
-      "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Hikmah di Balik Sabar Menghadapi Tantangan Pemrograman",
-      "snippet": "Debugging dan error pada kode melatih kesabaran seorang mukmin. Sikap tawakal dan ikhtiar maksimal menjadi kunci utama penyelesaian masalah.",
-      "url": "https://news.detik.com/berita/d-7123456/hikmah-sabar-dalam-menghadapi-ujian-hidup",
-      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Mengenal Sejarah Perkembangan Literasi Sains Dunia Islam",
-      "snippet": "Ilmuwan muslim masa lalu seperti Al-Khawarizmi dan Ibnu Sina telah meletakkan fondasi sains modern yang kini dinikmati oleh para pengembang teknologi.",
-      "url": "https://www.republika.co.id/posts/46380/peran-ilmuwan-muslim-dalam-sains-modern",
-      "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Manfaat Membaca Surah Al-Kahfi di Hari Jumat",
-      "snippet": "Cahaya di antara dua Jumat menjadi keutamaan bagi siapa saja yang meluangkan waktu untuk membaca dan merenungkan makna Surah Al-Kahfi.",
-      "url": "https://www.nu.or.id/syariah/keutamaan-membaca-surah-al-kahfi-di-hari-jumat-8Lm3N",
-      "image": "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Menjaga Ketenangan Hati Melalui Pola Pikir Syukur",
-      "snippet": "Rasa cukup atau qana'ah adalah benteng terbaik dari stres pekerjaan. Panduan praktis mensyukuri nikmat sekecil apapun setiap harinya.",
-      "url": "https://kumparan.com/ragam-islam/menemukan-ketenangan-jiwa-dengan-qanaah-dan-syukur-22AbC",
-      "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?q=80&w=400&auto=format&fit=crop"
-    },
-    {
-      "title": "Tips Menjaga Kesehatan Mata dan Fisik Saat Lama Depan Layar",
-      "snippet": "Islam mengajarkan pentingnya menjaga kesehatan fisik sebagai amanah. Istirahat berkala dan peregangan ringan sangat dianjurkan bagi para programmer.",
-      "url": "https://health.detik.com/kebugaran/d-7098765/tips-mencegah-mata-lelah-bagi-pekerja-depan-layar",
-      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop"
-    }
-  ]
-}
+[
+  {
+    "dayLabel": "Minggu • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Hati yang Tenang di Awal Pekan",
+    "content": "Pagi Minggu adalah waktu terbaik untuk mengisi ulang ketenangan batin. Kurangi tergesa-gesa, perbanyak rasa syukur atas hal-hal kecil di rumah, dan niatkan setiap langkah hari ini sebagai kebaikan. Ketika hati lapang, urusan sederhana pun terasa nikmat."
+  },
+  {
+    "dayLabel": "Minggu • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Menyerahkan Esok kepada Allah",
+    "content": "Rencana boleh tersusun rapi, tetapi rasa cemas tentang hari esok sering membuat malam terasa berat. Setelah berusaha menyiapkan segalanya, serahkan hasilnya kepada Allah. Tidur yang tenang lahir dari keyakinan bahwa kita berada dalam penjagaan-Nya."
+  },
+  {
+    "dayLabel": "Senin • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Mulai dengan Langkah Kecil yang Konsisten",
+    "content": "Tidak semua hal besar harus selesai dalam satu hari. Di pagi Senin ini, fokuslah menyelesaikan satu tanggung jawab dengan sungguh-sungguh dan penuh kejujuran. Amal kecil yang dijaga terus-menerus jauh lebih dicintai Allah daripada semangat besar yang cepat padam."
+  },
+  {
+    "dayLabel": "Senin • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Belajar Ikhlas dari Hal yang Tidak Sesuai Rencana",
+    "content": "Jika hari ini ada rencana yang meleset atau hasil yang belum memuaskan, jangan terlalu keras pada diri sendiri. Bisa jadi di balik penundaan itu ada perlindungan yang belum kita lihat. Tutup hari dengan istighfar dan beri ruang bagi hati untuk beristirahat."
+  },
+  {
+    "dayLabel": "Selasa • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Menjaga Lisan di Tengah Kesibukan",
+    "content": "Di saat pikiran sibuk, kata-kata mudah keluar tanpa disaring. Jadikan Selasa ini latihan menjaga lisan: ucapkan yang baik, tahan yang menyakitkan, dan hindari memperpanjang keluhan. Lisan yang lembut menjaga kedamaian diri sendiri sekaligus orang di sekitar."
+  },
+  {
+    "dayLabel": "Selasa • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Nikmat Sehat yang Sering Terlupa",
+    "content": "Kadang kita baru benar-benar sadar betapa mahalnya kesehatan saat tubuh mulai lelah atau sakit. Malam ini, sebelum terlelap, syukuri napas yang masih lega, mata yang bisa membaca, dan tubuh yang sanggup menopang aktivitas sepanjang hari."
+  },
+  {
+    "dayLabel": "Rabu • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Kejujuran Membawa Ketenangan Panjang",
+    "content": "Jalan pintas yang tidak jujur mungkin terasa cepat, tetapi selalu meninggalkan rasa gelisah. Kejujuran justru menjaga hati tetap ringan dan kepercayaan orang lain tetap utuh. Mari pilih cara yang benar dalam setiap urusan di pertengahan pekan ini."
+  },
+  {
+    "dayLabel": "Rabu • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Menjauhi Prasangka yang Melelahkan",
+    "content": "Terlalu sering menebak niat buruk orang lain hanya akan membebani pikiran kita sendiri. Belajarlah berbaik sangka selama tidak ada bukti nyata. Malam ini, lepaskan asumsi yang tidak perlu agar tidurmu terasa lebih damai."
+  },
+  {
+    "dayLabel": "Kamis • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Ilmu yang Diamalkan Menjadi Cahaya",
+    "content": "Membaca satu ayat atau satu nasihat baik setiap pagi sudah cukup berarti jika kita coba terapkan dalam sikap sehari-hari. Tidak perlu menunggu hafal banyak hal—amalkan saja yang sudah dipahami dengan tulus."
+  },
+  {
+    "dayLabel": "Kamis • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Menghidupkan Malam Jumat dengan Dzikir",
+    "content": "Malam Jumat adalah kesempatan indah untuk menenangkan jiwa dengan memperbanyak shalawat dan doa. Luangkan waktu sejenak jauh dari layar ponsel untuk berdzikir, memohon ampun, dan mendoakan kebaikan bagi orang tua serta orang-orang tercinta."
+  },
+  {
+    "dayLabel": "Jumat • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Berbagi Kebaikan di Hari Jumat",
+    "content": "Di hari Jumat yang penuh berkah ini, jangan lewatkan kesempatan untuk membaca Surah Al-Kahfi, memperbanyak shalawat, dan berbagi sesuai kemampuan. Sekecil apa pun kebaikan yang kita beri dengan ikhlas, insyaAllah akan kembali dalam bentuk keberkahan."
+  },
+  {
+    "dayLabel": "Jumat • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Menghargai Proses Diri Sendiri",
+    "content": "Satu pekan sudah hampir selesai. Mungkin masih ada target yang tertunda, tetapi jangan lupa mengapresiasi hal-hal baik yang berhasil kamu jalani. Bersyukur atas proses membuat kita lebih siap memperbaiki langkah pada pekan berikutnya."
+  },
+  {
+    "dayLabel": "Sabtu • Sesi Pagi (07:00)",
+    "session": "Mutiara Pagi",
+    "title": "Waktu Berkualitas untuk Orang Terdekat",
+    "content": "Akhir pekan adalah momen berharga untuk benar-benar hadir bagi keluarga atau sahabat. Mendengarkan cerita mereka dengan penuh perhatian tanpa terganggu layar adalah bentuk kasih sayang yang sederhana namun sangat berarti."
+  },
+  {
+    "dayLabel": "Sabtu • Sesi Malam (20:00)",
+    "session": "Hikmah Malam",
+    "title": "Evaluasi Lembut Sebelum Pekan Baru",
+    "content": "Sebelum tidur di malam Sabtu, renungkan tiga hal: apa yang paling kamu syukuri minggu ini, pelajaran apa yang didapat, dan satu kebiasaan baik apa yang ingin kamu lanjutkan minggu depan. Semoga Allah memberkahi istirahat dan langkahmu ke depan."
+  }
+]

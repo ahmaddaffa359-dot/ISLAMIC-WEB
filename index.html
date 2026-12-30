@@ -120,7 +120,7 @@
             z-index: 2;
         }
 
-        /* BOX JAM DIPERBAIKI (Lebih terang, transparan halus, tidak gelap pekat) */
+        /* Kotak Jam */
         .clock-card {
             background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(8px);
@@ -144,7 +144,6 @@
             color: #ffffff;
         }
 
-        /* Animasi Jam Diperlambat (Smooth) */
         .anim-digit {
             display: inline-block;
             animation: smoothSlide 0.6s cubic-bezier(0.25, 1, 0.5, 1);
@@ -165,7 +164,7 @@
             font-weight: 500;
         }
 
-        /* HIGHLIGHT BERITA SLIDER DENGAN THUMBNAIL GAMBAR */
+        /* HIGHLIGHT BERITA SLIDER (Tanpa Link / Tombol Eksternal) */
         .news-slider-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -247,7 +246,7 @@
             outline: none;
         }
 
-        /* BOTTOM NAVBAR DENGAN EFEK KACA & LIQUID MORPHING */
+        /* BOTTOM NAVBAR DENGAN EFEK KACA YANG DIPERKUAT (Glassmorphism) */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -255,20 +254,21 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 480px;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
             display: flex;
             justify-content: space-around;
-            padding: 8px 12px;
+            padding: 10px 12px;
             z-index: 1000;
-            box-shadow: 0 -6px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
         }
 
         [data-theme="dark"] .nav-tabs {
-            background: rgba(30, 41, 59, 0.75);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.82);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -8px 25px rgba(0,0,0,0.3);
         }
 
         .tab-btn {
@@ -330,14 +330,13 @@
             </div>
         </header>
 
-        <!-- HIGHLIGHT BERITA DENGAN THUMBNAIL GAMBAR -->
+        <!-- HIGHLIGHT BERITA / MUTIARA ISLAM SLIDER (Tanpa Link Luar) -->
         <div class="news-slider-card">
             <img id="news-img" src="" alt="Thumbnail Berita" class="news-img">
             <div class="news-slide-content">
-                <span style="font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">📰 Highlight Berita Islam</span>
-                <h3 id="news-title" style="font-size: 0.92rem; font-weight: 700; margin: 6px 0 4px 0;">Memuat berita terbaru...</h3>
-                <p id="news-snippet" style="font-size: 0.81rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px;"></p>
-                <a id="news-link" href="#" target="_blank" style="font-size: 0.75rem; font-weight: 600; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">Baca Selengkapnya →</a>
+                <span style="font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">📰 Wawasan & Hikmah Islam</span>
+                <h3 id="news-title" style="font-size: 0.92rem; font-weight: 700; margin: 6px 0 4px 0;">Memuat wawasan terbaru...</h3>
+                <p id="news-snippet" style="font-size: 0.81rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 2px;"></p>
             </div>
         </div>
 
@@ -389,7 +388,7 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVBAR DENGAN EFEK KACA -->
+        <!-- BOTTOM NAVBAR DENGAN EFEK KACA YANG KUAT -->
         <nav class="nav-tabs">
             <button class="tab-btn active" onclick="switchTab('jadwal', event)">⏳ <span>Beranda</span></button>
             <button class="tab-btn" onclick="switchTab('quran', event)">📖 <span>Quran</span></button>
@@ -479,7 +478,7 @@
                     setInterval(rotateNews, 6000);
                 }
             } catch (err) {
-                document.getElementById('news-title').innerText = "Belum ada berita terbaru.";
+                document.getElementById('news-title').innerText = "Belum ada wawasan terbaru.";
             }
         }
 
@@ -495,7 +494,6 @@
             document.getElementById('news-img').src = item.image;
             document.getElementById('news-title').innerText = item.title;
             document.getElementById('news-snippet').innerText = item.snippet;
-            document.getElementById('news-link').href = item.url;
         }
 
         function rotateNews() {

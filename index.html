@@ -62,9 +62,20 @@
             animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Tab transition */
-        .tab-content {
-            transition: opacity 0.3s ease, transform 0.3s ease;
+        /* Smooth Tab Slide Animations */
+        @keyframes tabSlideLeft {
+            0% { transform: translateX(30px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes tabSlideRight {
+            0% { transform: translateX(-30px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        .tab-slide-left {
+            animation: tabSlideLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tab-slide-right {
+            animation: tabSlideRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         /* Ambient light gradient background mesh */
@@ -96,7 +107,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-100 dark:text-slate-100 text-slate-800 transition-colors duration-300 pb-28">
+<body class="min-h-screen text-slate-100 dark:text-slate-100 text-slate-800 transition-colors duration-300 pb-36">
 
     <!-- Ambient Light Background Elements -->
     <div class="ambient-bg">
@@ -122,6 +133,17 @@
         </div>
     </div>
 
+    <!-- GPS SUCCESS POPUP TOAST -->
+    <div id="gpsToast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 glass-card bg-emerald-950/90 border-emerald-500/40 py-3 px-5 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-10">
+        <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm shadow-md">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="text-xs font-bold text-white">Lokasi Terdeteksi</p>
+            <p class="text-[10px] text-emerald-300" id="toastLocationText">Bontang, Kalimantan Timur</p>
+        </div>
+    </div>
+
     <!-- TOP HEADER -->
     <header class="max-w-md mx-auto px-5 pt-6 pb-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -139,14 +161,14 @@
     </header>
 
     <!-- MAIN CONTAINER -->
-    <main class="max-w-md mx-auto px-5 space-y-6">
+    <main class="max-w-md mx-auto px-5 space-y-6 overflow-hidden">
 
         <!-- ================= TAB 1: JADWAL SHALAT ================= -->
         <div id="tab-jadwal" class="tab-content space-y-6">
-            <!-- Clock & Mosque Silhouette Card -->
-            <div class="glass-card rounded-[32px] p-6 relative overflow-hidden bg-gradient-to-br from-emerald-950/70 via-slate-900/60 to-teal-950/55 border border-emerald-500/20">
-                <!-- Mosque Silhouette Background Vector (Sharp & Visible) -->
-                <div class="absolute bottom-0 right-0 opacity-25 pointer-events-none w-56 h-40">
+            <!-- Clock & Mosque Silhouette Card (Sharper & Visible Silhouette) -->
+            <div class="glass-card rounded-[32px] p-6 relative overflow-hidden bg-gradient-to-br from-emerald-950/25 via-slate-900/30 to-teal-950/20 border border-emerald-500/25">
+                <!-- Mosque Silhouette Background Vector (Sharper & Clear) -->
+                <div class="absolute bottom-0 right-0 opacity-50 pointer-events-none w-60 h-44">
                     <svg viewBox="0 0 500 300" fill="currentColor" class="text-emerald-300 w-full h-full">
                         <path d="M250 20l30 50h-60l30-50zm-90 120l20 30h-40l20-30zm180 0l20 30h-40l20-30zM250 70c-35 0-65 25-70 58h-40v122h220V128h-40c-5-33-35-58-70-58zm-110 202v-34h36v34h-36zm60 0v-45h80v45h-80zm104 0v-34h36v34h-36zM130 292h240v8H130v-8z"/>
                     </svg>
@@ -185,7 +207,7 @@
                 </div>
                 <div class="glass-card rounded-[24px] p-4 text-center flex flex-col justify-center items-center">
                     <p class="text-[10px] font-medium text-emerald-400">Wilayah</p>
-                    <p class="text-xs font-bold truncate w-full">Bontang</p>
+                    <p class="text-xs font-bold truncate w-full" id="activeLocationLabel">Bontang</p>
                 </div>
             </div>
 
@@ -197,9 +219,21 @@
                         <h2 class="font-bold text-sm">Pengaturan Lokasi</h2>
                     </div>
                 </div>
-                <button onclick="detectGPS()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 hover:opacity-95 active:scale-98 transition">
+                
+                <!-- GPS Button (Disappears upon successful detection) -->
+                <button id="gpsButton" onclick="detectGPS()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 hover:opacity-95 active:scale-98 transition">
                     <i class="fa-solid fa-crosshairs"></i> Deteksi Lokasi Saya (GPS)
                 </button>
+
+                <!-- Status Badge when already detected -->
+                <div id="gpsStatusBadge" class="hidden p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 text-emerald-300 text-xs font-semibold">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                        <span>Lokasi Terdeteksi Otomatis (GPS)</span>
+                    </div>
+                    <button onclick="resetGPSDetection()" class="text-[10px] text-emerald-400 hover:underline">Ubah</button>
+                </div>
+
                 <div class="space-y-1.5">
                     <label class="text-xs text-slate-300 font-medium">Pilih Kota Manual:</label>
                     <select id="citySelect" onchange="changeCity(this.value)" class="w-full bg-slate-900/60 border border-white/15 rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-500">
@@ -355,8 +389,8 @@
         </div>
     </div>
 
-    <!-- FLOATING LIQUID BOTTOM NAVIGATION BAR -->
-    <nav class="fixed bottom-4 left-4 right-4 max-w-md mx-auto z-50">
+    <!-- FLOATING LIQUID BOTTOM NAVIGATION BAR (Fixed strictly at screen bottom) -->
+    <nav class="fixed bottom-4 left-4 right-4 max-w-md mx-auto z-50 pointer-events-auto">
         <div class="glass-card rounded-full p-2 flex items-center justify-around relative shadow-2xl">
             
             <!-- Liquid Morphing Indicator that tracks active tab -->
@@ -388,6 +422,8 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        let activeTabIndex = 0;
+
         // Notification Modal on load
         window.addEventListener('DOMContentLoaded', () => {
             if (!localStorage.getItem('notifAsked')) {
@@ -416,17 +452,21 @@
             }
         }
 
-        // Tab Switching with Liquid Indicator & Audio Player visibility check
+        // Tab Switching with Smooth Slide Animation & Liquid Indicator
         function switchTab(tabName, index) {
             const tabs = ['jadwal', 'azan', 'quran', 'berita', 'zikir'];
+            const direction = index > activeTabIndex ? 'tab-slide-left' : 'tab-slide-right';
+            activeTabIndex = index;
+
             tabs.forEach(t => {
                 const el = document.getElementById(`tab-${t}`);
                 if (t === tabName) {
-                    el.classList.remove('hidden');
-                    el.classList.add('animate-roll');
+                    el.classList.remove('hidden', 'tab-slide-left', 'tab-slide-right');
+                    void el.offsetWidth; // Trigger reflow
+                    el.classList.add(direction);
                 } else {
                     el.classList.add('hidden');
-                    el.classList.remove('animate-roll');
+                    el.classList.remove('tab-slide-left', 'tab-slide-right');
                 }
             });
 
@@ -496,12 +536,51 @@
             document.getElementById('counterNum').innerText = count;
         }
 
-        // Location & GPS Mock
+        // GPS Detection with Toast & Button Toggle
         function detectGPS() {
-            alert("Lokasi Anda berhasil terdeteksi di Bontang, Kalimantan Timur.");
+            const btn = document.getElementById('gpsButton');
+            const badge = document.getElementById('gpsStatusBadge');
+            const toast = document.getElementById('gpsToast');
+            const locationLabel = document.getElementById('activeLocationLabel');
+            const toastText = document.getElementById('toastLocationText');
+
+            // Simulate detection loading
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mendeteksi Lokasi...`;
+
+            setTimeout(() => {
+                const detectedCity = "Bontang";
+                const detectedRegion = "Bontang, Kalimantan Timur";
+
+                // Hide GPS Button & Show Status Badge
+                btn.classList.add('hidden');
+                badge.classList.remove('hidden');
+                locationLabel.innerText = detectedCity;
+                toastText.innerText = detectedRegion;
+
+                // Show Popup Toast
+                toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-10');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                // Hide Toast after 3 seconds
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-10');
+                }, 3000);
+
+                // Reset button text for future use if reset
+                btn.innerHTML = `<i class="fa-solid fa-crosshairs"></i> Deteksi Lokasi Saya (GPS)`;
+            }, 1000);
         }
+
+        function resetGPSDetection() {
+            const btn = document.getElementById('gpsButton');
+            const badge = document.getElementById('gpsStatusBadge');
+            btn.classList.remove('hidden');
+            badge.classList.add('hidden');
+        }
+
         function changeCity(city) {
-            console.log("Kota diubah ke:", city);
+            document.getElementById('activeLocationLabel').innerText = city;
         }
     </script>
 </body>

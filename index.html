@@ -120,14 +120,17 @@
             z-index: 2;
         }
 
+        /* BOX JAM DIPERBAIKI (Lebih terang, transparan halus, tidak gelap pekat) */
         .clock-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             padding: 14px;
             border-radius: var(--radius);
             position: relative;
             z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
         .clock-container {
@@ -138,6 +141,7 @@
             font-size: 2.2rem;
             font-weight: 700;
             font-family: monospace;
+            color: #ffffff;
         }
 
         /* Animasi Jam Diperlambat (Smooth) */
@@ -154,19 +158,33 @@
         .blink-colon { animation: softBlink 1.5s infinite; }
         @keyframes softBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-        /* HIGHLIGHT BERITA SLIDER */
+        #next-prayer-info {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        /* HIGHLIGHT BERITA SLIDER DENGAN THUMBNAIL GAMBAR */
         .news-slider-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            padding: 16px;
             margin: 16px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
             position: relative;
             overflow: hidden;
         }
 
+        .news-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
         .news-slide-content {
+            padding: 16px;
             animation: fadeInSlide 0.5s ease-in-out;
         }
 
@@ -229,7 +247,7 @@
             outline: none;
         }
 
-        /* BOTTOM NAVBAR DENGAN EFEK KACA (GLASSMORPHISM) & LIQUID MORPHING */
+        /* BOTTOM NAVBAR DENGAN EFEK KACA & LIQUID MORPHING */
         .nav-tabs {
             position: fixed;
             bottom: 0;
@@ -273,9 +291,7 @@
 
         .tab-btn:active { transform: scale(0.92); }
 
-        .tab-btn.active {
-            color: var(--primary);
-        }
+        .tab-btn.active { color: var(--primary); }
 
         .tab-btn.active::before {
             content: "";
@@ -310,12 +326,13 @@
                 <div id="live-clock" class="clock-container">
                     <span>00</span><span class="blink-colon">:</span><span>00</span><span class="blink-colon">:</span><span>00</span>
                 </div>
-                <div id="next-prayer-info" style="font-size:0.8rem; margin-top:6px; opacity:0.9;">Menghitung waktu salat...</div>
+                <div id="next-prayer-info">Menghitung waktu salat...</div>
             </div>
         </header>
 
-        <!-- HIGHLIGHT BERITA (DIBACA DARI news.json) -->
+        <!-- HIGHLIGHT BERITA DENGAN THUMBNAIL GAMBAR -->
         <div class="news-slider-card">
+            <img id="news-img" src="" alt="Thumbnail Berita" class="news-img">
             <div class="news-slide-content">
                 <span style="font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">📰 Highlight Berita Islam</span>
                 <h3 id="news-title" style="font-size: 0.92rem; font-weight: 700; margin: 6px 0 4px 0;">Memuat berita terbaru...</h3>
@@ -475,6 +492,7 @@
             contentEl.offsetHeight;
             contentEl.style.animation = 'fadeInSlide 0.5s ease-in-out';
 
+            document.getElementById('news-img').src = item.image;
             document.getElementById('news-title').innerText = item.title;
             document.getElementById('news-snippet').innerText = item.snippet;
             document.getElementById('news-link').href = item.url;

@@ -215,6 +215,21 @@
             stroke-width: 1.1;
             stroke-linejoin: round;
         }
+        .hero-clock-box.final-minute {
+            border-color: rgba(252, 211, 77, 0.72) !important;
+            box-shadow: 0 0 0 1px rgba(252, 211, 77, 0.35), 0 20px 46px -12px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(254, 243, 199, 0.28);
+        }
+        .hero-clock-box.final-minute #hero-clock {
+            color: #fef3c7;
+        }
+        .hero-clock-box.final-minute .clock-colon {
+            color: rgba(253, 230, 138, 0.92);
+        }
+        .hero-clock-box.final-minute #next-prayer-countdown {
+            background: rgba(254, 243, 199, 0.16);
+            border-color: rgba(252, 211, 77, 0.4);
+            color: #d1fae5;
+        }
 
         /* ===== MAGIC UI: BORDER BEAM & PROGRESS SHIMMER ===== */
         @property --beam-angle {
@@ -586,7 +601,7 @@
                                 <span class="digit-slot" id="clk-m1"><span class="digit-char">0</span></span>
                                 <span class="digit-slot" id="clk-m2"><span class="digit-char">0</span></span>
                             </div>
-                            <div class="seconds-pill ml-1.5 lg:ml-2 px-2 lg:px-2.5 py-1 rounded-2xl flex items-center font-bold leading-none text-amber-100 shadow-inner" style="font-size: clamp(1.05rem, 4vw, 1.6rem);">
+                            <div id="clk-sec-pill" class="seconds-pill ml-1.5 lg:ml-2 px-2 lg:px-2.5 py-1 rounded-2xl flex items-center font-bold leading-none text-amber-100 shadow-inner" style="font-size: clamp(1.05rem, 4vw, 1.6rem);">
                                 <span class="digit-slot" id="clk-s1"><span class="digit-char">0</span></span>
                                 <span class="digit-slot" id="clk-s2"><span class="digit-char">0</span></span>
                             </div>
@@ -1879,22 +1894,47 @@
         }
 
         // ===== JAM, COUNTDOWN, NOTIFIKASI & AUTO-PLAY AZAN =====
+        let wasFinalMinute = false;
         function updateClockAndCountdown(animate = true) {
             const now = new Date();
             const h = String(now.getHours()).padStart(2, '0');
             const m = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
 
-            setRollingDigit('h1', h[0], animate);
-            setRollingDigit('h2', h[1], animate);
-            setRollingDigit('m1', m[0], animate);
-            setRollingDigit('m2', m[1], animate);
-            setRollingDigit('s1', s[0], animate);
-            setRollingDigit('s2', s[1], animate);
-
             const next = getNextPrayer(now);
-            document.getElementById('next-prayer-label').textContent = `Menuju ${next.name} (${next.time})`;
-            document.getElementById('next-prayer-countdown').textContent = next.countdown;
+            const isFinalMinute = next.remainingSec > 0 && next.remainingSec <= 60;
+            const heroCard = document.getElementById('hero-clock-card');
+            const secPill = document.getElementById('clk-sec-pill');
+            const labelEl = document.getElementById('next-prayer-label');
+            const pillEl = document.getElementById('next-prayer-countdown');
+            const tzEl = document.getElementById('hero-timezone-label');
+
+            if (isFinalMinute) {
+                const cMin = String(Math.floor(next.remainingSec / 60)).padStart(2, '0');
+                const cSec = String(next.remainingSec % 60).padStart(2, '0');
+                setRollingDigit('h1', cMin[0], animate);
+                setRollingDigit('h2', cMin[1], animate);
+                setRollingDigit('m1', cSec[0], animate);
+                setRollingDigit('m2', cSec[1], animate);
+                if (heroCard) heroCard.classList.add('final-minute');
+                if (secPill) secPill.classList.add('hidden');
+                labelEl.textContent = `Segera ${next.name} (${next.time})`;
+                pillEl.textContent = `${h}:${m}:${s}`;
+                if (tzEl) tzEl.textContent = `Hitung Mundur • Menuju ${next.name}`;
+            } else {
+                setRollingDigit('h1', h[0], animate);
+                setRollingDigit('h2', h[1], animate);
+                setRollingDigit('m1', m[0], animate);
+                setRollingDigit('m2', m[1], animate);
+                setRollingDigit('s1', s[0], animate);
+                setRollingDigit('s2', s[1], animate);
+                if (heroCard) heroCard.classList.remove('final-minute');
+                if (secPill) secPill.classList.remove('hidden');
+                labelEl.textContent = `Menuju ${next.name} (${next.time})`;
+                pillEl.textContent = next.countdown;
+                if (wasFinalMinute) updateTimezoneLabel();
+            }
+            wasFinalMinute = isFinalMinute;
 
             const renderKey = `${next.name}-${JSON.stringify(currentTimings)}`;
             if (renderKey !== lastRenderedPrayerKey) {
@@ -1945,11 +1985,13 @@
                 const [hh, mm] = timeStr.split(':').map(Number);
                 const targetSec = hh * 3600 + mm * 60;
                 if (targetSec > nowSec) {
-                    return { name, time: timeStr, countdown: formatDuration(targetSec - nowSec) };
+                    const diff = targetSec - nowSec;
+                    return { name, time: timeStr, remainingSec: diff, countdown: formatDuration(diff) };
                 }
             }
             const [sh, sm] = currentTimings.Subuh.split(':').map(Number);
-            return { name: 'Subuh', time: currentTimings.Subuh, countdown: formatDuration((24 * 3600 - nowSec) + sh * 3600 + sm * 60) };
+            const diff = (24 * 3600 - nowSec) + sh * 3600 + sm * 60;
+            return { name: 'Subuh', time: currentTimings.Subuh, remainingSec: diff, countdown: formatDuration(diff) };
         }
 
         function formatDuration(totalSec) {

@@ -2063,14 +2063,23 @@
 
         async function reverseGeocodePlace(lat, lon) {
             try {
-                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&accept-language=id`);
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&accept-language=id`);
                 if (!res.ok) throw new Error('Reverse geocode gagal');
                 const data = await res.json();
                 const addr = data?.address || {};
-                const rawName = addr.city || addr.county || addr.town || addr.municipality || addr.state_district || addr.suburb || addr.village || addr.state || '';
-                return rawName.replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Kota\s+/i, '').trim();
+                const cleanKab = (s) => (s || '').replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Kota\s+/i, '').trim();
+                const cleanKec = (s) => (s || '').replace(/^Kecamatan\s+/i, '').trim();
+
+                const kec = cleanKec(addr.subdistrict || addr.city_district || addr.municipality || addr.town || addr.suburb || addr.village || '');
+                const kab = cleanKab(addr.city || addr.county || addr.state_district || addr.state || '');
+
+                if (kec && kab && kec.toLowerCase() !== kab.toLowerCase()) {
+                    return { short: kec, full: `${kec}, ${kab}` };
+                }
+                const fallback = kec || kab;
+                return fallback ? { short: fallback, full: fallback } : null;
             } catch (e) {
-                return '';
+                return null;
             }
         }
 
@@ -2092,15 +2101,15 @@
                     const initialLabel = cachedLabel || 'Lokasi GPS';
                     fetchPrayerTimes(lat, lon, initialLabel, !cachedLabel);
 
-                    const placeName = await reverseGeocodePlace(lat, lon);
-                    if (placeName) {
-                        currentCityName = placeName;
-                        safeSet('mc_gps_label', placeName);
-                        document.getElementById('location-badge').textContent = placeName;
-                        document.getElementById('location-status').textContent = `Jadwal ${placeName} diperbarui otomatis via GPS (Kemenag RI).`;
-                        document.getElementById('qibla-degree').textContent = `${qiblaAngle.toFixed(1)}° dari Utara (${placeName})`;
-                        document.getElementById('qibla-subtitle').textContent = `Kiblat dari ${placeName}: ${qiblaAngle.toFixed(1)}°`;
-                        idbSet(`prayer_last_${placeName}`, { date: getLocalDateKey(), timings: currentTimings });
+                    const place = await reverseGeocodePlace(lat, lon);
+                    if (place?.short) {
+                        currentCityName = place.full;
+                        safeSet('mc_gps_label', place.short);
+                        document.getElementById('location-badge').textContent = place.short;
+                        document.getElementById('location-status').textContent = `Jadwal ${place.full} diperbarui otomatis via GPS (Kemenag RI).`;
+                        document.getElementById('qibla-degree').textContent = `${qiblaAngle.toFixed(1)}° dari Utara (${place.short})`;
+                        document.getElementById('qibla-subtitle').textContent = `Kiblat dari ${place.full}: ${qiblaAngle.toFixed(1)}°`;
+                        idbSet(`prayer_last_${place.short}`, { date: getLocalDateKey(), timings: currentTimings });
                     }
                 },
                 () => {

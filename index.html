@@ -10,6 +10,9 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="logo.png">
     <title>Muslim Companion</title>
+    <!-- Preconnect untuk performa mobile lebih cepat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Tailwind CSS v4 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -18,9 +21,17 @@
     <!-- Google Fonts: Amiri & Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ===== DESIGN TOKENS & BEZIER EASING (gre/bezier-easing) ===== */
+        :root {
+            --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         html {
             background-color: #f8fafc;
             color-scheme: light;
+            scroll-behavior: smooth;
         }
         html.dark {
             background-color: #020617;
@@ -30,6 +41,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             max-width: 100%;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
         * {
             box-sizing: border-box;
@@ -44,37 +56,109 @@
         .scrollbar-none::-webkit-scrollbar {
             display: none;
         }
+
+        /* ===== AMBIENT AURORA BG (DavidHDev/react-bits inspired, GPU lightweight) ===== */
         .ambient-bg {
             background-color: #f8fafc;
-            background-image: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
-                              radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
-                              radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 52%);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 44%),
+                radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.13) 0%, transparent 44%),
+                radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 52%);
             background-attachment: fixed;
         }
         html.dark .ambient-bg,
         .dark .ambient-bg {
             background-color: #020617;
-            background-image: radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.20) 0%, transparent 44%),
-                              radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.16) 0%, transparent 44%),
-                              radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.09) 0%, transparent 52%);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(5, 150, 105, 0.21) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.17) 0%, transparent 45%),
+                radial-gradient(circle at 50% 48%, rgba(217, 119, 6, 0.09) 0%, transparent 54%);
             background-attachment: fixed;
         }
+        .aurora-layer {
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.18), transparent 36%),
+                radial-gradient(circle at 75% 70%, rgba(59, 130, 246, 0.15), transparent 38%);
+            will-change: transform;
+            animation: auroraDrift 22s ease-in-out infinite alternate;
+        }
+        @keyframes auroraDrift {
+            0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+            100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+        }
+
+        /* ===== LIQUID GLASS (rdev/liquid-glass-react inspired) ===== */
         .liquid-glass {
             background-color: rgba(255, 255, 255, 0.86);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
             border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow:
+                0 10px 30px -16px rgba(15, 23, 42, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
         html.dark .liquid-glass,
         .dark .liquid-glass {
             background-color: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
             border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow:
+                0 14px 34px -18px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
             color: #f1f5f9;
         }
         html.dark body {
             color: #f1f5f9;
+        }
+
+        /* Navbar sedikit lebih pekat agar teks di belakang tidak mengganggu ikon */
+        #bottom-navbar {
+            background-color: rgba(255, 255, 255, 0.90);
+        }
+        html.dark #bottom-navbar,
+        .dark #bottom-navbar {
+            background-color: rgba(10, 18, 34, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 18px 40px -12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* ===== STICKY HEADER (auto-compact) ===== */
+        #site-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            transition: padding 0.28s var(--ease-out-expo),
+                        background-color 0.28s var(--ease-out-expo),
+                        border-color 0.28s var(--ease-out-expo),
+                        box-shadow 0.28s var(--ease-out-expo);
+            border-bottom: 1px solid transparent;
+        }
+        #site-header.scrolled {
+            background-color: rgba(248, 250, 252, 0.84);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border-bottom-color: rgba(15, 23, 42, 0.08);
+            box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.25);
+        }
+        html.dark #site-header.scrolled {
+            background-color: rgba(2, 6, 23, 0.82);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.75);
+        }
+        #site-header .header-inner {
+            transition: padding 0.28s var(--ease-out-expo);
+        }
+        #site-header.scrolled .header-inner {
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
         }
 
         /* ===== HERO CLOCK BOX & MOSQUE SILHOUETTE ===== */
@@ -82,14 +166,61 @@
             background: linear-gradient(160deg, #065f46 0%, #047857 42%, #0f766e 78%, #115e59 100%);
             border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow: 0 18px 42px -14px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transform-style: preserve-3d;
+            transition: transform 0.25s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo);
         }
         .dark .hero-clock-box {
             background: linear-gradient(160deg, #042f2e 0%, #064e3b 42%, #0b2545 88%, #020617 100%);
-            border: 1px solid rgba(52, 211, 153, 0.20);
+            border: 1px solid rgba(52, 211, 153, 0.22);
             box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
         }
 
-        /* Rolling Digit Drum (Bottom -> Up Smooth Animation) */
+        /* ===== MAGIC UI: BORDER BEAM & PROGRESS SHIMMER ===== */
+        @property --beam-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        .active-prayer-card {
+            position: relative;
+            border-color: rgba(16, 185, 129, 0.68) !important;
+            background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08)) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 8px 20px -10px rgba(16, 185, 129, 0.5);
+        }
+        .active-prayer-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 275deg, rgba(110, 231, 183, 0.9) 325deg, rgba(253, 230, 138, 0.75) 348deg, transparent 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: beamRotate 5.5s linear infinite;
+        }
+        @keyframes beamRotate {
+            to { --beam-angle: 360deg; }
+        }
+        .progress-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+            transform: translateX(-100%);
+            animation: barShimmer 2.8s ease-in-out infinite;
+        }
+        @keyframes barShimmer {
+            0% { transform: translateX(-100%); }
+            60%, 100% { transform: translateX(100%); }
+        }
+
+        /* ===== ROLLING DIGIT DRUM (barvian/number-flow inspired) ===== */
         .digit-slot {
             position: relative;
             display: inline-flex;
@@ -115,34 +246,46 @@
             opacity: 1;
         }
         .digit-char.exit-up {
-            animation: digitSlideOutUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: digitSlideOutUp 0.48s var(--ease-out-expo) forwards;
         }
         .digit-char.enter-up {
-            animation: digitSlideInUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: digitSlideInUp 0.48s var(--ease-out-expo) forwards;
         }
         @keyframes digitSlideOutUp {
-            0% {
-                transform: translate3d(0, 0%, 0) scale(1);
-                opacity: 1;
-                filter: blur(0px);
-            }
-            100% {
-                transform: translate3d(0, -108%, 0) scale(0.92);
-                opacity: 0;
-                filter: blur(1.5px);
-            }
+            0% { transform: translate3d(0, 0%, 0) scale(1); opacity: 1; filter: blur(0px); }
+            100% { transform: translate3d(0, -108%, 0) scale(0.92); opacity: 0; filter: blur(1.4px); }
         }
         @keyframes digitSlideInUp {
-            0% {
-                transform: translate3d(0, 108%, 0) scale(0.92);
-                opacity: 0;
-                filter: blur(1.5px);
-            }
-            100% {
-                transform: translate3d(0, 0%, 0) scale(1);
-                opacity: 1;
-                filter: blur(0px);
-            }
+            0% { transform: translate3d(0, 108%, 0) scale(0.92); opacity: 0; filter: blur(1.4px); }
+            100% { transform: translate3d(0, 0%, 0) scale(1); opacity: 1; filter: blur(0px); }
+        }
+
+        /* Tasbih mini number roll */
+        .tasbih-roll {
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+        .tasbih-roll.bump {
+            animation: tasbihPop 0.26s var(--ease-spring);
+        }
+        @keyframes tasbihPop {
+            0% { transform: translateY(6px) scale(0.88); opacity: 0.6; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        /* Checkmark SVG Draw (imskyleen/animate-ui inspired) */
+        .check-draw path {
+            stroke-dasharray: 28;
+            stroke-dashoffset: 28;
+            animation: drawCheck 0.34s var(--ease-out-expo) forwards;
+        }
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Toggle Switch Spring Knob */
+        #azan-autoplay-knob {
+            transition: transform 0.36s var(--ease-spring);
         }
 
         .clock-colon {
@@ -177,32 +320,94 @@
             border: 1px solid rgba(52, 211, 153, 0.24);
         }
 
-        /* Liquid Capsule Navbar */
+        /* Liquid Capsule Navbar (motiondivision/motion spring curve) */
         #liquid-capsule {
             position: absolute;
             top: 5px;
             bottom: 5px;
             left: 0;
             border-radius: 9999px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.18));
-            border: 1px solid rgba(16, 185, 129, 0.48);
-            box-shadow: 0 4px 16px -4px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.5, 1),
-                        width 0.42s cubic-bezier(0.34, 1.45, 0.5, 1);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(5, 150, 105, 0.18));
+            border: 1px solid rgba(16, 185, 129, 0.50);
+            box-shadow: 0 4px 16px -4px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.42s var(--ease-spring),
+                        width 0.42s var(--ease-spring);
             pointer-events: none;
             z-index: 0;
         }
         .tab-panel.tab-enter {
-            animation: tabFadeSlide 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: tabFadeSlide 0.34s var(--ease-out-expo);
         }
         @keyframes tabFadeSlide {
-            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            from { opacity: 0; transform: translateY(10px) scale(0.992); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
+
+        /* Scroll Reveal (1x only via IntersectionObserver) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+            transition: opacity 0.48s var(--ease-out-expo), transform 0.48s var(--ease-out-expo);
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Tactile Feedback */
+        .tap-feedback {
+            transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tap-feedback:active {
+            transform: scale(0.96);
+        }
+
+        /* Desktop-Only: Spotlight Card & Magnetic Button */
+        @media (hover: hover) and (pointer: fine) {
+            .spotlight-card {
+                position: relative;
+                overflow: hidden;
+            }
+            .spotlight-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.13), transparent 45%);
+                opacity: 0;
+                transition: opacity 0.28s ease;
+                pointer-events: none;
+                z-index: 1;
+            }
+            .spotlight-card:hover::before {
+                opacity: 1;
+            }
+            .spotlight-card > * {
+                position: relative;
+                z-index: 2;
+            }
+            .magnetic-btn {
+                transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease;
+                will-change: transform;
+            }
+        }
+
+        /* Styled Liquid Glass Select Dropdown */
+        .glass-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2310b981' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.65rem center;
+            background-size: 0.9rem;
+            padding-right: 2rem !important;
+        }
+
+        /* Accordion */
         .accordion-body {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: grid-template-rows 0.32s var(--ease-out-expo);
         }
         .accordion-body.open {
             grid-template-rows: 1fr;
@@ -211,245 +416,274 @@
             overflow: hidden;
         }
         .chevron-rot {
-            transition: transform 0.25s ease;
+            transition: transform 0.26s var(--ease-out-expo);
         }
         .chevron-rot.open {
             transform: rotate(180deg);
         }
-        #toast {
-            transition: opacity 0.25s ease, transform 0.25s ease;
+
+        /* Back to Top button */
+        #back-to-top-btn {
+            transition: opacity 0.26s var(--ease-out-expo), transform 0.26s var(--ease-spring);
         }
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+        }
+
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
             .digit-char.exit-up,
             .digit-char.enter-up,
             .clock-colon,
-            .sky-star {
+            .sky-star,
+            .aurora-layer,
+            .active-prayer-card::after,
+            .progress-shimmer::after,
+            .check-draw path,
+            .tasbih-roll.bump {
                 animation: none !important;
+            }
+            .scroll-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
-<body class="min-h-screen w-full overflow-x-hidden text-slate-900 dark:text-slate-100 ambient-bg bg-slate-50 dark:bg-slate-950 transition-colors duration-300 pb-28">
+<body class="relative min-h-screen w-full overflow-x-hidden text-slate-900 dark:text-slate-100 ambient-bg bg-slate-50 dark:bg-slate-950 transition-colors duration-300 pb-28">
+    <!-- Subtle drifting aurora background -->
+    <div class="aurora-layer" aria-hidden="true"></div>
 
-    <!-- Header & Tanggal Masehi + Hijriyah -->
-    <header class="w-full max-w-md mx-auto px-4 pt-5 pb-3 flex justify-between items-center gap-2">
-        <div class="min-w-0 flex-1">
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Muslim Companion</h1>
-            <p id="full-date-label" class="text-[11px] text-slate-600 dark:text-slate-400 truncate">Memuat tanggal...</p>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-            <span id="location-badge" class="liquid-glass text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 py-1.5 rounded-full shadow-sm max-w-[82px] truncate">Bontang</span>
-            <!-- Tombol Shortcut Tambah ke Home Screen -->
-            <button id="install-pwa-btn" onclick="triggerInstallPWA()" aria-label="Tambah ke layar utama" title="Tambah ke Home Screen" class="liquid-glass w-9 h-9 rounded-full flex items-center justify-center shadow-sm hover:scale-105 text-emerald-700 dark:text-emerald-400 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v5m0 0l-2-2m2 2l2-2"/>
-                </svg>
-            </button>
-            <button onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang" title="Ganti tema" class="liquid-glass w-9 h-9 rounded-full flex items-center justify-center shadow-sm hover:scale-105 transition">
-                <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-                <svg class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                </svg>
-            </button>
+    <!-- Sticky Header & Tanggal Masehi + Hijriyah -->
+    <header id="site-header" class="w-full">
+        <div class="header-inner w-full max-w-md lg:max-w-6xl mx-auto px-4 lg:px-6 pt-5 pb-3 flex justify-between items-center gap-3">
+            <div class="min-w-0 flex-1">
+                <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Muslim Companion</h1>
+                <p id="full-date-label" class="text-[11px] lg:text-xs text-slate-600 dark:text-slate-400 truncate">Memuat tanggal...</p>
+            </div>
+            <div class="flex items-center gap-1.5 lg:gap-2 shrink-0">
+                <span id="location-badge" class="liquid-glass text-[10px] lg:text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 lg:px-3 py-1.5 rounded-full max-w-[96px] lg:max-w-[140px] truncate">Bontang</span>
+                <!-- Tombol Shortcut Tambah ke Home Screen -->
+                <button id="install-pwa-btn" onclick="triggerInstallPWA()" aria-label="Tambah ke layar utama" title="Tambah ke Home Screen" class="liquid-glass tap-feedback magnetic-btn w-9 h-9 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v5m0 0l-2-2m2 2l2-2"/>
+                    </svg>
+                </button>
+                <button onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang" title="Ganti tema" class="liquid-glass tap-feedback magnetic-btn w-9 h-9 rounded-full flex items-center justify-center">
+                    <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="w-full max-w-md mx-auto px-4 space-y-3 overflow-x-hidden">
+    <main class="relative z-10 w-full max-w-md lg:max-w-6xl mx-auto px-4 lg:px-6 pt-1 space-y-3 lg:space-y-0 overflow-x-hidden">
 
-        <!-- TAB 1: BERANDA & HIKMAH -->
-        <div id="tab-home" class="tab-panel space-y-3">
+        <!-- TAB 1: BERANDA & HIKMAH (Mobile 1 kolom, Desktop 2 kolom Bento) -->
+        <div id="tab-home" class="tab-panel space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
 
-            <!-- BOKS JAM BESAR DENGAN ANIMASI ROLLING & SILUET MASJID -->
-            <section class="hero-clock-box relative rounded-3xl overflow-hidden px-5 pt-5 pb-6 text-white">
-                <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl"></div>
-                <div class="pointer-events-none absolute bottom-6 right-4 w-32 h-32 rounded-full bg-amber-300/10 blur-2xl"></div>
+            <!-- Kolom Kiri Desktop -->
+            <div class="space-y-3 lg:space-y-4 lg:col-span-7">
 
-                <!-- Stars & Crescent Moon SVG -->
-                <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-28 opacity-80" viewBox="0 0 400 110" fill="none" aria-hidden="true">
-                    <path d="M98 46a11 11 0 1 0 10 15 8.5 8.5 0 1 1-10-15z" fill="rgba(254, 243, 199, 0.78)"/>
-                    <circle class="sky-star" style="--dur: 3.1s; --delay: 0.2s" cx="46" cy="24" r="1.4" fill="#fef3c7"/>
-                    <circle class="sky-star" style="--dur: 4.0s; --delay: 1.0s" cx="92" cy="18" r="1.0" fill="#d1fae5"/>
-                    <circle class="sky-star" style="--dur: 2.8s; --delay: 0.6s" cx="148" cy="30" r="1.2" fill="#fef3c7"/>
-                    <circle class="sky-star" style="--dur: 3.7s; --delay: 1.4s" cx="212" cy="14" r="1.5" fill="#ecfdf5"/>
-                    <circle class="sky-star" style="--dur: 4.3s; --delay: 0.4s" cx="268" cy="28" r="1.1" fill="#fef3c7"/>
-                    <circle class="sky-star" style="--dur: 3.4s; --delay: 1.8s" cx="304" cy="16" r="1.0" fill="#d1fae5"/>
-                    <circle class="sky-star" style="--dur: 2.9s; --delay: 0.9s" cx="372" cy="40" r="1.3" fill="#fef3c7"/>
-                    <circle class="sky-star" style="--dur: 3.8s; --delay: 1.2s" cx="24" cy="46" r="1.0" fill="#ecfdf5"/>
-                </svg>
+                <!-- BOKS JAM BESAR DENGAN ANIMASI ROLLING & SILUET MASJID -->
+                <section id="hero-clock-card" class="hero-clock-box relative rounded-3xl overflow-hidden px-5 lg:px-8 pt-5 lg:pt-7 pb-6 lg:pb-8 text-white">
+                    <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl"></div>
+                    <div class="pointer-events-none absolute bottom-6 right-4 w-32 h-32 rounded-full bg-amber-300/10 blur-2xl"></div>
 
-                <!-- Mosque Silhouette Background Layer -->
-                <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-36 opacity-25 dark:opacity-38" viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">
-                    <path d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z" opacity="0.45"/>
-                    <path d="M0 140 L0 118 L32 118 L32 96 L36 96 L36 52 L38 42 L40 34 L42 42 L44 52 L44 96 L48 96 L48 110 L62 110 Q78 90 94 110 L108 110 L108 98 L118 98 Q132 72 146 98 L156 98 L156 84 Q156 54 182 40 Q202 28 210 14 Q218 28 238 40 Q264 54 264 84 L264 98 L274 98 Q288 72 302 98 L312 98 L312 110 L326 110 Q342 90 358 110 L372 110 L372 96 L376 96 L376 52 L378 42 L380 34 L382 42 L384 52 L384 96 L388 96 L388 118 L420 118 L420 140 Z" fill="#021f1c"/>
-                    <circle cx="40" cy="30" r="2.6" fill="#021f1c"/>
-                    <circle cx="380" cy="30" r="2.6" fill="#021f1c"/>
-                    <rect x="209" y="5" width="2" height="11" fill="#021f1c"/>
-                    <circle cx="210" cy="4" r="2.4" fill="#fde68a" opacity="0.9"/>
-                    <rect x="33" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
-                    <rect x="373" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
-                    <path d="M196 140 V112 Q210 96 224 112 V140 Z" fill="#a7f3d0" opacity="0.22"/>
-                    <path d="M168 140 V118 Q176 108 184 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
-                    <path d="M236 140 V118 Q244 108 252 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
-                    <path d="M126 140 V120 Q132 112 138 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
-                    <path d="M282 140 V120 Q288 112 294 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
-                </svg>
+                    <!-- Stars & Crescent Moon SVG -->
+                    <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-28 opacity-80" viewBox="0 0 400 110" fill="none" aria-hidden="true">
+                        <path d="M98 46a11 11 0 1 0 10 15 8.5 8.5 0 1 1-10-15z" fill="rgba(254, 243, 199, 0.78)"/>
+                        <circle class="sky-star" style="--dur: 3.1s; --delay: 0.2s" cx="46" cy="24" r="1.4" fill="#fef3c7"/>
+                        <circle class="sky-star" style="--dur: 4.0s; --delay: 1.0s" cx="92" cy="18" r="1.0" fill="#d1fae5"/>
+                        <circle class="sky-star" style="--dur: 2.8s; --delay: 0.6s" cx="148" cy="30" r="1.2" fill="#fef3c7"/>
+                        <circle class="sky-star" style="--dur: 3.7s; --delay: 1.4s" cx="212" cy="14" r="1.5" fill="#ecfdf5"/>
+                        <circle class="sky-star" style="--dur: 4.3s; --delay: 0.4s" cx="268" cy="28" r="1.1" fill="#fef3c7"/>
+                        <circle class="sky-star" style="--dur: 3.4s; --delay: 1.8s" cx="304" cy="16" r="1.0" fill="#d1fae5"/>
+                        <circle class="sky-star" style="--dur: 2.9s; --delay: 0.9s" cx="372" cy="40" r="1.3" fill="#fef3c7"/>
+                        <circle class="sky-star" style="--dur: 3.8s; --delay: 1.2s" cx="24" cy="46" r="1.0" fill="#ecfdf5"/>
+                    </svg>
 
-                <!-- Content Foreground -->
-                <div class="relative z-10 flex flex-col items-center text-center">
-                    <div class="w-full flex items-center justify-between gap-2 mb-3">
-                        <span id="next-prayer-label" class="text-[11px] font-semibold tracking-wide text-emerald-100/95 truncate">Menghitung waktu shalat...</span>
-                        <span id="next-prayer-countdown" class="text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-white/15 border border-white/15 text-amber-200 shrink-0">--:--:--</span>
-                    </div>
+                    <!-- Mosque Silhouette Background Layer -->
+                    <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-36 lg:h-44 opacity-25 dark:opacity-38" viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">
+                        <path d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z" opacity="0.45"/>
+                        <path d="M0 140 L0 118 L32 118 L32 96 L36 96 L36 52 L38 42 L40 34 L42 42 L44 52 L44 96 L48 96 L48 110 L62 110 Q78 90 94 110 L108 110 L108 98 L118 98 Q132 72 146 98 L156 98 L156 84 Q156 54 182 40 Q202 28 210 14 Q218 28 238 40 Q264 54 264 84 L264 98 L274 98 Q288 72 302 98 L312 98 L312 110 L326 110 Q342 90 358 110 L372 110 L372 96 L376 96 L376 52 L378 42 L380 34 L382 42 L384 52 L384 96 L388 96 L388 118 L420 118 L420 140 Z" fill="#021f1c"/>
+                        <circle cx="40" cy="30" r="2.6" fill="#021f1c"/>
+                        <circle cx="380" cy="30" r="2.6" fill="#021f1c"/>
+                        <rect x="209" y="5" width="2" height="11" fill="#021f1c"/>
+                        <circle cx="210" cy="4" r="2.4" fill="#fde68a" opacity="0.9"/>
+                        <rect x="33" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
+                        <rect x="373" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
+                        <path d="M196 140 V112 Q210 96 224 112 V140 Z" fill="#a7f3d0" opacity="0.22"/>
+                        <path d="M168 140 V118 Q176 108 184 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
+                        <path d="M236 140 V118 Q244 108 252 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
+                        <path d="M126 140 V120 Q132 112 138 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
+                        <path d="M282 140 V120 Q288 112 294 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
+                    </svg>
 
-                    <div id="hero-clock" aria-label="Jam saat ini" class="flex items-center justify-center gap-1 py-2 select-none">
-                        <div class="flex items-center font-extrabold tracking-tight leading-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.3)]" style="font-size: clamp(2.45rem, 12vw, 3.65rem);">
-                            <span class="digit-slot" id="clk-h1"><span class="digit-char">0</span></span>
-                            <span class="digit-slot" id="clk-h2"><span class="digit-char">0</span></span>
-                            <span class="clock-colon mx-0.5 text-emerald-200/90">:</span>
-                            <span class="digit-slot" id="clk-m1"><span class="digit-char">0</span></span>
-                            <span class="digit-slot" id="clk-m2"><span class="digit-char">0</span></span>
+                    <!-- Content Foreground -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-full flex items-center justify-between gap-2 mb-3 lg:mb-5">
+                            <span id="next-prayer-label" class="text-[11px] lg:text-xs font-semibold tracking-wide text-emerald-100/95 truncate">Menghitung waktu shalat...</span>
+                            <span id="next-prayer-countdown" class="text-[11px] lg:text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-white/15 border border-white/15 text-amber-200 shrink-0">--:--:--</span>
                         </div>
-                        <div class="seconds-pill ml-1.5 px-2 py-1 rounded-2xl flex items-center font-bold leading-none text-amber-100 shadow-inner" style="font-size: clamp(1.05rem, 4.6vw, 1.4rem);">
-                            <span class="digit-slot" id="clk-s1"><span class="digit-char">0</span></span>
-                            <span class="digit-slot" id="clk-s2"><span class="digit-char">0</span></span>
+
+                        <div id="hero-clock" aria-label="Jam saat ini" class="flex items-center justify-center gap-1 py-2 lg:py-3 select-none">
+                            <div class="flex items-center font-extrabold tracking-tight leading-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.3)]" style="font-size: clamp(2.55rem, 11vw, 4.5rem);">
+                                <span class="digit-slot" id="clk-h1"><span class="digit-char">0</span></span>
+                                <span class="digit-slot" id="clk-h2"><span class="digit-char">0</span></span>
+                                <span class="clock-colon mx-0.5 text-emerald-200/90">:</span>
+                                <span class="digit-slot" id="clk-m1"><span class="digit-char">0</span></span>
+                                <span class="digit-slot" id="clk-m2"><span class="digit-char">0</span></span>
+                            </div>
+                            <div class="seconds-pill ml-1.5 lg:ml-2 px-2 lg:px-2.5 py-1 rounded-2xl flex items-center font-bold leading-none text-amber-100 shadow-inner" style="font-size: clamp(1.05rem, 4vw, 1.6rem);">
+                                <span class="digit-slot" id="clk-s1"><span class="digit-char">0</span></span>
+                                <span class="digit-slot" id="clk-s2"><span class="digit-char">0</span></span>
+                            </div>
                         </div>
+
+                        <p id="hero-timezone-label" class="text-[10px] lg:text-[11px] font-medium tracking-[0.18em] uppercase text-emerald-100/75 mt-1 lg:mt-2">Waktu Lokal</p>
                     </div>
+                </section>
 
-                    <p id="hero-timezone-label" class="text-[10px] font-medium tracking-[0.18em] uppercase text-emerald-100/75 mt-1">Waktu Lokal</p>
-                </div>
-            </section>
+                <!-- Jadwal Salat: Horizontal scroll di HP (snap), Grid 7 kolom di Desktop -->
+                <section class="overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory lg:overflow-visible">
+                    <div id="prayer-times-container" class="flex gap-2 min-w-max lg:min-w-0 lg:grid lg:grid-cols-7 lg:gap-2"></div>
+                </section>
 
-            <!-- Jadwal Salat Horizontal (+ Imsak & Syuruq) -->
-            <section class="overflow-x-auto pb-1 scrollbar-none">
-                <div id="prayer-times-container" class="flex gap-2.5 min-w-max"></div>
-            </section>
+                <!-- Pelacak Shalat Wajib Harian (5 Waktu) -->
+                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-4 lg:p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs lg:text-sm font-bold text-slate-900 dark:text-white">Shalat Wajib Hari Ini</p>
+                            <p id="prayer-tracker-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 5 shalat selesai</p>
+                        </div>
+                        <span id="prayer-tracker-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 tabular-nums">0/5</span>
+                    </div>
+                    <div id="prayer-tracker-grid" class="grid grid-cols-5 gap-1.5 lg:gap-2"></div>
+                </section>
 
-            <!-- Pelacak Shalat Wajib Harian (5 Waktu) -->
-            <section class="liquid-glass rounded-3xl p-4 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
+                <!-- Pelacak Khatam & Streak Harian -->
+                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-4 lg:p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs lg:text-sm font-bold text-slate-900 dark:text-white">Progres Khatam 30 Juz</p>
+                            <p id="khatam-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 114 surah selesai</p>
+                        </div>
+                        <span id="streak-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">Streak: 0 hari</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="khatam-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Kolom Kanan Desktop -->
+            <div class="space-y-3 lg:space-y-4 lg:col-span-5">
+
+                <!-- Kartu Pintas Terakhir Dibaca -->
+                <button id="last-read-card" onclick="openLastRead()" class="hidden w-full liquid-glass spotlight-card tap-feedback rounded-3xl p-4 flex items-center justify-between text-left border-emerald-500/30 hover:border-emerald-500/50">
                     <div>
-                        <p class="text-xs font-bold text-slate-900 dark:text-white">Shalat Wajib Hari Ini</p>
-                        <p id="prayer-tracker-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 5 shalat selesai</p>
+                        <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Terakhir Dibaca</p>
+                        <p id="last-read-text" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">-</p>
                     </div>
-                    <span id="prayer-tracker-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 tabular-nums">0/5</span>
-                </div>
-                <div id="prayer-tracker-grid" class="grid grid-cols-5 gap-1.5"></div>
-            </section>
-
-            <!-- Kartu Pintas Terakhir Dibaca -->
-            <button id="last-read-card" onclick="openLastRead()" class="hidden w-full liquid-glass rounded-3xl p-4 shadow-sm flex items-center justify-between text-left border-emerald-500/30 hover:scale-[1.01] transition">
-                <div>
-                    <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Terakhir Dibaca</p>
-                    <p id="last-read-text" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">-</p>
-                </div>
-                <span aria-hidden="true" class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                </span>
-            </button>
-
-            <!-- Pelacak Khatam & Streak Harian -->
-            <section class="liquid-glass rounded-3xl p-4 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <p class="text-xs font-bold text-slate-900 dark:text-white">Progres Khatam 30 Juz</p>
-                        <p id="khatam-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 114 surah selesai</p>
-                    </div>
-                    <span id="streak-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">Streak: 0 hari</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div id="khatam-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
-                </div>
-            </section>
-
-            <!-- Kartu Wawasan & Hikmah Islam -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-lg relative overflow-hidden">
-                <div class="flex justify-between items-center mb-3">
-                    <span id="news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">
-                        Wawasan & Hikmah Islam
+                    <span aria-hidden="true" class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </span>
-                    <div class="flex gap-1">
-                        <button onclick="prevNews()" aria-label="Hikmah sebelumnya" title="Sebelumnya" class="p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button onclick="nextNews()" aria-label="Hikmah berikutnya" title="Berikutnya" class="p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                </button>
+
+                <!-- Kartu Wawasan & Hikmah Islam -->
+                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-5 relative">
+                    <div class="flex justify-between items-center mb-3">
+                        <span id="news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">
+                            Wawasan & Hikmah Islam
+                        </span>
+                        <div class="flex gap-1">
+                            <button onclick="prevNews()" aria-label="Hikmah sebelumnya" title="Sebelumnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button onclick="nextNews()" aria-label="Hikmah berikutnya" title="Berikutnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
                     </div>
-                </div>
 
-                <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
-                <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
-                    Mengambil data hikmah harian dari sistem rotasi...
-                </p>
+                    <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
+                    <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
+                        Mengambil data hikmah harian dari sistem rotasi...
+                    </p>
 
-                <div class="mt-4 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                    <span id="news-day-indicator">Hari Ini</span>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="shareCurrentNews()" aria-label="Bagikan hikmah" title="Bagikan" class="w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                        </button>
-                        <button onclick="openNewsModal()" aria-label="Baca selengkapnya" title="Baca Selengkapnya" class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                        </button>
+                    <div class="mt-4 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span id="news-day-indicator">Hari Ini</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="share-news-btn" onclick="shareCurrentNews(this)" aria-label="Bagikan hikmah" title="Bagikan" class="tap-feedback w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                            </button>
+                            <button onclick="openNewsModal()" aria-label="Baca selengkapnya" title="Baca Selengkapnya" class="tap-feedback w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                            </button>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- Shortcut Al-Qur'an 30 Juz -->
-            <button onclick="switchTab('quran')" class="w-full liquid-glass rounded-3xl p-4 shadow-sm flex items-center justify-between text-left hover:scale-[1.01] transition">
-                <div>
-                    <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">Al-Qur'an Digital • 30 Juz</p>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">114 Surah, Tafsir & Audio Per Ayat</p>
-                </div>
-                <span class="font-amiri text-xl text-emerald-700 dark:text-emerald-400">القرآن</span>
-            </button>
-
-            <!-- Tasbih Digital Lengkap -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-sm space-y-3">
-                <div class="flex items-start justify-between gap-2">
+                <!-- Shortcut Al-Qur'an 30 Juz -->
+                <button onclick="switchTab('quran')" class="w-full liquid-glass spotlight-card scroll-reveal tap-feedback rounded-3xl p-4 flex items-center justify-between text-left hover:border-emerald-500/40">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tasbih & Zikir Digital</h3>
-                        <p id="tasbih-phrase-label" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">Subhanallah (سُبْحَانَ اللهِ)</p>
+                        <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">Al-Qur'an Digital • 30 Juz</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">114 Surah, Tafsir & Audio Per Ayat</p>
                     </div>
-                    <select id="tasbih-target" onchange="setTasbihTarget(this.value)" class="rounded-lg px-2 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none">
-                        <option value="33">Target 33</option>
-                        <option value="99">Target 99</option>
-                        <option value="0">Bebas</option>
-                    </select>
-                </div>
+                    <span class="font-amiri text-xl text-emerald-700 dark:text-emerald-400">القرآن</span>
+                </button>
 
-                <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setTasbihPhrase('Subhanallah (سُبْحَانَ اللهِ)')" class="tasbih-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white transition">Subhanallah</button>
-                    <button onclick="setTasbihPhrase('Alhamdulillah (اَلْحَمْدُ لِلّٰهِ)')" class="tasbih-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Alhamdulillah</button>
-                    <button onclick="setTasbihPhrase('Allahu Akbar (اَللهُ أَكْبَرُ)')" class="tasbih-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Allahu Akbar</button>
-                    <button onclick="setTasbihPhrase('Astaghfirullah (أَسْتَغْفِرُ اللهَ)')" class="tasbih-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Istighfar</button>
-                </div>
+                <!-- Tasbih Digital Lengkap -->
+                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tasbih & Zikir Digital</h3>
+                            <p id="tasbih-phrase-label" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">Subhanallah (سُبْحَانَ اللهِ)</p>
+                        </div>
+                        <select id="tasbih-target" onchange="setTasbihTarget(this.value)" class="glass-select rounded-lg px-2 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="33">Target 33</option>
+                            <option value="99">Target 99</option>
+                            <option value="0">Bebas</option>
+                        </select>
+                    </div>
 
-                <div id="tasbih-progress-wrap" class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div id="tasbih-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
-                </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setTasbihPhrase('Subhanallah (سُبْحَانَ اللهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Subhanallah</button>
+                        <button onclick="setTasbihPhrase('Alhamdulillah (اَلْحَمْدُ لِلّٰهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Alhamdulillah</button>
+                        <button onclick="setTasbihPhrase('Allahu Akbar (اَللهُ أَكْبَرُ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Allahu Akbar</button>
+                        <button onclick="setTasbihPhrase('Astaghfirullah (أَسْتَغْفِرُ اللهَ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Istighfar</button>
+                    </div>
 
-                <div class="flex items-center justify-between gap-4 pt-1">
-                    <div>
-                        <p id="tasbih-status" class="text-[11px] text-slate-600 dark:text-slate-400">Ketuk lingkaran untuk menghitung.</p>
-                        <button onclick="resetTasbih()" aria-label="Reset tasbih ke 0" title="Reset ke 0" class="mt-2 w-8 h-8 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <div id="tasbih-progress-wrap" class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="tasbih-progress-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 pt-1">
+                        <div>
+                            <p id="tasbih-status" class="text-[11px] text-slate-600 dark:text-slate-400">Ketuk lingkaran untuk menghitung.</p>
+                            <button onclick="resetTasbih()" aria-label="Reset tasbih ke 0" title="Reset ke 0" class="tap-feedback mt-2 w-8 h-8 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            </button>
+                        </div>
+                        <button id="tasbih-tap-btn" onclick="incrementTasbih()" aria-label="Tambah hitungan tasbih" class="magnetic-btn tap-feedback w-20 h-20 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 hover:from-emerald-400 hover:to-teal-600 text-white shadow-lg shadow-emerald-600/30 flex flex-col items-center justify-center">
+                            <span id="tasbih-count" class="tasbih-roll text-2xl font-bold leading-none">0</span>
+                            <svg class="w-3.5 h-3.5 opacity-85 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v12m6-6H6"/></svg>
                         </button>
                     </div>
-                    <button onclick="incrementTasbih()" aria-label="Tambah hitungan tasbih" class="w-20 h-20 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white shadow-lg flex flex-col items-center justify-center transition">
-                        <span id="tasbih-count" class="text-2xl font-bold tabular-nums leading-none">0</span>
-                        <svg class="w-3.5 h-3.5 opacity-85 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v12m6-6H6"/></svg>
-                    </button>
-                </div>
-            </section>
+                </section>
+            </div>
         </div>
 
-        <!-- TAB 2: AL-QUR'AN 30 JUZ (114 SURAH) -->
-        <div id="tab-quran" class="tab-panel hidden space-y-3">
-            <section id="quran-list-view" class="liquid-glass rounded-3xl p-5 shadow-lg space-y-3">
+        <!-- TAB 2: AL-QUR'AN 30 JUZ (Mobile toggle, Desktop side-by-side Split View) -->
+        <div id="tab-quran" class="tab-panel hidden space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+            <section id="quran-list-view" class="liquid-glass rounded-3xl p-5 space-y-3 lg:col-span-4 lg:sticky lg:top-24">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">30 Juz • 114 Surah</span>
@@ -460,25 +694,32 @@
 
                 <div class="flex gap-2">
                     <input id="surah-search" type="text" oninput="filterSurahList()" placeholder="Cari surah / nomor / arti..." class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <select id="juz-filter" onchange="filterSurahList()" class="rounded-xl px-2.5 py-2 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select id="juz-filter" onchange="filterSurahList()" class="glass-select rounded-xl px-2.5 py-2 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="all">Semua Juz</option>
                     </select>
                 </div>
 
                 <p id="surah-list-status" class="text-[11px] text-slate-500 dark:text-slate-400">Memuat daftar 114 surah...</p>
-                <div id="surah-list-container" class="space-y-2 max-h-[62vh] overflow-y-auto pr-0.5 scrollbar-none"></div>
+                <div id="surah-list-container" class="space-y-2 max-h-[62vh] lg:max-h-[66vh] overflow-y-auto pr-0.5 scrollbar-none"></div>
             </section>
 
-            <section id="quran-reader-view" class="hidden liquid-glass rounded-3xl p-5 shadow-lg space-y-4">
+            <!-- Reader Placeholder di Desktop sebelum surah dipilih -->
+            <section id="quran-desktop-empty" class="hidden lg:flex lg:col-span-8 liquid-glass rounded-3xl p-10 min-h-[420px] flex-col items-center justify-center text-center space-y-3">
+                <span class="font-amiri text-5xl text-emerald-600/80 dark:text-emerald-400/80">القرآن الكريم</span>
+                <p class="text-base font-bold text-slate-900 dark:text-white">Pilih surah di sebelah kiri</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">Baca terjemahan, tafsir Kemenag RI, tandai ayat terakhir dibaca, dan putar murattal per ayat atau satu surah penuh.</p>
+            </section>
+
+            <section id="quran-reader-view" class="hidden liquid-glass rounded-3xl p-5 lg:p-6 space-y-4 lg:col-span-8">
                 <div class="flex items-center justify-between gap-2">
-                    <button onclick="showSurahList()" aria-label="Kembali ke daftar surah" title="Daftar Surah" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center transition">
+                    <button onclick="showSurahList()" aria-label="Kembali ke daftar surah" title="Daftar Surah" class="tap-feedback lg:hidden w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <div class="flex items-center gap-1.5">
-                        <button id="prev-surah-btn" onclick="openRelativeSurah(-1)" aria-label="Surah sebelumnya" title="Surah Sebelumnya" class="w-9 h-9 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center transition">
+                    <div class="flex items-center gap-1.5 lg:ml-auto">
+                        <button id="prev-surah-btn" onclick="openRelativeSurah(-1)" aria-label="Surah sebelumnya" title="Surah Sebelumnya" class="tap-feedback w-9 h-9 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button id="next-surah-btn" onclick="openRelativeSurah(1)" aria-label="Surah berikutnya" title="Surah Berikutnya" class="w-9 h-9 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center transition">
+                        <button id="next-surah-btn" onclick="openRelativeSurah(1)" aria-label="Surah berikutnya" title="Surah Berikutnya" class="tap-feedback w-9 h-9 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -487,20 +728,20 @@
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span id="reader-surah-meta" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">Memuat...</span>
-                        <h2 id="reader-surah-title" class="text-lg font-bold mt-2 text-slate-900 dark:text-white">-</h2>
+                        <h2 id="reader-surah-title" class="text-lg lg:text-2xl font-bold mt-2 text-slate-900 dark:text-white">-</h2>
                         <p id="reader-surah-meaning" class="text-xs text-slate-600 dark:text-slate-400">-</p>
                     </div>
-                    <span id="reader-surah-arabic" class="font-amiri text-2xl text-emerald-700 dark:text-emerald-400"></span>
+                    <span id="reader-surah-arabic" class="font-amiri text-2xl lg:text-3xl text-emerald-700 dark:text-emerald-400"></span>
                 </div>
 
                 <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-3 py-2">
-                    <button id="toggle-khatam-btn" onclick="toggleSurahCompleted()" aria-label="Tandai surah selesai" title="Tandai Selesai" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center transition">
+                    <button id="toggle-khatam-btn" onclick="toggleSurahCompleted()" aria-label="Tandai surah selesai" title="Tandai Selesai" class="tap-feedback w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                     </button>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="changeArabicFont(-2)" aria-label="Perkecil huruf Arab" title="Perkecil" class="w-8 h-8 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center">A-</button>
+                        <button onclick="changeArabicFont(-2)" aria-label="Perkecil huruf Arab" title="Perkecil" class="tap-feedback w-8 h-8 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center">A-</button>
                         <span id="arabic-font-label" class="text-[11px] font-semibold tabular-nums w-8 text-center">24px</span>
-                        <button onclick="changeArabicFont(2)" aria-label="Perbesar huruf Arab" title="Perbesar" class="w-8 h-8 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center">A+</button>
+                        <button onclick="changeArabicFont(2)" aria-label="Perbesar huruf Arab" title="Perbesar" class="tap-feedback w-8 h-8 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center">A+</button>
                     </div>
                 </div>
 
@@ -510,12 +751,12 @@
                             <p id="audio-title" class="text-xs font-semibold truncate text-slate-900 dark:text-white">Murattal</p>
                             <p id="audio-status" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Siap diputar</p>
                         </div>
-                        <button id="audio-play-btn" onclick="toggleMurattal()" aria-label="Putar atau jeda Murattal" title="Putar / Jeda" class="w-10 h-10 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow transition">
+                        <button id="audio-play-btn" onclick="toggleMurattal()" aria-label="Putar atau jeda Murattal" title="Putar / Jeda" class="tap-feedback magnetic-btn w-10 h-10 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow">
                             <svg id="audio-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                             <svg id="audio-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                         </button>
                     </div>
-                    <select id="qari-select" onchange="changeQari(this.value)" class="w-full rounded-lg px-2.5 py-1.5 text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none">
+                    <select id="qari-select" onchange="changeQari(this.value)" class="glass-select w-full rounded-lg px-2.5 py-1.5 text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none">
                         <option value="05">Misyari Rasyid Al-Afasy</option>
                         <option value="03">Abdurrahman As-Sudais</option>
                         <option value="01">Abdullah Al-Juhany</option>
@@ -526,7 +767,7 @@
                 </div>
 
                 <div id="reader-bismillah" class="hidden text-center py-2 border-b border-slate-200/70 dark:border-slate-700/70">
-                    <p class="font-amiri text-2xl text-slate-900 dark:text-white" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                    <p class="font-amiri text-2xl lg:text-3xl text-slate-900 dark:text-white" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
                 </div>
 
                 <div id="reader-ayat-list" class="space-y-3 pt-1"></div>
@@ -536,141 +777,151 @@
             <audio id="ayah-audio" preload="none"></audio>
         </div>
 
-        <!-- TAB 3: JADWAL, AZAN, KIBLAT & DOA -->
-        <div id="tab-prayer" class="tab-panel hidden space-y-3">
-            <!-- Pengaturan Lokasi & Cari Kota Bebas -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-lg space-y-3">
-                <h2 class="text-base font-bold text-slate-900 dark:text-white">Jadwal Shalat & Lokasi</h2>
+        <!-- TAB 3: JADWAL, AZAN, KIBLAT & DOA (Mobile 1 kolom, Desktop 2 kolom) -->
+        <div id="tab-prayer" class="tab-panel hidden space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+            <!-- Kolom Kiri: Lokasi & Jadwal Lengkap -->
+            <div class="space-y-3 lg:space-y-4 lg:col-span-6">
+                <section class="liquid-glass spotlight-card rounded-3xl p-5 space-y-3">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Jadwal Shalat & Lokasi</h2>
 
-                <div class="flex gap-2">
-                    <select id="city-select" onchange="selectCity(this.value)" class="flex-1 min-w-0 rounded-xl px-3 py-2.5 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="GPS">Lokasi GPS (Otomatis)</option>
-                    </select>
-                    <button onclick="detectGPS()" aria-label="Deteksi lokasi GPS" title="Deteksi GPS" class="w-11 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm flex items-center justify-center transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </button>
-                </div>
-
-                <div class="flex gap-2">
-                    <input id="city-search-input" type="text" placeholder="Cari kota / kecamatan lain (mis. Muara Muntai)" class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <button onclick="searchCustomCity()" aria-label="Cari lokasi" title="Cari" class="w-10 shrink-0 rounded-xl bg-slate-200/85 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-800 dark:text-slate-100 flex items-center justify-center transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-                    </button>
-                </div>
-
-                <p id="location-status" class="text-[11px] text-slate-600 dark:text-slate-400">Menampilkan jadwal wilayah Bontang (Kemenag RI).</p>
-                <div id="prayer-list-vertical" class="space-y-2 pt-1"></div>
-            </section>
-
-            <!-- Kompas Arah Kiblat -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-sm">
-                <button onclick="toggleAccordion('qibla-acc')" class="w-full flex items-center justify-between text-left">
-                    <div>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Arah Kiblat</h2>
-                        <p id="qibla-subtitle" class="text-[11px] text-slate-600 dark:text-slate-400">Dihitung otomatis dari lokasi aktif</p>
-                    </div>
-                    <svg id="qibla-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div id="qibla-acc" class="accordion-body open">
-                    <div class="accordion-inner pt-4 flex flex-col items-center gap-3">
-                        <div class="relative w-36 h-36 rounded-full border-2 border-emerald-500/40 bg-slate-100/70 dark:bg-slate-800/60 flex items-center justify-center shadow-inner">
-                            <span class="absolute top-1.5 text-[10px] font-bold text-slate-500">U</span>
-                            <span class="absolute bottom-1.5 text-[10px] font-bold text-slate-500">S</span>
-                            <span class="absolute left-2 text-[10px] font-bold text-slate-500">B</span>
-                            <span class="absolute right-2 text-[10px] font-bold text-slate-500">T</span>
-                            <div id="qibla-needle" class="w-full h-full flex items-center justify-center transition-transform duration-500">
-                                <svg class="w-16 h-16 -mt-6 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 2L6 18l6-3 6 3L12 2z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <p id="qibla-degree" class="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">-</p>
-                        <button onclick="enableCompassSensor()" aria-label="Aktifkan sensor kompas HP" title="Aktifkan Sensor Kompas" class="w-10 h-10 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center transition">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.6-5.6 2.1 2.1-5.6 5.6-2.1z"/></svg>
+                    <div class="flex gap-2">
+                        <select id="city-select" onchange="selectCity(this.value)" class="glass-select flex-1 min-w-0 rounded-xl px-3 py-2.5 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="GPS">Lokasi GPS (Otomatis)</option>
+                        </select>
+                        <button onclick="detectGPS()" aria-label="Deteksi lokasi GPS" title="Deteksi GPS" class="tap-feedback magnetic-btn w-11 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </button>
-                        <p id="compass-status" class="text-[11px] text-center text-slate-500 dark:text-slate-400">Arahkan bagian atas HP ke Utara bila sensor kompas tidak aktif.</p>
                     </div>
-                </div>
-            </section>
 
-            <!-- Pengaturan Notifikasi & Auto-Play Suara Azan -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-sm">
-                <button onclick="toggleAccordion('azan-acc')" class="w-full flex items-center justify-between text-left">
-                    <div>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Pengingat & Suara Azan</h2>
-                        <p id="azan-status-mini" class="text-[11px] text-slate-600 dark:text-slate-400">Notifikasi belum diaktifkan</p>
+                    <div class="flex gap-2">
+                        <input id="city-search-input" type="text" placeholder="Cari kota / kecamatan lain (mis. Muara Muntai)" class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="searchCustomCity()" aria-label="Cari lokasi" title="Cari" class="tap-feedback w-10 shrink-0 rounded-xl bg-slate-200/85 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-800 dark:text-slate-100 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        </button>
                     </div>
-                    <svg id="azan-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div id="azan-acc" class="accordion-body">
-                    <div class="accordion-inner pt-4 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Notifikasi Waktu Shalat</span>
-                            <button id="azan-notif-btn" onclick="requestAzanNotification()" aria-label="Aktifkan notifikasi waktu shalat" title="Notifikasi" class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            </button>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Auto-Play Suara Azan</span>
-                            <button id="azan-autoplay-btn" onclick="toggleAzanAutoplay()" aria-label="Aktifkan atau nonaktifkan auto-play azan" role="switch" aria-checked="false" class="w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-700 p-0.5 transition-colors flex items-center">
-                                <span id="azan-autoplay-knob" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform translate-x-0"></span>
-                            </button>
-                        </div>
-                        <div class="space-y-1.5">
-                            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block">Pilihan Suara Muazin</label>
-                            <select id="azan-muazin" onchange="saveAzanSettings()" class="w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100">
-                                <option value="afasy">Misyari Rasyid Al-Afasy</option>
-                                <option value="makkah">Azan Makkah</option>
-                                <option value="madinah">Azan Madinah</option>
-                            </select>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="previewAzan()" aria-label="Preview suara azan" title="Preview Suara" class="flex-1 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500/15 flex items-center justify-center transition">
-                                <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                            <button onclick="stopAzanPreview()" aria-label="Hentikan preview suara azan" title="Stop" class="w-12 h-9 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center transition">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-                            </button>
-                        </div>
-                        <p id="azan-audio-status" class="text-[11px] text-slate-500 dark:text-slate-400">Auto-play berjalan selama tab halaman terbuka.</p>
-                        <audio id="azan-audio" preload="none"></audio>
-                    </div>
-                </div>
-            </section>
 
-            <!-- Doa Harian Terkategori + Pencarian + Salin/Bagikan -->
-            <section class="liquid-glass rounded-3xl p-5 shadow-sm">
-                <button onclick="toggleAccordion('doa-acc')" class="w-full flex items-center justify-between text-left">
-                    <div>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Kumpulan Doa Pilihan</h2>
-                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Filter kategori, pencarian & bagikan</p>
-                    </div>
-                    <svg id="doa-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div id="doa-acc" class="accordion-body open">
-                    <div class="accordion-inner pt-3 space-y-3">
-                        <input id="doa-search" type="text" oninput="renderDoaList()" placeholder="Cari doa..." class="w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="setDoaCategory('Semua')" class="doa-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white transition">Semua</button>
-                            <button onclick="setDoaCategory('Pagi')" class="doa-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Pagi</button>
-                            <button onclick="setDoaCategory('Petang')" class="doa-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Petang</button>
-                            <button onclick="setDoaCategory('Harian')" class="doa-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Harian</button>
-                            <button onclick="setDoaCategory('Perjalanan')" class="doa-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Perjalanan</button>
+                    <p id="location-status" class="text-[11px] text-slate-600 dark:text-slate-400">Menampilkan jadwal wilayah Bontang (Kemenag RI).</p>
+                    <div id="prayer-list-vertical" class="space-y-2 pt-1"></div>
+                </section>
+            </div>
+
+            <!-- Kolom Kanan: Kiblat, Azan, Doa -->
+            <div class="space-y-3 lg:space-y-4 lg:col-span-6">
+                <!-- Kompas Arah Kiblat -->
+                <section class="liquid-glass spotlight-card rounded-3xl p-5">
+                    <button onclick="toggleAccordion('qibla-acc')" class="w-full flex items-center justify-between text-left">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white">Arah Kiblat</h2>
+                            <p id="qibla-subtitle" class="text-[11px] text-slate-600 dark:text-slate-400">Dihitung otomatis dari lokasi aktif</p>
                         </div>
-                        <div id="doa-list-container" class="space-y-3"></div>
+                        <svg id="qibla-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="qibla-acc" class="accordion-body open">
+                        <div class="accordion-inner pt-4 flex flex-col items-center gap-3">
+                            <div class="relative w-36 h-36 rounded-full border-2 border-emerald-500/40 bg-slate-100/70 dark:bg-slate-800/60 flex items-center justify-center shadow-inner">
+                                <span class="absolute top-1.5 text-[10px] font-bold text-slate-500">U</span>
+                                <span class="absolute bottom-1.5 text-[10px] font-bold text-slate-500">S</span>
+                                <span class="absolute left-2 text-[10px] font-bold text-slate-500">B</span>
+                                <span class="absolute right-2 text-[10px] font-bold text-slate-500">T</span>
+                                <div id="qibla-needle" class="w-full h-full flex items-center justify-center transition-transform duration-500">
+                                    <svg class="w-16 h-16 -mt-6 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L6 18l6-3 6 3L12 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p id="qibla-degree" class="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">-</p>
+                            <button onclick="enableCompassSensor()" aria-label="Aktifkan sensor kompas HP" title="Aktifkan Sensor Kompas" class="tap-feedback w-10 h-10 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.6-5.6 2.1 2.1-5.6 5.6-2.1z"/></svg>
+                            </button>
+                            <p id="compass-status" class="text-[11px] text-center text-slate-500 dark:text-slate-400">Arahkan bagian atas HP ke Utara bila sensor kompas tidak aktif.</p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                <!-- Pengaturan Notifikasi & Auto-Play Suara Azan -->
+                <section class="liquid-glass spotlight-card rounded-3xl p-5">
+                    <button onclick="toggleAccordion('azan-acc')" class="w-full flex items-center justify-between text-left">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white">Pengingat & Suara Azan</h2>
+                            <p id="azan-status-mini" class="text-[11px] text-slate-600 dark:text-slate-400">Notifikasi belum diaktifkan</p>
+                        </div>
+                        <svg id="azan-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="azan-acc" class="accordion-body">
+                        <div class="accordion-inner pt-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Notifikasi Waktu Shalat</span>
+                                <button id="azan-notif-btn" onclick="requestAzanNotification()" aria-label="Aktifkan notifikasi waktu shalat" title="Notifikasi" class="tap-feedback w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Auto-Play Suara Azan</span>
+                                <button id="azan-autoplay-btn" onclick="toggleAzanAutoplay()" aria-label="Aktifkan atau nonaktifkan auto-play azan" role="switch" aria-checked="false" class="w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-700 p-0.5 transition-colors flex items-center">
+                                    <span id="azan-autoplay-knob" class="w-5 h-5 rounded-full bg-white shadow transform translate-x-0"></span>
+                                </button>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block">Pilihan Suara Muazin</label>
+                                <select id="azan-muazin" onchange="saveAzanSettings()" class="glass-select w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100">
+                                    <option value="afasy">Misyari Rasyid Al-Afasy</option>
+                                    <option value="makkah">Azan Makkah</option>
+                                    <option value="madinah">Azan Madinah</option>
+                                </select>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="previewAzan()" aria-label="Preview suara azan" title="Preview Suara" class="tap-feedback flex-1 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500/15 flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                                <button onclick="stopAzanPreview()" aria-label="Hentikan preview suara azan" title="Stop" class="tap-feedback w-12 h-9 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+                                </button>
+                            </div>
+                            <p id="azan-audio-status" class="text-[11px] text-slate-500 dark:text-slate-400">Auto-play berjalan selama tab halaman terbuka.</p>
+                            <audio id="azan-audio" preload="none"></audio>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Doa Harian Terkategori + Pencarian + Salin/Bagikan -->
+                <section class="liquid-glass spotlight-card rounded-3xl p-5">
+                    <button onclick="toggleAccordion('doa-acc')" class="w-full flex items-center justify-between text-left">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white">Kumpulan Doa Pilihan</h2>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400">Filter kategori, pencarian & bagikan</p>
+                        </div>
+                        <svg id="doa-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="doa-acc" class="accordion-body open">
+                        <div class="accordion-inner pt-3 space-y-3">
+                            <input id="doa-search" type="text" oninput="renderDoaList()" placeholder="Cari doa..." class="w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setDoaCategory('Semua')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Semua</button>
+                                <button onclick="setDoaCategory('Pagi')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pagi</button>
+                                <button onclick="setDoaCategory('Petang')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Petang</button>
+                                <button onclick="setDoaCategory('Harian')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Harian</button>
+                                <button onclick="setDoaCategory('Perjalanan')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Perjalanan</button>
+                            </div>
+                            <div id="doa-list-container" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </div>
 
     </main>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" title="Kembali ke atas" class="liquid-glass magnetic-btn fixed bottom-20 right-4 lg:right-8 z-30 w-10 h-10 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-400 opacity-0 translate-y-3 pointer-events-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+    </button>
 
     <!-- Modal Baca Selengkapnya -->
     <div id="news-modal" onclick="closeNewsModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="liquid-glass rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3">
                 <span id="modal-news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">Hikmah</span>
-                <button onclick="closeNewsModal()" aria-label="Tutup modal" title="Tutup" class="w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <button onclick="closeNewsModal()" aria-label="Tutup modal" title="Tutup" class="tap-feedback w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -678,22 +929,22 @@
             <p id="modal-news-day" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
             <p id="modal-news-content" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
             <div class="flex gap-2 pt-2">
-                <button onclick="shareCurrentNews()" aria-label="Bagikan" title="Bagikan" class="flex-1 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center transition">
+                <button onclick="shareCurrentNews(this)" aria-label="Bagikan" title="Bagikan" class="tap-feedback flex-1 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                 </button>
-                <button onclick="closeNewsModal()" aria-label="Tutup" title="Tutup" class="flex-1 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition">
+                <button onclick="closeNewsModal()" aria-label="Tutup" title="Tutup" class="tap-feedback flex-1 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Panduan Tambah ke Home Screen (iOS / Browser Lain) -->
+    <!-- Modal Panduan Tambah ke Home Screen -->
     <div id="install-modal" onclick="closeInstallModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="liquid-glass rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-3" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3">
                 <span class="text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full">Shortcut Home Screen</span>
-                <button onclick="closeInstallModal()" aria-label="Tutup panduan" class="w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <button onclick="closeInstallModal()" aria-label="Tutup panduan" class="tap-feedback w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -704,30 +955,53 @@
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 <strong>iPhone (Safari):</strong> ketuk ikon <strong>Bagikan</strong> di bawah layar lalu pilih <strong>Add to Home Screen</strong>.
             </p>
-            <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Mengerti</button>
+            <button onclick="closeInstallModal()" class="tap-feedback w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Mengerti</button>
         </div>
     </div>
 
     <!-- Toast -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none translate-y-2"></div>
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/92 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"></div>
 
     <!-- Bottom Liquid Capsule Navbar (ICON ONLY) -->
-    <nav id="bottom-navbar" aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[228px] liquid-glass rounded-full p-1.5 shadow-2xl">
+    <nav id="bottom-navbar" aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[236px] liquid-glass rounded-full p-1.5">
         <div id="nav-track" class="relative flex items-center justify-between gap-1">
             <div id="liquid-capsule"></div>
-            <button data-nav-tab="home" onclick="switchTab('home')" aria-label="Beranda" title="Beranda" class="nav-tab-btn relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-300 transition-colors">
+            <button data-nav-tab="home" onclick="switchTab('home')" aria-label="Beranda" title="Beranda" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-300 transition-colors">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
             </button>
-            <button data-nav-tab="quran" onclick="switchTab('quran')" aria-label="Al-Qur'an" title="Al-Qur'an" class="nav-tab-btn relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
+            <button data-nav-tab="quran" onclick="switchTab('quran')" aria-label="Al-Qur'an" title="Al-Qur'an" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </button>
-            <button data-nav-tab="prayer" onclick="switchTab('prayer')" aria-label="Jadwal" title="Jadwal" class="nav-tab-btn relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
+            <button data-nav-tab="prayer" onclick="switchTab('prayer')" aria-label="Jadwal" title="Jadwal" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </button>
         </div>
     </nav>
 
     <script>
+        // ===== UTILS =====
+        const ICON_SHARE = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>';
+        const ICON_CHECK_DRAW = '<svg class="w-3.5 h-3.5 check-draw text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>';
+        const ICON_PLAY = '<svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        const ICON_STOP = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function flashCheckIcon(btn) {
+            if (!btn) return;
+            const prevHtml = btn.dataset.prevIcon || btn.innerHTML;
+            btn.dataset.prevIcon = prevHtml;
+            btn.innerHTML = ICON_CHECK_DRAW;
+            clearTimeout(btn._checkTimer);
+            btn._checkTimer = setTimeout(() => {
+                btn.innerHTML = btn.dataset.prevIcon;
+            }, 1400);
+        }
+
         // ===== PWA INSTALL SHORTCUT =====
         let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -774,7 +1048,7 @@
             return `${y}-${m}-${d}`;
         }
 
-        // ===== TOAST & SHARE =====
+        // ===== TOAST & SHARE (Magic UI Copy -> Check Feedback) =====
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById('toast');
@@ -784,10 +1058,11 @@
             toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2200);
         }
 
-        async function shareOrCopy(title, text) {
+        async function shareOrCopy(title, text, triggerBtn = null) {
             if (navigator.share) {
                 try {
                     await navigator.share({ title, text });
+                    flashCheckIcon(triggerBtn);
                     return;
                 } catch (e) {
                     if (e.name === 'AbortError') return;
@@ -795,6 +1070,7 @@
             }
             try {
                 await navigator.clipboard.writeText(text);
+                flashCheckIcon(triggerBtn);
                 showToast('Berhasil disalin ke clipboard');
             } catch (e) {
                 const ta = document.createElement('textarea');
@@ -805,6 +1081,7 @@
                 ta.select();
                 try {
                     document.execCommand('copy');
+                    flashCheckIcon(triggerBtn);
                     showToast('Berhasil disalin ke clipboard');
                 } catch (err) {
                     showToast('Tidak bisa menyalin di browser ini');
@@ -841,6 +1118,33 @@
             });
         }
 
+        function isDesktopView() {
+            return window.matchMedia('(min-width: 1024px)').matches;
+        }
+
+        function syncQuranDesktopLayout() {
+            const emptyEl = document.getElementById('quran-desktop-empty');
+            const readerEl = document.getElementById('quran-reader-view');
+            const listEl = document.getElementById('quran-list-view');
+            if (!emptyEl || !readerEl || !listEl) return;
+
+            if (isDesktopView()) {
+                listEl.classList.remove('hidden');
+                if (currentSurahDetail) {
+                    emptyEl.classList.add('hidden');
+                    emptyEl.classList.remove('lg:flex');
+                    readerEl.classList.remove('hidden');
+                } else {
+                    emptyEl.classList.remove('hidden');
+                    emptyEl.classList.add('lg:flex');
+                    readerEl.classList.add('hidden');
+                }
+            } else {
+                emptyEl.classList.add('hidden');
+                emptyEl.classList.remove('lg:flex');
+            }
+        }
+
         function switchTab(tabName) {
             activeTabName = tabName;
             ['home', 'quran', 'prayer'].forEach(name => {
@@ -854,7 +1158,10 @@
                 }
             });
             moveLiquidCapsule(tabName);
-            if (tabName === 'quran' && !quranListLoaded) loadSurahList();
+            if (tabName === 'quran') {
+                if (!quranListLoaded) loadSurahList();
+                syncQuranDesktopLayout();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1054,7 +1361,17 @@
             applyThemeMeta(isDark);
         }
 
-        // ===== TANGGAL MASEHI + HIJRIYAH (ALADHAN + FALLBACK NUMERIK BEBAS BUG) =====
+        // ===== TANGGAL MASEHI + HIJRIYAH (DATE-KEYED CACHE, BEBAS BUG ANDROID CHROME) =====
+        function readHijriCacheForToday() {
+            const raw = safeGet('mc_hijri_cache_v2', '');
+            if (!raw) return '';
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed?.date === getLocalDateKey() && parsed?.text) return parsed.text;
+            } catch (e) {}
+            return '';
+        }
+
         function computeHijriFallback() {
             try {
                 const parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
@@ -1091,7 +1408,7 @@
                 ? HIJRI_MONTHS_ID[monthNum - 1]
                 : (hijriObj?.month?.en || '');
             currentHijriText = `${hijriObj.day} ${monthName} ${hijriObj.year} H`;
-            safeSet('mc_hijri_cache', currentHijriText);
+            safeSet('mc_hijri_cache_v2', JSON.stringify({ date: getLocalDateKey(), text: currentHijriText }));
             updateFullDate();
         }
 
@@ -1140,7 +1457,7 @@
             }
         }
 
-        // ===== PELACAK SHALAT WAJIB HARIAN (5 WAKTU) =====
+        // ===== PELACAK SHALAT WAJIB HARIAN (5 WAKTU + CHECK DRAW) =====
         function getPrayerTrackerState() {
             const today = getLocalDateKey();
             try {
@@ -1169,9 +1486,9 @@
             document.getElementById('prayer-tracker-grid').innerHTML = WAJIB_PRAYERS.map(name => {
                 const checked = Boolean(state.done[name]);
                 return `
-                    <button onclick="togglePrayerDone('${name}')" aria-pressed="${checked}" class="rounded-2xl py-2 px-1 flex flex-col items-center gap-1 border transition ${checked ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm' : 'bg-slate-100/80 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-transparent hover:border-emerald-500/35'}">
+                    <button onclick="togglePrayerDone('${name}')" aria-pressed="${checked}" class="tap-feedback rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 border ${checked ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-600/25' : 'bg-slate-100/80 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-transparent hover:border-emerald-500/35'}">
                         <span class="w-4 h-4 rounded-full flex items-center justify-center ${checked ? 'bg-white/25' : 'border border-slate-400/60 dark:border-slate-500'}">
-                            ${checked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+                            ${checked ? '<svg class="w-3 h-3 check-draw" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
                         </span>
                         <span class="text-[10px] font-semibold leading-none">${name === 'Maghrib' ? 'Magrib' : name}</span>
                     </button>
@@ -1179,7 +1496,7 @@
             }).join('');
         }
 
-        // ===== PELACAK KHATAM & STREAK (ZONA WAKTU LOKAL) =====
+        // ===== PELACAK KHATAM & STREAK =====
         function recordReadingActivity() {
             const now = new Date();
             const today = getLocalDateKey(now);
@@ -1214,6 +1531,9 @@
                 btn.classList.toggle('bg-emerald-500/15', !done);
                 btn.classList.toggle('text-emerald-700', !done);
                 btn.classList.toggle('dark:text-emerald-400', !done);
+                btn.innerHTML = done
+                    ? '<svg class="w-4 h-4 check-draw" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                    : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
             }
         }
 
@@ -1248,10 +1568,10 @@
             renderDoaList();
         }
 
-        function shareDoa(index) {
+        function shareDoa(index, btn) {
             const d = DOA_DATA[index];
             if (!d) return;
-            shareOrCopy(d.title, `${d.title}\n\n${d.arab}\n\n${d.latin}\n\n"${d.arti}"\n— Muslim Companion`);
+            shareOrCopy(d.title, `${d.title}\n\n${d.arab}\n\n${d.latin}\n\n"${d.arti}"\n— Muslim Companion`, btn);
         }
 
         function renderDoaList() {
@@ -1270,22 +1590,22 @@
             container.innerHTML = list.map(d => `
                 <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 p-3.5">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex-1 min-w-0">${d.title}</p>
+                        <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex-1 min-w-0">${escapeHtml(d.title)}</p>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-medium">${d.category}</span>
-                            <button onclick="shareDoa(${d.idx})" aria-label="Salin atau bagikan ${d.title}" title="Bagikan / Salin" class="w-7 h-7 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center transition">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-medium">${escapeHtml(d.category)}</span>
+                            <button onclick="shareDoa(${d.idx}, this)" aria-label="Salin atau bagikan ${escapeHtml(d.title)}" title="Bagikan / Salin" class="tap-feedback w-7 h-7 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
+                                ${ICON_SHARE}
                             </button>
                         </div>
                     </div>
-                    <p class="font-amiri text-xl text-right leading-loose text-slate-900 dark:text-white" dir="rtl">${d.arab}</p>
-                    <p class="text-[11px] italic text-slate-600 dark:text-slate-400 mt-1.5">${d.latin}</p>
-                    <p class="text-xs text-slate-700 dark:text-slate-300 mt-1">"${d.arti}"</p>
+                    <p class="font-amiri text-xl text-right leading-loose text-slate-900 dark:text-white" dir="rtl">${escapeHtml(d.arab)}</p>
+                    <p class="text-[11px] italic text-slate-600 dark:text-slate-400 mt-1.5">${escapeHtml(d.latin)}</p>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 mt-1">"${escapeHtml(d.arti)}"</p>
                 </div>
             `).join('');
         }
 
-        // ===== ARAH KIBLAT =====
+        // ===== ARAH KIBLAT (PRIORITAS deviceorientationabsolute DI ANDROID) =====
         function computeQiblaBearing(lat, lon) {
             const toRad = Math.PI / 180;
             const lat1 = lat * toRad;
@@ -1331,7 +1651,8 @@
                 }
             }
             if (!compassActive) {
-                window.addEventListener('deviceorientation', handleDeviceOrientation);
+                const eventName = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
+                window.addEventListener(eventName, handleDeviceOrientation);
                 compassActive = true;
                 showToast('Sensor kompas diaktifkan');
             }
@@ -1361,7 +1682,6 @@
                 renderPrayerCards(next.name);
             }
 
-            // Reset daily prayer tracker at midnight automatically
             const trackerState = getPrayerTrackerState();
             if (trackerState.date !== getLocalDateKey(now)) renderPrayerTracker();
 
@@ -1425,9 +1745,9 @@
                 const active = name === nextName;
                 const isSecondary = name === 'Imsak' || name === 'Syuruq';
                 return `
-                    <div class="liquid-glass px-3.5 py-3 rounded-2xl text-center min-w-[78px] shadow-sm transition ${active ? 'border-emerald-500/70 bg-emerald-500/15 ring-1 ring-emerald-500/50' : ''}">
-                        <p class="text-[11px] font-semibold ${active ? 'text-emerald-700 dark:text-emerald-400' : isSecondary ? 'text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}">${name}</p>
-                        <p class="text-sm font-bold mt-0.5 tabular-nums text-slate-900 dark:text-white">${currentTimings[name]}</p>
+                    <div class="liquid-glass snap-start px-3 lg:px-2 py-2.5 lg:py-3 rounded-2xl text-center min-w-[74px] lg:min-w-0 tap-feedback ${active ? 'active-prayer-card' : ''}">
+                        <p class="text-[10px] lg:text-[11px] font-semibold ${active ? 'text-emerald-700 dark:text-emerald-300' : isSecondary ? 'text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}">${name}</p>
+                        <p class="text-xs lg:text-sm font-bold mt-0.5 tabular-nums text-slate-900 dark:text-white">${currentTimings[name]}</p>
                     </div>
                 `;
             }).join('');
@@ -1472,7 +1792,7 @@
                     currentTimings = { ...CITY_DATA[label].timings };
                     document.getElementById('location-status').textContent = `Mode offline: menampilkan perkiraan jadwal ${label}.`;
                 } else {
-                    document.getElementById('location-status').textContent = 'Gagal terhubung ke server jadwal. Cek koneksi internet.';
+                    document.getElementById('location-status').textContent = `Mode offline: tidak dapat memperbarui jadwal ${label}. Menampilkan jadwal terakhir.`;
                 }
             }
             lastRenderedPrayerKey = '';
@@ -1566,7 +1886,7 @@
             if (btn) {
                 btn.title = notifOn ? 'Notifikasi aktif' : 'Aktifkan notifikasi';
                 btn.innerHTML = notifOn
-                    ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                    ? '<svg class="w-4 h-4 check-draw" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
                     : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>';
             }
 
@@ -1629,9 +1949,6 @@
         }
 
         // ===== AL-QUR'AN 30 JUZ + AUDIO PER AYAT + AUTO-SCROLL =====
-        const ICON_PLAY = '<svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-        const ICON_STOP = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
-
         function populateJuzFilter() {
             const select = document.getElementById('juz-filter');
             for (let i = 1; i <= 30; i++) {
@@ -1655,10 +1972,11 @@
             updateArabicFontLabel();
         }
 
-        function saveBookmark(surahNomor, surahName, ayatNomor) {
+        function saveBookmark(surahNomor, surahName, ayatNomor, btn = null) {
             safeSet('mc_last_read', JSON.stringify({ surahNomor, surahName, ayatNomor }));
             recordReadingActivity();
             renderLastReadCard();
+            flashCheckIcon(btn);
             showToast(`Ditandai: ${surahName} ayat ${ayatNomor}`);
         }
 
@@ -1728,16 +2046,17 @@
         function renderSurahList(list) {
             document.getElementById('surah-list-container').innerHTML = list.map(s => {
                 const done = completedSurahs.has(s.nomor);
+                const isActive = currentSurahDetail?.nomor === s.nomor;
                 return `
-                    <button onclick="openSurah(${s.nomor})" class="w-full text-left rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 hover:bg-emerald-500/10 border ${done ? 'border-emerald-500/40' : 'border-transparent'} hover:border-emerald-500/30 px-3.5 py-3 flex items-center justify-between gap-3 transition">
+                    <button onclick="openSurah(${s.nomor})" class="tap-feedback w-full text-left rounded-2xl ${isActive ? 'bg-emerald-500/15 border-emerald-500/50' : 'bg-slate-100/80 dark:bg-slate-800/60 hover:bg-emerald-500/10'} border ${done && !isActive ? 'border-emerald-500/40' : (!isActive ? 'border-transparent' : '')} hover:border-emerald-500/30 px-3.5 py-3 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-8 h-8 shrink-0 rounded-full ${done ? 'bg-emerald-600 text-white' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'} text-xs font-bold flex items-center justify-center tabular-nums">${done ? '✓' : s.nomor}</span>
                             <div class="min-w-0">
-                                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${s.namaLatin}</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${s.arti} • ${s.tempatTurun} • ${s.jumlahAyat} Ayat</p>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(s.namaLatin)}</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(s.arti)} • ${escapeHtml(s.tempatTurun)} • ${s.jumlahAyat} Ayat</p>
                             </div>
                         </div>
-                        <span class="font-amiri text-xl text-emerald-700 dark:text-emerald-400 shrink-0">${s.nama}</span>
+                        <span class="font-amiri text-xl text-emerald-700 dark:text-emerald-400 shrink-0">${escapeHtml(s.nama)}</span>
                     </button>
                 `;
             }).join('');
@@ -1745,8 +2064,10 @@
 
         function showSurahList() {
             stopAllQuranAudio();
-            document.getElementById('quran-reader-view').classList.add('hidden');
-            document.getElementById('quran-list-view').classList.remove('hidden');
+            if (!isDesktopView()) {
+                document.getElementById('quran-reader-view').classList.add('hidden');
+                document.getElementById('quran-list-view').classList.remove('hidden');
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1758,7 +2079,11 @@
 
         async function openSurah(nomor, scrollToAyat = null) {
             stopAllQuranAudio();
-            document.getElementById('quran-list-view').classList.add('hidden');
+            if (!isDesktopView()) {
+                document.getElementById('quran-list-view').classList.add('hidden');
+            }
+            document.getElementById('quran-desktop-empty').classList.add('hidden');
+            document.getElementById('quran-desktop-empty').classList.remove('lg:flex');
             document.getElementById('quran-reader-view').classList.remove('hidden');
             document.getElementById('reader-surah-meta').textContent = `Surah ke-${nomor}`;
             document.getElementById('reader-surah-title').textContent = 'Memuat surah...';
@@ -1766,7 +2091,7 @@
             document.getElementById('reader-surah-arabic').textContent = '';
             document.getElementById('reader-bismillah').classList.add('hidden');
             document.getElementById('reader-ayat-list').innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-6">Mengambil ayat...</p>';
-            if (!scrollToAyat) window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!scrollToAyat && !isDesktopView()) window.scrollTo({ top: 0, behavior: 'smooth' });
 
             let detail = surahCache[nomor];
             if (!detail) {
@@ -1789,6 +2114,8 @@
             }
 
             currentSurahDetail = detail;
+            if (allSurahs.length) renderSurahList(getFilteredSurahs());
+
             document.getElementById('reader-surah-meta').textContent = `Surah ${detail.nomor} • ${detail.tempatTurun} • ${detail.jumlahAyat} Ayat`;
             document.getElementById('reader-surah-title').textContent = detail.namaLatin;
             document.getElementById('reader-surah-meaning').textContent = detail.arti;
@@ -1800,26 +2127,26 @@
             setSurahAudioSource();
             updateKhatamUI();
 
-            const safeName = (detail.namaLatin || '').replace(/'/g, "\\'");
+            const safeNameAttr = escapeHtml(detail.namaLatin || '').replace(/'/g, "\\'");
             document.getElementById('reader-ayat-list').innerHTML = detail.ayat.map(a => `
-                <div id="ayat-card-${a.nomorAyat}" class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-transparent p-3.5 space-y-2 transition">
+                <div id="ayat-card-${a.nomorAyat}" class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-transparent p-3.5 lg:p-4 space-y-2 transition">
                     <div class="flex items-start justify-between gap-2">
                         <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold flex items-center justify-center tabular-nums">${a.nomorAyat}</span>
-                        <p class="ayat-arab-text font-amiri text-right leading-loose text-slate-900 dark:text-white flex-1" style="font-size: ${arabicFontSize}px;" dir="rtl">${a.teksArab}</p>
+                        <p class="ayat-arab-text font-amiri text-right leading-loose text-slate-900 dark:text-white flex-1" style="font-size: ${arabicFontSize}px;" dir="rtl">${escapeHtml(a.teksArab)}</p>
                     </div>
-                    <p class="text-[11px] italic text-emerald-700 dark:text-emerald-400">${a.teksLatin || ''}</p>
-                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${a.teksIndonesia || ''}</p>
+                    <p class="text-[11px] italic text-emerald-700 dark:text-emerald-400">${escapeHtml(a.teksLatin || '')}</p>
+                    <p class="text-xs lg:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(a.teksIndonesia || '')}</p>
                     <div class="flex items-center gap-2 pt-1">
-                        <button id="ayah-play-btn-${a.nomorAyat}" onclick="playAyahAudio(${a.nomorAyat})" aria-label="Putar ayat ${a.nomorAyat}" title="Putar / Stop" class="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-slate-700/70 text-slate-800 dark:text-slate-100 hover:bg-emerald-500/20 flex items-center justify-center transition">
+                        <button id="ayah-play-btn-${a.nomorAyat}" onclick="playAyahAudio(${a.nomorAyat})" aria-label="Putar ayat ${a.nomorAyat}" title="Putar / Stop" class="tap-feedback w-8 h-8 rounded-full bg-slate-200/80 dark:bg-slate-700/70 text-slate-800 dark:text-slate-100 hover:bg-emerald-500/20 flex items-center justify-center">
                             ${ICON_PLAY}
                         </button>
-                        <button onclick="saveBookmark(${detail.nomor}, '${safeName}', ${a.nomorAyat})" aria-label="Tandai ayat ${a.nomorAyat}" title="Tandai Terakhir Dibaca" class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center transition">
+                        <button onclick="saveBookmark(${detail.nomor}, '${safeNameAttr}', ${a.nomorAyat}, this)" aria-label="Tandai ayat ${a.nomorAyat}" title="Tandai Terakhir Dibaca" class="tap-feedback w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
                         </button>
-                        <button onclick="shareAyat(${a.nomorAyat})" aria-label="Bagikan ayat ${a.nomorAyat}" title="Bagikan" class="w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                        <button onclick="shareAyat(${a.nomorAyat}, this)" aria-label="Bagikan ayat ${a.nomorAyat}" title="Bagikan" class="tap-feedback w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
+                            ${ICON_SHARE}
                         </button>
-                        <button onclick="toggleTafsir(${detail.nomor}, ${a.nomorAyat})" aria-label="Lihat tafsir ayat ${a.nomorAyat}" title="Tafsir Kemenag" class="w-8 h-8 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 flex items-center justify-center transition">
+                        <button onclick="toggleTafsir(${detail.nomor}, ${a.nomorAyat})" aria-label="Lihat tafsir ayat ${a.nomorAyat}" title="Tafsir Kemenag" class="tap-feedback w-8 h-8 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 flex items-center justify-center">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         </button>
                     </div>
@@ -1897,11 +2224,11 @@
             stopAyahAudio();
         }
 
-        function shareAyat(nomorAyat) {
+        function shareAyat(nomorAyat, btn = null) {
             if (!currentSurahDetail) return;
             const ayat = currentSurahDetail.ayat.find(x => x.nomorAyat === nomorAyat);
             if (!ayat) return;
-            shareOrCopy(`${currentSurahDetail.namaLatin}:${ayat.nomorAyat}`, `${currentSurahDetail.namaLatin} ayat ${ayat.nomorAyat}\n\n${ayat.teksArab}\n\n"${ayat.teksIndonesia}"\n— Muslim Companion`);
+            shareOrCopy(`${currentSurahDetail.namaLatin}:${ayat.nomorAyat}`, `${currentSurahDetail.namaLatin} ayat ${ayat.nomorAyat}\n\n${ayat.teksArab}\n\n"${ayat.teksIndonesia}"\n— Muslim Companion`, btn);
         }
 
         async function toggleTafsir(surahNomor, ayatNomor) {
@@ -1974,12 +2301,18 @@
             }
         }
 
-        // ===== TASBIH DIGITAL =====
+        // ===== TASBIH DIGITAL (NumberFlow pop feedback) =====
         let tasbihCount = Number(safeGet('mc_tasbih', 0));
         let tasbihTarget = Number(safeGet('mc_tasbih_target', 33));
 
-        function updateTasbihUI() {
-            document.getElementById('tasbih-count').textContent = tasbihCount;
+        function updateTasbihUI(bump = false) {
+            const countEl = document.getElementById('tasbih-count');
+            countEl.textContent = tasbihCount;
+            if (bump) {
+                countEl.classList.remove('bump');
+                void countEl.offsetWidth;
+                countEl.classList.add('bump');
+            }
             document.getElementById('tasbih-target').value = String(tasbihTarget);
             const bar = document.getElementById('tasbih-progress-bar');
             const wrap = document.getElementById('tasbih-progress-wrap');
@@ -1997,7 +2330,7 @@
         function setTasbihTarget(val) {
             tasbihTarget = Number(val);
             safeSet('mc_tasbih_target', tasbihTarget);
-            updateTasbihUI();
+            updateTasbihUI(false);
         }
 
         function setTasbihPhrase(label) {
@@ -2022,13 +2355,13 @@
             } else if (navigator.vibrate) {
                 navigator.vibrate(18);
             }
-            updateTasbihUI();
+            updateTasbihUI(true);
         }
 
         function resetTasbih() {
             tasbihCount = 0;
             safeSet('mc_tasbih', tasbihCount);
-            updateTasbihUI();
+            updateTasbihUI(true);
             showToast('Tasbih direset ke 0');
         }
 
@@ -2069,10 +2402,10 @@
             displayCurrentNews();
         }
 
-        function shareCurrentNews() {
+        function shareCurrentNews(btn = null) {
             if (!newsData.length) return;
             const item = newsData[currentNewsIndex];
-            shareOrCopy(item.title, `${item.title}\n\n${item.content}\n— Muslim Companion`);
+            shareOrCopy(item.title, `${item.title}\n\n${item.content}\n— Muslim Companion`, btn);
         }
 
         function openNewsModal() {
@@ -2099,6 +2432,83 @@
             return list;
         }
 
+        // ===== SCROLL REVEAL (1x), STICKY HEADER & BACK TO TOP =====
+        function initScrollEffects() {
+            const header = document.getElementById('site-header');
+            const backBtn = document.getElementById('back-to-top-btn');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const y = window.scrollY;
+                    header.classList.toggle('scrolled', y > 24);
+                    const showBack = y > 320;
+                    backBtn.classList.toggle('opacity-0', !showBack);
+                    backBtn.classList.toggle('translate-y-3', !showBack);
+                    backBtn.classList.toggle('pointer-events-none', !showBack);
+                    ticking = false;
+                });
+            }, { passive: true });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+
+                document.querySelectorAll('.scroll-reveal:not(.revealed)').forEach(el => observer.observe(el));
+            } else {
+                document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('revealed'));
+            }
+        }
+
+        // ===== DESKTOP-ONLY POINTER EFFECTS (ZERO OVERHEAD DI MOBILE) =====
+        function initDesktopPointerEffects() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            // Spotlight Card
+            document.addEventListener('pointermove', (e) => {
+                const card = e.target.closest('.spotlight-card');
+                if (!card) return;
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            }, { passive: true });
+
+            // Magnetic Button
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('pointermove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+                    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+                    btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+                });
+                btn.addEventListener('pointerleave', () => {
+                    btn.style.transform = '';
+                });
+            });
+
+            // Subtle 3D Tilt Card pada Hero Clock Box
+            const hero = document.getElementById('hero-clock-card');
+            if (hero) {
+                hero.addEventListener('pointermove', (e) => {
+                    const rect = hero.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    hero.style.transform = `perspective(900px) rotateX(${(-py * 4.5).toFixed(2)}deg) rotateY(${(px * 4.5).toFixed(2)}deg)`;
+                });
+                hero.addEventListener('pointerleave', () => {
+                    hero.style.transform = '';
+                });
+            }
+        }
+
         // ===== INISIALISASI =====
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
@@ -2107,14 +2517,16 @@
             populateJuzFilter();
             updateTimezoneLabel();
             updateArabicFontLabel();
-            updateTasbihUI();
+            updateTasbihUI(false);
             updateKhatamUI();
             renderPrayerTracker();
             renderLastReadCard();
             renderDoaList();
             loadNews();
+            initScrollEffects();
+            initDesktopPointerEffects();
 
-            currentHijriText = safeGet('mc_hijri_cache', '');
+            currentHijriText = readHijriCacheForToday();
             updateFullDate();
 
             const savedCustom = safeGet('mc_custom_coords', '');
@@ -2146,7 +2558,10 @@
             clockTimer = setInterval(() => updateClockAndCountdown(true), 1000);
 
             requestAnimationFrame(() => moveLiquidCapsule(activeTabName));
-            window.addEventListener('resize', () => moveLiquidCapsule(activeTabName));
+            window.addEventListener('resize', () => {
+                moveLiquidCapsule(activeTabName);
+                syncQuranDesktopLayout();
+            });
 
             document.getElementById('murattal-audio').addEventListener('ended', () => {
                 document.getElementById('audio-icon-play').classList.remove('hidden');

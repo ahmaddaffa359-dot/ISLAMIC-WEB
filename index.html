@@ -717,7 +717,16 @@
                     </select>
                 </div>
 
-                <p id="surah-list-status" class="text-[11px] text-slate-500 dark:text-slate-400">Memuat daftar 114 surah...</p>
+                <div class="flex items-center justify-between gap-2">
+                    <p id="surah-list-status" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Memuat daftar 114 surah...</p>
+                    <button id="offline-dl-btn" onclick="downloadAllSurahsOffline()" title="Simpan 114 surah untuk dibaca offline" class="tap-feedback shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+                        <span id="offline-dl-label">Offline</span>
+                    </button>
+                </div>
+                <div id="offline-dl-progress-wrap" class="hidden w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div id="offline-dl-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                </div>
                 <div id="surah-list-container" class="space-y-2 max-h-[62vh] lg:max-h-[66vh] overflow-y-auto pr-0.5 scrollbar-none"></div>
             </section>
 
@@ -1059,6 +1068,169 @@
             } catch (e) {}
         }
 
+        // ===== INDEXEDDB OFFLINE CACHE (ZERO DEPENDENCY) =====
+        const MC_DB_NAME = 'muslim_companion_db';
+        const MC_DB_STORE = 'kv';
+        let mcDbPromise = null;
+
+        function openMcDB() {
+            if (!('indexedDB' in window)) return Promise.resolve(null);
+            if (mcDbPromise) return mcDbPromise;
+            mcDbPromise = new Promise((resolve) => {
+                try {
+                    const req = indexedDB.open(MC_DB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(MC_DB_STORE)) {
+                            db.createObjectStore(MC_DB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+            return mcDbPromise;
+        }
+
+        async function idbGet(key) {
+            const db = await openMcDB();
+            if (!db) return null;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(MC_DB_STORE, 'readonly');
+                    const req = tx.objectStore(MC_DB_STORE).get(key);
+                    req.onsuccess = () => resolve(req.result ?? null);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function idbSet(key, val) {
+            const db = await openMcDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(MC_DB_STORE, 'readwrite');
+                    tx.objectStore(MC_DB_STORE).put(val, key);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        async function idbCountSurahs() {
+            const db = await openMcDB();
+            if (!db) return 0;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(MC_DB_STORE, 'readonly');
+                    const req = tx.objectStore(MC_DB_STORE).getAllKeys();
+                    req.onsuccess = () => {
+                        const keys = req.result || [];
+                        resolve(keys.filter((k) => typeof k === 'string' && k.startsWith('surah_detail_')).length);
+                    };
+                    req.onerror = () => resolve(0);
+                } catch (e) {
+                    resolve(0);
+                }
+            });
+        }
+
+        async function refreshOfflineBtnLabel() {
+            const lbl = document.getElementById('offline-dl-label');
+            if (!lbl) return;
+            const count = await idbCountSurahs();
+            if (count >= 114) {
+                lbl.textContent = '114 ✓';
+            } else if (count > 0) {
+                lbl.textContent = `${count}/114`;
+            } else {
+                lbl.textContent = 'Offline';
+            }
+        }
+
+        let isDownloadingOffline = false;
+        async function downloadAllSurahsOffline() {
+            if (isDownloadingOffline) return;
+            const btn = document.getElementById('offline-dl-btn');
+            const lbl = document.getElementById('offline-dl-label');
+            const wrap = document.getElementById('offline-dl-progress-wrap');
+            const bar = document.getElementById('offline-dl-progress-bar');
+
+            const existing = await idbCountSurahs();
+            if (existing >= 114) {
+                showToast('Semua 114 surah sudah tersimpan offline');
+                return;
+            }
+            if (!navigator.onLine) {
+                showToast('Hubungkan internet untuk mengunduh surah');
+                return;
+            }
+
+            isDownloadingOffline = true;
+            btn.disabled = true;
+            wrap.classList.remove('hidden');
+            let done = 0;
+
+            try {
+                // Pastikan daftar surah juga tersimpan
+                if (!allSurahs.length) {
+                    const resList = await fetch('https://equran.id/api/v2/surat');
+                    if (resList.ok) {
+                        const j = await resList.json();
+                        if (Array.isArray(j?.data) && j.data.length) {
+                            allSurahs = j.data;
+                            quranListLoaded = true;
+                            await idbSet('surah_list', allSurahs);
+                        }
+                    }
+                }
+
+                // Unduh dalam batch kecil (4 sekaligus) agar HP tetap lancar
+                const batchSize = 4;
+                for (let i = 1; i <= 114; i += batchSize) {
+                    const tasks = [];
+                    for (let n = i; n < i + batchSize && n <= 114; n++) {
+                        tasks.push((async (num) => {
+                            const cached = await idbGet(`surah_detail_${num}`);
+                            if (cached && Array.isArray(cached.ayat)) {
+                                surahCache[num] = cached;
+                                done += 1;
+                                return;
+                            }
+                            const res = await fetch(`https://equran.id/api/v2/surat/${num}`);
+                            if (!res.ok) throw new Error(`Surah ${num} gagal`);
+                            const json = await res.json();
+                            if (json?.data?.ayat) {
+                                surahCache[num] = json.data;
+                                await idbSet(`surah_detail_${num}`, json.data);
+                            }
+                            done += 1;
+                        })(n));
+                    }
+                    await Promise.all(tasks);
+                    const pct = Math.min(100, (done / 114) * 100);
+                    bar.style.width = `${pct.toFixed(0)}%`;
+                    lbl.textContent = `${done}/114`;
+                }
+                showToast('Selesai! 114 surah siap dibaca offline');
+            } catch (e) {
+                showToast(`Terhenti di ${done}/114. Coba lagi saat online`);
+            } finally {
+                isDownloadingOffline = false;
+                btn.disabled = false;
+                setTimeout(() => wrap.classList.add('hidden'), 1200);
+                refreshOfflineBtnLabel();
+            }
+        }
+
+
         function getLocalDateKey(date = new Date()) {
             const y = date.getFullYear();
             const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1176,6 +1348,9 @@
                 }
             });
             moveLiquidCapsule(tabName);
+            if (tabName === 'home') {
+                requestAnimationFrame(() => setTimeout(centerActivePrayerCard, 80));
+            }
             if (tabName === 'quran') {
                 if (!quranListLoaded) loadSurahList();
                 syncQuranDesktopLayout();
@@ -1757,18 +1932,28 @@
             return `${hrs}:${mins}:${secs}`;
         }
 
+        function centerActivePrayerCard() {
+            if (isDesktopView()) return;
+            const strip = document.getElementById('prayer-times-container')?.parentElement;
+            const activeCard = document.querySelector('#prayer-times-container .active-prayer-card');
+            if (!strip || !activeCard) return;
+            const targetLeft = activeCard.offsetLeft - (strip.clientWidth / 2) + (activeCard.offsetWidth / 2);
+            strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+
         function renderPrayerCards(nextName) {
             const order = DISPLAY_TIMING_ORDER.filter(name => Boolean(currentTimings[name]));
             document.getElementById('prayer-times-container').innerHTML = order.map(name => {
                 const active = name === nextName;
                 const isSecondary = name === 'Imsak' || name === 'Syuruq';
                 return `
-                    <div class="liquid-glass snap-start px-3 lg:px-2 py-2.5 lg:py-3 rounded-2xl text-center min-w-[74px] lg:min-w-0 tap-feedback ${active ? 'active-prayer-card' : ''}">
+                    <div class="liquid-glass snap-center px-3 lg:px-2 py-2.5 lg:py-3 rounded-2xl text-center min-w-[74px] lg:min-w-0 tap-feedback ${active ? 'active-prayer-card' : ''}">
                         <p class="text-[10px] lg:text-[11px] font-semibold ${active ? 'text-emerald-700 dark:text-emerald-300' : isSecondary ? 'text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}">${name}</p>
                         <p class="text-xs lg:text-sm font-bold mt-0.5 tabular-nums text-slate-900 dark:text-white">${currentTimings[name]}</p>
                     </div>
                 `;
             }).join('');
+            requestAnimationFrame(() => setTimeout(centerActivePrayerCard, 60));
 
             document.getElementById('prayer-list-vertical').innerHTML = order.map(name => {
                 const active = name === nextName;
@@ -1804,9 +1989,17 @@
                     Isya: t.Isha.slice(0, 5)
                 };
                 if (json?.data?.date?.hijri) applyHijriFromAladhan(json.data.date.hijri);
+                idbSet(`prayer_last_${label}`, { date: getLocalDateKey(), timings: currentTimings });
                 document.getElementById('location-status').textContent = `Jadwal ${label} diperbarui otomatis (Kemenag RI).`;
             } catch (e) {
-                if (CITY_DATA[label]?.timings) {
+                const cachedPrayer = await idbGet(`prayer_last_${label}`);
+                if (cachedPrayer?.timings) {
+                    currentTimings = { ...cachedPrayer.timings };
+                    const isToday = cachedPrayer.date === getLocalDateKey();
+                    document.getElementById('location-status').textContent = isToday
+                        ? `Mode offline: menampilkan jadwal ${label} hari ini dari cache.`
+                        : `Mode offline: menampilkan jadwal ${label} tersimpan (${cachedPrayer.date}).`;
+                } else if (CITY_DATA[label]?.timings) {
                     currentTimings = { ...CITY_DATA[label].timings };
                     document.getElementById('location-status').textContent = `Mode offline: menampilkan perkiraan jadwal ${label}.`;
                 } else {
@@ -1868,6 +2061,19 @@
             }
         }
 
+        async function reverseGeocodePlace(lat, lon) {
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&accept-language=id`);
+                if (!res.ok) throw new Error('Reverse geocode gagal');
+                const data = await res.json();
+                const addr = data?.address || {};
+                const rawName = addr.city || addr.county || addr.town || addr.municipality || addr.state_district || addr.suburb || addr.village || addr.state || '';
+                return rawName.replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Kota\s+/i, '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
         function detectGPS() {
             const status = document.getElementById('location-status');
             if (!navigator.geolocation) {
@@ -1876,10 +2082,26 @@
             }
             status.textContent = 'Meminta izin lokasi GPS...';
             navigator.geolocation.getCurrentPosition(
-                (pos) => {
+                async (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
                     document.getElementById('city-select').value = 'GPS';
                     safeSet('mc_city', 'GPS');
-                    fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, 'Lokasi GPS', true);
+
+                    const cachedLabel = safeGet('mc_gps_label', '');
+                    const initialLabel = cachedLabel || 'Lokasi GPS';
+                    fetchPrayerTimes(lat, lon, initialLabel, !cachedLabel);
+
+                    const placeName = await reverseGeocodePlace(lat, lon);
+                    if (placeName) {
+                        currentCityName = placeName;
+                        safeSet('mc_gps_label', placeName);
+                        document.getElementById('location-badge').textContent = placeName;
+                        document.getElementById('location-status').textContent = `Jadwal ${placeName} diperbarui otomatis via GPS (Kemenag RI).`;
+                        document.getElementById('qibla-degree').textContent = `${qiblaAngle.toFixed(1)}° dari Utara (${placeName})`;
+                        document.getElementById('qibla-subtitle').textContent = `Kiblat dari ${placeName}: ${qiblaAngle.toFixed(1)}°`;
+                        idbSet(`prayer_last_${placeName}`, { date: getLocalDateKey(), timings: currentTimings });
+                    }
                 },
                 () => {
                     document.getElementById('location-badge').textContent = currentCityName;
@@ -2022,6 +2244,14 @@
 
         async function loadSurahList() {
             document.getElementById('surah-list-status').textContent = 'Memuat daftar 114 surah...';
+            const cachedList = await idbGet('surah_list');
+            if (Array.isArray(cachedList) && cachedList.length) {
+                allSurahs = cachedList;
+                quranListLoaded = true;
+                document.getElementById('surah-list-status').textContent = `${allSurahs.length} surah siap (cache offline).`;
+                renderSurahList(getFilteredSurahs());
+                refreshOfflineBtnLabel();
+            }
             try {
                 const res = await fetch('https://equran.id/api/v2/surat');
                 if (!res.ok) throw new Error('Gagal');
@@ -2029,12 +2259,18 @@
                 if (!Array.isArray(json?.data) || !json.data.length) throw new Error('Kosong');
                 allSurahs = json.data;
                 quranListLoaded = true;
+                idbSet('surah_list', allSurahs);
                 document.getElementById('surah-list-status').textContent = `Menampilkan ${allSurahs.length} surah (30 Juz • Kemenag RI).`;
             } catch (e) {
-                allSurahs = [FALLBACK_FATIHAH];
-                document.getElementById('surah-list-status').textContent = 'Offline: menampilkan Surah Al-Fatihah.';
+                if (!allSurahs.length) {
+                    allSurahs = [FALLBACK_FATIHAH];
+                    document.getElementById('surah-list-status').textContent = 'Offline: menampilkan Surah Al-Fatihah.';
+                } else {
+                    document.getElementById('surah-list-status').textContent = `Mode offline: ${allSurahs.length} surah dari cache.`;
+                }
             }
             renderSurahList(getFilteredSurahs());
+            refreshOfflineBtnLabel();
         }
 
         function getFilteredSurahs() {
@@ -2113,6 +2349,13 @@
 
             let detail = surahCache[nomor];
             if (!detail) {
+                const cachedDetail = await idbGet(`surah_detail_${nomor}`);
+                if (cachedDetail?.ayat) {
+                    detail = cachedDetail;
+                    surahCache[nomor] = detail;
+                }
+            }
+            if (!detail) {
                 try {
                     const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
                     if (!res.ok) throw new Error('Gagal');
@@ -2120,12 +2363,14 @@
                     if (!json?.data?.ayat) throw new Error('Tidak valid');
                     detail = json.data;
                     surahCache[nomor] = detail;
+                    idbSet(`surah_detail_${nomor}`, detail);
+                    refreshOfflineBtnLabel();
                 } catch (e) {
                     if (nomor === 1) {
                         detail = FALLBACK_FATIHAH;
                     } else {
-                        document.getElementById('reader-surah-title').textContent = 'Gagal memuat surah';
-                        document.getElementById('reader-ayat-list').innerHTML = '<p class="text-xs text-rose-600 dark:text-rose-400 text-center py-6">Periksa koneksi internet lalu coba lagi.</p>';
+                        document.getElementById('reader-surah-title').textContent = 'Belum tersedia offline';
+                        document.getElementById('reader-ayat-list').innerHTML = '<p class="text-xs text-rose-600 dark:text-rose-400 text-center py-6">Surah ini belum tersimpan offline. Sambungkan internet sekali untuk menyimpannya otomatis.</p>';
                         return;
                     }
                 }
@@ -2257,13 +2502,21 @@
             acc.classList.add('open');
 
             if (!tafsirCache[surahNomor]) {
+                const cachedTafsir = await idbGet(`tafsir_${surahNomor}`);
+                if (Array.isArray(cachedTafsir) && cachedTafsir.length) {
+                    tafsirCache[surahNomor] = cachedTafsir;
+                }
+            }
+            if (!tafsirCache[surahNomor]) {
                 textEl.textContent = 'Memuat tafsir Kemenag RI...';
                 try {
                     const res = await fetch(`https://equran.id/api/v2/tafsir/${surahNomor}`);
                     if (!res.ok) throw new Error('Gagal');
-                    tafsirCache[surahNomor] = (await res.json())?.data?.tafsir || [];
+                    const dataTafsir = (await res.json())?.data?.tafsir || [];
+                    tafsirCache[surahNomor] = dataTafsir;
+                    if (dataTafsir.length) idbSet(`tafsir_${surahNomor}`, dataTafsir);
                 } catch (e) {
-                    textEl.textContent = 'Tafsir belum dapat dimuat (cek koneksi internet).';
+                    textEl.textContent = 'Tafsir belum tersedia offline (cek koneksi internet).';
                     return;
                 }
             }
@@ -2385,14 +2638,22 @@
 
         // ===== ROTASI NEWS.JSON & MODAL =====
         async function loadNews() {
+            const cachedNews = await idbGet('news_data');
+            if (Array.isArray(cachedNews) && cachedNews.length) {
+                newsData = cachedNews;
+                const nowC = new Date();
+                currentNewsIndex = ((nowC.getDay() * 2) + (nowC.getHours() >= 16 || nowC.getHours() < 4 ? 1 : 0)) % newsData.length;
+                displayCurrentNews();
+            }
             try {
                 const res = await fetch('news.json');
                 if (!res.ok) throw new Error('Gagal');
                 const parsed = await res.json();
                 if (!Array.isArray(parsed) || !parsed.length) throw new Error('Kosong');
                 newsData = parsed;
+                idbSet('news_data', parsed);
             } catch (e) {
-                newsData = generateDummyNews();
+                if (!newsData.length) newsData = generateDummyNews();
             }
             const now = new Date();
             currentNewsIndex = ((now.getDay() * 2) + (now.getHours() >= 16 || now.getHours() < 4 ? 1 : 0)) % newsData.length;
@@ -2543,6 +2804,13 @@
             loadNews();
             initScrollEffects();
             initDesktopPointerEffects();
+            refreshOfflineBtnLabel();
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+            window.addEventListener('offline', () => showToast('Mode offline aktif'));
+            window.addEventListener('online', () => showToast('Kembali online'));
 
             currentHijriText = readHijriCacheForToday();
             updateFullDate();

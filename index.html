@@ -191,6 +191,30 @@
             border: 1px solid rgba(52, 211, 153, 0.22);
             box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
         }
+        .mosque-horizon-glow {
+            background: radial-gradient(ellipse 85% 65% at 50% 100%, rgba(167, 243, 208, 0.36) 0%, rgba(52, 211, 153, 0.14) 45%, transparent 75%);
+        }
+        .dark .mosque-horizon-glow {
+            background: radial-gradient(ellipse 85% 68% at 50% 100%, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.16) 42%, transparent 75%);
+        }
+        .mosque-silhouette {
+            opacity: 0.68;
+        }
+        .dark .mosque-silhouette {
+            opacity: 0.88;
+        }
+        .mosque-main-fill {
+            fill: #022c22;
+            stroke: rgba(209, 250, 229, 0.28);
+            stroke-width: 1;
+            stroke-linejoin: round;
+        }
+        .dark .mosque-main-fill {
+            fill: #021118;
+            stroke: rgba(110, 231, 183, 0.42);
+            stroke-width: 1.1;
+            stroke-linejoin: round;
+        }
 
         /* ===== MAGIC UI: BORDER BEAM & PROGRESS SHIMMER ===== */
         @property --beam-angle {
@@ -527,21 +551,24 @@
                         <circle class="sky-star" style="--dur: 3.8s; --delay: 1.2s" cx="24" cy="46" r="1.0" fill="#ecfdf5"/>
                     </svg>
 
+                    <!-- Soft Horizon Glow agar siluet masjid kontras di mode gelap & terang -->
+                    <div class="mosque-horizon-glow pointer-events-none absolute inset-x-0 bottom-0 h-44 lg:h-52" aria-hidden="true"></div>
+
                     <!-- Mosque Silhouette Background Layer -->
-                    <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-36 lg:h-44 opacity-25 dark:opacity-38" viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">
-                        <path d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z" opacity="0.45"/>
-                        <path d="M0 140 L0 118 L32 118 L32 96 L36 96 L36 52 L38 42 L40 34 L42 42 L44 52 L44 96 L48 96 L48 110 L62 110 Q78 90 94 110 L108 110 L108 98 L118 98 Q132 72 146 98 L156 98 L156 84 Q156 54 182 40 Q202 28 210 14 Q218 28 238 40 Q264 54 264 84 L264 98 L274 98 Q288 72 302 98 L312 98 L312 110 L326 110 Q342 90 358 110 L372 110 L372 96 L376 96 L376 52 L378 42 L380 34 L382 42 L384 52 L384 96 L388 96 L388 118 L420 118 L420 140 Z" fill="#021f1c"/>
-                        <circle cx="40" cy="30" r="2.6" fill="#021f1c"/>
-                        <circle cx="380" cy="30" r="2.6" fill="#021f1c"/>
-                        <rect x="209" y="5" width="2" height="11" fill="#021f1c"/>
-                        <circle cx="210" cy="4" r="2.4" fill="#fde68a" opacity="0.9"/>
-                        <rect x="33" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
-                        <rect x="373" y="64" width="14" height="3.2" rx="1" fill="#021f1c"/>
-                        <path d="M196 140 V112 Q210 96 224 112 V140 Z" fill="#a7f3d0" opacity="0.22"/>
-                        <path d="M168 140 V118 Q176 108 184 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
-                        <path d="M236 140 V118 Q244 108 252 118 V140 Z" fill="#fef3c7" opacity="0.2"/>
-                        <path d="M126 140 V120 Q132 112 138 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
-                        <path d="M282 140 V120 Q288 112 294 120 V140 Z" fill="#a7f3d0" opacity="0.16"/>
+                    <svg class="mosque-silhouette pointer-events-none absolute inset-x-0 bottom-0 w-full h-40 lg:h-48" viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+                        <path d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z" fill="rgba(209, 250, 229, 0.22)"/>
+                        <path class="mosque-main-fill" d="M0 140 L0 118 L32 118 L32 96 L36 96 L36 52 L38 42 L40 34 L42 42 L44 52 L44 96 L48 96 L48 110 L62 110 Q78 90 94 110 L108 110 L108 98 L118 98 Q132 72 146 98 L156 98 L156 84 Q156 54 182 40 Q202 28 210 14 Q218 28 238 40 Q264 54 264 84 L264 98 L274 98 Q288 72 302 98 L312 98 L312 110 L326 110 Q342 90 358 110 L372 110 L372 96 L376 96 L376 52 L378 42 L380 34 L382 42 L384 52 L384 96 L388 96 L388 118 L420 118 L420 140 Z"/>
+                        <circle class="mosque-main-fill" cx="40" cy="30" r="2.8"/>
+                        <circle class="mosque-main-fill" cx="380" cy="30" r="2.8"/>
+                        <rect class="mosque-main-fill" x="209" y="5" width="2" height="11"/>
+                        <circle cx="210" cy="4" r="2.8" fill="#fde68a" opacity="0.95"/>
+                        <rect class="mosque-main-fill" x="33" y="64" width="14" height="3.2" rx="1"/>
+                        <rect class="mosque-main-fill" x="373" y="64" width="14" height="3.2" rx="1"/>
+                        <path d="M196 140 V112 Q210 96 224 112 V140 Z" fill="#6ee7b7" opacity="0.42"/>
+                        <path d="M168 140 V118 Q176 108 184 118 V140 Z" fill="#fde68a" opacity="0.46"/>
+                        <path d="M236 140 V118 Q244 108 252 118 V140 Z" fill="#fde68a" opacity="0.46"/>
+                        <path d="M126 140 V120 Q132 112 138 120 V140 Z" fill="#6ee7b7" opacity="0.34"/>
+                        <path d="M282 140 V120 Q288 112 294 120 V140 Z" fill="#6ee7b7" opacity="0.34"/>
                     </svg>
 
                     <!-- Content Foreground -->

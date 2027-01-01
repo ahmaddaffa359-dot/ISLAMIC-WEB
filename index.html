@@ -508,13 +508,13 @@
         }
     </style>
 </head>
-<body class="relative min-h-screen w-full overflow-x-hidden text-slate-900 dark:text-slate-100 ambient-bg bg-slate-50 dark:bg-slate-950 transition-colors duration-300 pb-28">
+<body class="relative min-h-screen w-full overflow-x-hidden text-slate-900 dark:text-slate-100 ambient-bg bg-slate-50 dark:bg-slate-950 transition-colors duration-300 pb-32">
     <!-- Subtle drifting aurora background -->
     <div class="aurora-layer" aria-hidden="true"></div>
 
     <!-- Sticky Header & Tanggal Masehi + Hijriyah -->
     <header id="site-header" class="w-full">
-        <div class="header-inner w-full max-w-md lg:max-w-6xl mx-auto px-4 lg:px-6 pt-5 pb-3 flex justify-between items-center gap-3">
+        <div class="header-inner w-full max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto px-5 lg:px-8 pt-6 pb-4 flex justify-between items-center gap-3">
             <div class="min-w-0 flex-1">
                 <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Muslim Companion</h1>
                 <p id="full-date-label" class="text-[11px] lg:text-xs text-slate-600 dark:text-slate-400 truncate">Memuat tanggal...</p>
@@ -540,16 +540,14 @@
         </div>
     </header>
 
-    <main class="relative z-10 w-full max-w-md lg:max-w-6xl mx-auto px-4 lg:px-6 pt-1 space-y-3 lg:space-y-0 overflow-x-hidden">
+    <main class="relative z-10 w-full max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto px-5 lg:px-8 pt-2 pb-4 overflow-x-hidden">
 
-        <!-- TAB 1: BERANDA & HIKMAH (Mobile 1 kolom, Desktop 2 kolom Bento) -->
-        <div id="tab-home" class="tab-panel space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+        <!-- TAB 1: BERANDA (Prioritas Jadwal Shalat, Ringkas & Lega) -->
+        <div id="tab-home" class="tab-panel space-y-5 lg:space-y-6">
 
-            <!-- Kolom Kiri Desktop -->
-            <div class="space-y-3 lg:space-y-4 lg:col-span-7">
-
-                <!-- BOKS JAM BESAR DENGAN ANIMASI ROLLING & SILUET MASJID -->
-                <section id="hero-clock-card" style="contain: layout paint;" class="hero-clock-box relative rounded-3xl overflow-hidden px-5 lg:px-8 pt-5 lg:pt-7 pb-6 lg:pb-8 text-white">
+            <!-- Baris Atas: Jam Utama -->
+            <!-- BOKS JAM BESAR DENGAN ANIMASI ROLLING & SILUET MASJID -->
+                <section id="hero-clock-card" style="contain: layout paint;" class="hero-clock-box relative rounded-3xl overflow-hidden px-6 lg:px-8 pt-6 lg:pt-8 pb-7 lg:pb-9 text-white h-full flex flex-col justify-center">
                     <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(110,231,183,0.18) 0%, transparent 70%);"></div>
                     <div class="pointer-events-none absolute bottom-4 right-2 w-40 h-40 rounded-full" style="background: radial-gradient(circle, rgba(252,211,77,0.12) 0%, transparent 70%);"></div>
 
@@ -611,13 +609,17 @@
                     </div>
                 </section>
 
-                <!-- Jadwal Salat: Horizontal scroll di HP (snap), Grid 7 kolom di Desktop -->
+            <!-- Baris Kedua: Jadwal Shalat 7 Waktu (selalu tepat di bawah jam) -->
+            <!-- Jadwal Salat: Horizontal scroll di HP (snap), Grid 7 kolom di Desktop -->
                 <section class="overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory lg:overflow-visible">
-                    <div id="prayer-times-container" class="flex gap-2 min-w-max lg:min-w-0 lg:grid lg:grid-cols-7 lg:gap-2"></div>
+                    <div id="prayer-times-container" class="flex gap-2.5 min-w-max lg:min-w-0 lg:grid lg:grid-cols-7 lg:gap-3"></div>
                 </section>
 
-                <!-- Pelacak Shalat Wajib Harian (5 Waktu) -->
-                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-4 lg:p-5 space-y-2.5">
+            <!-- Baris Bawah: Pelacak Shalat & Pintasan vs Cuaca Pendukung -->
+            <div class="space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Pelacak Shalat Wajib Harian (5 Waktu) -->
+                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 space-y-3.5 ">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <p class="text-xs lg:text-sm font-bold text-slate-900 dark:text-white">Shalat Wajib Hari Ini</p>
@@ -627,27 +629,8 @@
                     </div>
                     <div id="prayer-tracker-grid" class="grid grid-cols-5 gap-1.5 lg:gap-2"></div>
                 </section>
-
-                <!-- Pelacak Khatam & Streak Harian -->
-                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-4 lg:p-5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-xs lg:text-sm font-bold text-slate-900 dark:text-white">Progres Khatam 30 Juz</p>
-                            <p id="khatam-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 114 surah selesai</p>
-                        </div>
-                        <span id="streak-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">Streak: 0 hari</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div id="khatam-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%;"></div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- Kolom Kanan Desktop -->
-            <div class="space-y-3 lg:space-y-4 lg:col-span-5">
-
-                <!-- Kartu Pintas Terakhir Dibaca -->
-                <button id="last-read-card" onclick="openLastRead()" class="hidden w-full liquid-glass spotlight-card tap-feedback rounded-3xl p-4 flex items-center justify-between text-left border-emerald-500/30 hover:border-emerald-500/50">
+                    <!-- Kartu Pintas Terakhir Dibaca -->
+                <button id="last-read-card" onclick="openLastRead()" class="hidden w-full liquid-glass spotlight-card tap-feedback rounded-3xl p-5 flex items-center justify-between text-left border-emerald-500/30 hover:border-emerald-500/50">
                     <div>
                         <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Terakhir Dibaca</p>
                         <p id="last-read-text" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">-</p>
@@ -656,93 +639,80 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </button>
-
-                <!-- Kartu Wawasan & Hikmah Islam -->
-                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-5 relative">
-                    <div class="flex justify-between items-center mb-3">
-                        <span id="news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">
-                            Wawasan & Hikmah Islam
-                        </span>
-                        <div class="flex gap-1">
-                            <button onclick="prevNews()" aria-label="Hikmah sebelumnya" title="Sebelumnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                            </button>
-                            <button onclick="nextNews()" aria-label="Hikmah berikutnya" title="Berikutnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
-                    <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
-                        Mengambil data hikmah harian dari sistem rotasi...
-                    </p>
-
-                    <div class="mt-4 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span id="news-day-indicator">Hari Ini</span>
-                        <div class="flex items-center gap-1.5">
-                            <button id="share-news-btn" onclick="shareCurrentNews(this)" aria-label="Bagikan hikmah" title="Bagikan" class="tap-feedback w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                            </button>
-                            <button onclick="openNewsModal()" aria-label="Baca selengkapnya" title="Baca Selengkapnya" class="tap-feedback w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Shortcut Al-Qur'an 30 Juz -->
-                <button onclick="switchTab('quran')" class="w-full liquid-glass spotlight-card scroll-reveal tap-feedback rounded-3xl p-4 flex items-center justify-between text-left hover:border-emerald-500/40">
+                    <!-- Shortcut Al-Qur'an 30 Juz -->
+                <button onclick="switchTab('quran')" class="w-full liquid-glass spotlight-card scroll-reveal revealed tap-feedback rounded-3xl p-5 flex items-center justify-between text-left hover:border-emerald-500/40">
                     <div>
                         <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">Al-Qur'an Digital • 30 Juz</p>
                         <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">114 Surah, Tafsir & Audio Per Ayat</p>
                     </div>
                     <span class="font-amiri text-xl text-emerald-700 dark:text-emerald-400">القرآن</span>
                 </button>
-
-                <!-- Tasbih Digital Lengkap -->
-                <section class="liquid-glass spotlight-card scroll-reveal rounded-3xl p-5 space-y-3">
+                </div>
+                <div class="lg:col-span-5">
+                    <!-- Kartu Prakiraan Cuaca Berdasarkan Lokasi Terkini -->
+                <section id="weather-card" class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 flex flex-col justify-between gap-3.5 h-full">
                     <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tasbih & Zikir Digital</h3>
-                            <p id="tasbih-phrase-label" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">Subhanallah (سُبْحَانَ اللهِ)</p>
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-400 px-2.5 py-0.5 rounded-full">Cuaca Terkini</span>
+                            <p id="weather-location-label" class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 truncate">Menunggu lokasi...</p>
                         </div>
-                        <select id="tasbih-target" onchange="setTasbihTarget(this.value)" class="glass-select rounded-lg px-2 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <option value="33">Target 33</option>
-                            <option value="99">Target 99</option>
-                            <option value="0">Bebas</option>
-                        </select>
-                    </div>
-
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="setTasbihPhrase('Subhanallah (سُبْحَانَ اللهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Subhanallah</button>
-                        <button onclick="setTasbihPhrase('Alhamdulillah (اَلْحَمْدُ لِلّٰهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Alhamdulillah</button>
-                        <button onclick="setTasbihPhrase('Allahu Akbar (اَللهُ أَكْبَرُ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Allahu Akbar</button>
-                        <button onclick="setTasbihPhrase('Astaghfirullah (أَسْتَغْفِرُ اللهَ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Istighfar</button>
-                    </div>
-
-                    <div id="tasbih-progress-wrap" class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div id="tasbih-progress-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%;"></div>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-4 pt-1">
-                        <div>
-                            <p id="tasbih-status" class="text-[11px] text-slate-600 dark:text-slate-400">Ketuk lingkaran untuk menghitung.</p>
-                            <button onclick="resetTasbih()" aria-label="Reset tasbih ke 0" title="Reset ke 0" class="tap-feedback mt-2 w-8 h-8 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="inline-flex rounded-full bg-slate-200/75 dark:bg-slate-800/80 p-0.5">
+                                <button id="weather-mode-hourly" onclick="switchWeatherMode('hourly')" class="tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Per Jam</button>
+                                <button id="weather-mode-daily" onclick="switchWeatherMode('daily')" class="tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold text-slate-600 dark:text-slate-300">5 Hari</button>
+                            </div>
+                            <button id="weather-refresh-btn" onclick="refreshWeather()" aria-label="Perbarui prakiraan cuaca" title="Perbarui Cuaca" class="tap-feedback w-7 h-7 rounded-full bg-slate-200/75 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-400 flex items-center justify-center">
+                                <svg id="weather-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                             </button>
                         </div>
-                        <button id="tasbih-tap-btn" onclick="incrementTasbih()" aria-label="Tambah hitungan tasbih" class="magnetic-btn tap-feedback w-20 h-20 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 hover:from-emerald-400 hover:to-teal-600 text-white shadow-lg shadow-emerald-600/30 flex flex-col items-center justify-center">
-                            <span id="tasbih-count" class="tasbih-roll text-2xl font-bold leading-none">0</span>
-                            <svg class="w-3.5 h-3.5 opacity-85 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v12m6-6H6"/></svg>
-                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="weather-icon-wrap" class="w-12 h-12 shrink-0 rounded-2xl bg-sky-500/12 dark:bg-sky-400/10 flex items-center justify-center text-sky-600 dark:text-sky-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="weather-condition" class="text-sm font-bold text-slate-900 dark:text-white truncate">Memuat cuaca...</p>
+                                <p id="weather-updated-label" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Mengambil data prakiraan...</p>
+                            </div>
+                        </div>
+                        <p id="weather-temp" class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums shrink-0">--°</p>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-2 py-1.5 text-center">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Terasa</p>
+                            <p id="weather-feels" class="text-xs font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">--°</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-2 py-1.5 text-center">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Lembap</p>
+                            <p id="weather-humidity" class="text-xs font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">--%</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-2 py-1.5 text-center">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Angin</p>
+                            <p id="weather-wind" class="text-xs font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">--</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-2 py-1.5 text-center">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Hujan</p>
+                            <p id="weather-rain" class="text-xs font-bold text-sky-700 dark:text-sky-400 tabular-nums mt-0.5">--%</p>
+                        </div>
+                    </div>
+
+                    <div id="weather-hourly-wrap" class="overflow-x-auto scrollbar-none pb-0.5">
+                        <div id="weather-hourly-list" class="flex gap-1.5 min-w-max"></div>
+                    </div>
+
+                    <div id="weather-daily-wrap" class="hidden space-y-1.5">
+                        <div id="weather-daily-list" class="space-y-1.5"></div>
                     </div>
                 </section>
+                </div>
             </div>
         </div>
 
         <!-- TAB 2: AL-QUR'AN 30 JUZ (Mobile toggle, Desktop side-by-side Split View) -->
-        <div id="tab-quran" class="tab-panel hidden space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+        <div id="tab-quran" class="tab-panel hidden space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
             <section id="quran-list-view" class="liquid-glass rounded-3xl p-5 space-y-3 lg:col-span-4 lg:sticky lg:top-24">
                 <div class="flex items-center justify-between">
                     <div>
@@ -846,11 +816,125 @@
             <audio id="ayah-audio" preload="none"></audio>
         </div>
 
-        <!-- TAB 3: JADWAL, AZAN, KIBLAT & DOA (Mobile 1 kolom, Desktop 2 kolom) -->
-        <div id="tab-prayer" class="tab-panel hidden space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
-            <!-- Kolom Kiri: Lokasi & Jadwal Lengkap -->
-            <div class="space-y-3 lg:space-y-4 lg:col-span-6">
-                <section class="liquid-glass spotlight-card rounded-3xl p-5 space-y-3">
+        <!-- TAB 3: IBADAH (Tasbih, Khatam, Hikmah & Doa Pilihan) -->
+        <div id="tab-ibadah" class="tab-panel hidden space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+            <div class="space-y-5 lg:space-y-6 lg:col-span-5">
+                <!-- Tasbih Digital Lengkap -->
+                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tasbih & Zikir Digital</h3>
+                            <p id="tasbih-phrase-label" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">Subhanallah (سُبْحَانَ اللهِ)</p>
+                        </div>
+                        <select id="tasbih-target" onchange="setTasbihTarget(this.value)" class="glass-select rounded-lg px-2 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="33">Target 33</option>
+                            <option value="99">Target 99</option>
+                            <option value="0">Bebas</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setTasbihPhrase('Subhanallah (سُبْحَانَ اللهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Subhanallah</button>
+                        <button onclick="setTasbihPhrase('Alhamdulillah (اَلْحَمْدُ لِلّٰهِ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Alhamdulillah</button>
+                        <button onclick="setTasbihPhrase('Allahu Akbar (اَللهُ أَكْبَرُ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Allahu Akbar</button>
+                        <button onclick="setTasbihPhrase('Astaghfirullah (أَسْتَغْفِرُ اللهَ)')" class="tasbih-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Istighfar</button>
+                    </div>
+
+                    <div id="tasbih-progress-wrap" class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="tasbih-progress-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 pt-1">
+                        <div>
+                            <p id="tasbih-status" class="text-[11px] text-slate-600 dark:text-slate-400">Ketuk lingkaran untuk menghitung.</p>
+                            <button onclick="resetTasbih()" aria-label="Reset tasbih ke 0" title="Reset ke 0" class="tap-feedback mt-2 w-8 h-8 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            </button>
+                        </div>
+                        <button id="tasbih-tap-btn" onclick="incrementTasbih()" aria-label="Tambah hitungan tasbih" class="magnetic-btn tap-feedback w-20 h-20 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 hover:from-emerald-400 hover:to-teal-600 text-white shadow-lg shadow-emerald-600/30 flex flex-col items-center justify-center">
+                            <span id="tasbih-count" class="tasbih-roll text-2xl font-bold leading-none">0</span>
+                            <svg class="w-3.5 h-3.5 opacity-85 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v12m6-6H6"/></svg>
+                        </button>
+                    </div>
+                </section>
+                <!-- Pelacak Khatam & Streak Harian -->
+                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs lg:text-sm font-bold text-slate-900 dark:text-white">Progres Khatam 30 Juz</p>
+                            <p id="khatam-summary" class="text-[11px] text-slate-600 dark:text-slate-400">0 dari 114 surah selesai</p>
+                        </div>
+                        <span id="streak-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">Streak: 0 hari</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="khatam-bar" class="progress-shimmer h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </section>
+            </div>
+            <div class="space-y-5 lg:space-y-6 lg:col-span-7">
+                <!-- Kartu Wawasan & Hikmah Islam -->
+                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 relative">
+                    <div class="flex justify-between items-center mb-3">
+                        <span id="news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">
+                            Wawasan & Hikmah Islam
+                        </span>
+                        <div class="flex gap-1">
+                            <button onclick="prevNews()" aria-label="Hikmah sebelumnya" title="Sebelumnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button onclick="nextNews()" aria-label="Hikmah berikutnya" title="Berikutnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
+                    <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
+                        Mengambil data hikmah harian dari sistem rotasi...
+                    </p>
+
+                    <div class="mt-4 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span id="news-day-indicator">Hari Ini</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="share-news-btn" onclick="shareCurrentNews(this)" aria-label="Bagikan hikmah" title="Bagikan" class="tap-feedback w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                            </button>
+                            <button onclick="openNewsModal()" aria-label="Baca selengkapnya" title="Baca Selengkapnya" class="tap-feedback w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <!-- Doa Harian Terkategori + Pencarian + Salin/Bagikan -->
+                <section class="liquid-glass spotlight-card rounded-3xl p-5 lg:p-6">
+                    <button onclick="toggleAccordion('doa-acc')" class="w-full flex items-center justify-between text-left">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white">Kumpulan Doa Pilihan</h2>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400">Filter kategori, pencarian & bagikan</p>
+                        </div>
+                        <svg id="doa-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="doa-acc" class="accordion-body open">
+                        <div class="accordion-inner pt-3 space-y-3">
+                            <input id="doa-search" type="text" oninput="renderDoaList()" placeholder="Cari doa..." class="w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setDoaCategory('Semua')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Semua</button>
+                                <button onclick="setDoaCategory('Pagi')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pagi</button>
+                                <button onclick="setDoaCategory('Petang')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Petang</button>
+                                <button onclick="setDoaCategory('Harian')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Harian</button>
+                                <button onclick="setDoaCategory('Perjalanan')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Perjalanan</button>
+                            </div>
+                            <div id="doa-list-container" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- TAB 4: JADWAL, LOKASI, KIBLAT & AZAN -->
+        <div id="tab-prayer" class="tab-panel hidden space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+            <div class="lg:col-span-6">
+                <section class="liquid-glass spotlight-card rounded-3xl p-5 lg:p-6 space-y-4">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Jadwal Shalat & Lokasi</h2>
 
                     <div class="flex gap-2">
@@ -873,11 +957,9 @@
                     <div id="prayer-list-vertical" class="space-y-2 pt-1"></div>
                 </section>
             </div>
-
-            <!-- Kolom Kanan: Kiblat, Azan, Doa -->
-            <div class="space-y-3 lg:space-y-4 lg:col-span-6">
+            <div class="space-y-5 lg:space-y-6 lg:col-span-6">
                 <!-- Kompas Arah Kiblat -->
-                <section class="liquid-glass spotlight-card rounded-3xl p-5">
+                <section class="liquid-glass spotlight-card rounded-3xl p-5 lg:p-6">
                     <button onclick="toggleAccordion('qibla-acc')" class="w-full flex items-center justify-between text-left">
                         <div>
                             <h2 class="text-base font-bold text-slate-900 dark:text-white">Arah Kiblat</h2>
@@ -906,9 +988,8 @@
                         </div>
                     </div>
                 </section>
-
                 <!-- Pengaturan Notifikasi & Auto-Play Suara Azan -->
-                <section class="liquid-glass spotlight-card rounded-3xl p-5">
+                <section class="liquid-glass spotlight-card rounded-3xl p-5 lg:p-6">
                     <button onclick="toggleAccordion('azan-acc')" class="w-full flex items-center justify-between text-left">
                         <div>
                             <h2 class="text-base font-bold text-slate-900 dark:text-white">Pengingat & Suara Azan</h2>
@@ -951,37 +1032,13 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- Doa Harian Terkategori + Pencarian + Salin/Bagikan -->
-                <section class="liquid-glass spotlight-card rounded-3xl p-5">
-                    <button onclick="toggleAccordion('doa-acc')" class="w-full flex items-center justify-between text-left">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900 dark:text-white">Kumpulan Doa Pilihan</h2>
-                            <p class="text-[11px] text-slate-600 dark:text-slate-400">Filter kategori, pencarian & bagikan</p>
-                        </div>
-                        <svg id="doa-acc-chev" class="w-5 h-5 text-slate-500 chevron-rot open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div id="doa-acc" class="accordion-body open">
-                        <div class="accordion-inner pt-3 space-y-3">
-                            <input id="doa-search" type="text" oninput="renderDoaList()" placeholder="Cari doa..." class="w-full rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <div class="flex flex-wrap gap-1.5">
-                                <button onclick="setDoaCategory('Semua')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">Semua</button>
-                                <button onclick="setDoaCategory('Pagi')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pagi</button>
-                                <button onclick="setDoaCategory('Petang')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Petang</button>
-                                <button onclick="setDoaCategory('Harian')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Harian</button>
-                                <button onclick="setDoaCategory('Perjalanan')" class="doa-chip tap-feedback px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Perjalanan</button>
-                            </div>
-                            <div id="doa-list-container" class="space-y-3"></div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
 
     </main>
 
     <!-- Back to Top Button -->
-    <button id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" title="Kembali ke atas" class="liquid-glass magnetic-btn fixed bottom-20 right-4 lg:right-8 z-30 w-10 h-10 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-400 opacity-0 translate-y-3 pointer-events-none">
+    <button id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" title="Kembali ke atas" class="liquid-glass magnetic-btn fixed bottom-24 right-4 lg:right-8 z-30 w-10 h-10 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-400 opacity-0 translate-y-3 pointer-events-none">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
     </button>
 
@@ -1029,20 +1086,27 @@
     </div>
 
     <!-- Toast -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/92 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"></div>
+    <div id="toast" class="fixed bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/92 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"></div>
 
-    <!-- Bottom Liquid Capsule Navbar (ICON ONLY) -->
-    <nav id="bottom-navbar" aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[236px] liquid-glass rounded-full p-1.5">
+    <!-- Bottom Liquid Capsule Navbar (4 Tab Seimbang) -->
+    <nav id="bottom-navbar" aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[308px] sm:w-[336px] liquid-glass rounded-full p-1.5">
         <div id="nav-track" class="relative flex items-center justify-between gap-1">
             <div id="liquid-capsule"></div>
-            <button data-nav-tab="home" onclick="switchTab('home')" aria-label="Beranda" title="Beranda" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-emerald-700 dark:text-emerald-300 transition-colors">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+            <button data-nav-tab="home" onclick="switchTab('home')" aria-label="Beranda" title="Beranda" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-12 rounded-full flex flex-col items-center justify-center gap-0.5 text-emerald-700 dark:text-emerald-300 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+                <span class="text-[9px] font-semibold leading-none tracking-wide">Beranda</span>
             </button>
-            <button data-nav-tab="quran" onclick="switchTab('quran')" aria-label="Al-Qur'an" title="Al-Qur'an" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <button data-nav-tab="quran" onclick="switchTab('quran')" aria-label="Al-Qur'an" title="Al-Qur'an" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-12 rounded-full flex flex-col items-center justify-center gap-0.5 text-slate-600 dark:text-slate-400 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span class="text-[9px] font-semibold leading-none tracking-wide">Qur'an</span>
             </button>
-            <button data-nav-tab="prayer" onclick="switchTab('prayer')" aria-label="Jadwal" title="Jadwal" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 transition-colors">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <button data-nav-tab="ibadah" onclick="switchTab('ibadah')" aria-label="Ibadah" title="Ibadah, Zikir & Doa" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-12 rounded-full flex flex-col items-center justify-center gap-0.5 text-slate-600 dark:text-slate-400 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                <span class="text-[9px] font-semibold leading-none tracking-wide">Ibadah</span>
+            </button>
+            <button data-nav-tab="prayer" onclick="switchTab('prayer')" aria-label="Jadwal" title="Jadwal & Kiblat" class="nav-tab-btn tap-feedback relative z-10 flex-1 h-12 rounded-full flex flex-col items-center justify-center gap-0.5 text-slate-600 dark:text-slate-400 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[9px] font-semibold leading-none tracking-wide">Jadwal</span>
             </button>
         </div>
     </nav>
@@ -1379,7 +1443,7 @@
 
         function switchTab(tabName) {
             activeTabName = tabName;
-            ['home', 'quran', 'prayer'].forEach(name => {
+            ['home', 'quran', 'ibadah', 'prayer'].forEach(name => {
                 const panel = document.getElementById(`tab-${name}`);
                 const isTarget = name === tabName;
                 panel.classList.toggle('hidden', !isTarget);
@@ -1538,6 +1602,10 @@
 
         let currentTimings = { ...CITY_DATA.Bontang.timings };
         let currentCityName = 'Bontang';
+        let currentLat = CITY_DATA.Bontang.lat;
+        let currentLon = CITY_DATA.Bontang.lon;
+        let currentWeatherData = null;
+        let weatherMode = 'hourly';
         let currentHijriText = '';
         let qiblaAngle = 292;
         let compassActive = false;
@@ -2036,11 +2104,225 @@
             }).join('');
         }
 
+        // ===== PRAKIRAAN CUACA (OPEN-METEO, TANPA API KEY) =====
+        function getWeatherMeta(code, isDay = 1) {
+            const c = Number(code);
+            if (c === 0) return { label: isDay ? 'Cerah' : 'Cerah Malam', type: isDay ? 'sun' : 'moon' };
+            if (c === 1) return { label: isDay ? 'Umumnya Cerah' : 'Cerah Malam', type: isDay ? 'sun' : 'moon' };
+            if (c === 2) return { label: 'Cerah Berawan', type: 'partly' };
+            if (c === 3) return { label: 'Berawan', type: 'cloud' };
+            if (c === 45 || c === 48) return { label: 'Berkabut', type: 'fog' };
+            if (c >= 51 && c <= 57) return { label: 'Gerimis', type: 'drizzle' };
+            if (c === 61 || c === 80) return { label: 'Hujan Ringan', type: 'rain' };
+            if (c === 63 || c === 81) return { label: 'Hujan Sedang', type: 'rain' };
+            if (c === 65 || c === 82) return { label: 'Hujan Lebat', type: 'heavy' };
+            if (c >= 66 && c <= 67) return { label: 'Hujan Es', type: 'rain' };
+            if (c >= 71 && c <= 77 || c === 85 || c === 86) return { label: 'Salju', type: 'cloud' };
+            if (c >= 95 && c <= 99) return { label: 'Badai Petir', type: 'storm' };
+            return { label: 'Berawan', type: 'cloud' };
+        }
+
+        function getWeatherSvg(type, sizeClass = 'w-7 h-7') {
+            if (type === 'sun') {
+                return `<svg class="${sizeClass} text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke-width="1.8" fill="currentColor" fill-opacity="0.2"/><path stroke-linecap="round" stroke-width="1.8" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+            }
+            if (type === 'moon') {
+                return `<svg class="${sizeClass} text-indigo-400 dark:text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="currentColor" fill-opacity="0.18" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+            }
+            if (type === 'partly') {
+                return `<svg class="${sizeClass} text-amber-500 dark:text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3" stroke-width="1.7" fill="currentColor" fill-opacity="0.2"/><path stroke-linecap="round" stroke-width="1.6" d="M9 3.5V2M3.5 9H2M5.1 5.1L4 4M12.9 5.1L14 4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="text-sky-600 dark:text-sky-300" fill="currentColor" fill-opacity="0.15" d="M7 18h9a4 4 0 000-8 5 5 0 00-9.6-1.2A3.5 3.5 0 007 18z"/></svg>`;
+            }
+            if (type === 'drizzle') {
+                return `<svg class="${sizeClass} text-sky-500 dark:text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 15h11a4 4 0 000-8 5 5 0 00-9.7-1.1A3.5 3.5 0 006 15z"/><path stroke-linecap="round" stroke-width="1.8" d="M9 18v1m4-1v1m4-1v1"/></svg>`;
+            }
+            if (type === 'rain' || type === 'heavy') {
+                return `<svg class="${sizeClass} text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="currentColor" fill-opacity="0.12" d="M6 14h11a4 4 0 000-8 5 5 0 00-9.7-1.1A3.5 3.5 0 006 14z"/><path stroke-linecap="round" stroke-width="1.8" d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></svg>`;
+            }
+            if (type === 'storm') {
+                return `<svg class="${sizeClass} text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="text-slate-600 dark:text-slate-300" d="M6 14h11a4 4 0 000-8 5 5 0 00-9.7-1.1A3.5 3.5 0 006 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M13 14l-2 4h3l-2 4"/></svg>`;
+            }
+            if (type === 'fog') {
+                return `<svg class="${sizeClass} text-slate-500 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M4 10h16M3 14h18M6 18h12"/></svg>`;
+            }
+            return `<svg class="${sizeClass} text-slate-500 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="currentColor" fill-opacity="0.14" d="M6 17h11a4 4 0 000-8 5 5 0 00-9.7-1.1A3.5 3.5 0 006 17z"/></svg>`;
+        }
+
+        function switchWeatherMode(mode) {
+            weatherMode = mode === 'daily' ? 'daily' : 'hourly';
+            const hourlyBtn = document.getElementById('weather-mode-hourly');
+            const dailyBtn = document.getElementById('weather-mode-daily');
+            const hourlyWrap = document.getElementById('weather-hourly-wrap');
+            const dailyWrap = document.getElementById('weather-daily-wrap');
+            if (!hourlyBtn || !dailyBtn || !hourlyWrap || !dailyWrap) return;
+
+            const isHourly = weatherMode === 'hourly';
+            hourlyWrap.classList.toggle('hidden', !isHourly);
+            dailyWrap.classList.toggle('hidden', isHourly);
+
+            hourlyBtn.classList.toggle('bg-emerald-600', isHourly);
+            hourlyBtn.classList.toggle('text-white', isHourly);
+            hourlyBtn.classList.toggle('text-slate-600', !isHourly);
+            hourlyBtn.classList.toggle('dark:text-slate-300', !isHourly);
+
+            dailyBtn.classList.toggle('bg-emerald-600', !isHourly);
+            dailyBtn.classList.toggle('text-white', !isHourly);
+            dailyBtn.classList.toggle('text-slate-600', isHourly);
+            dailyBtn.classList.toggle('dark:text-slate-300', isHourly);
+        }
+
+        function updateWeatherLocationLabel(label) {
+            const el = document.getElementById('weather-location-label');
+            if (el && label) el.textContent = label;
+        }
+
+        function renderWeather(data, subtitleText = '') {
+            if (!data || !data.current) return;
+            currentWeatherData = data;
+            const cur = data.current;
+            const meta = getWeatherMeta(cur.weather_code, cur.is_day);
+
+            const tempEl = document.getElementById('weather-temp');
+            const condEl = document.getElementById('weather-condition');
+            const iconWrap = document.getElementById('weather-icon-wrap');
+            const feelsEl = document.getElementById('weather-feels');
+            const humEl = document.getElementById('weather-humidity');
+            const windEl = document.getElementById('weather-wind');
+            const rainEl = document.getElementById('weather-rain');
+            const updatedEl = document.getElementById('weather-updated-label');
+
+            if (tempEl) tempEl.textContent = `${Math.round(cur.temperature_2m)}°`;
+            if (condEl) condEl.textContent = meta.label;
+            if (iconWrap) iconWrap.innerHTML = getWeatherSvg(meta.type, 'w-7 h-7');
+            if (feelsEl) feelsEl.textContent = `${Math.round(cur.apparent_temperature)}°`;
+            if (humEl) humEl.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
+            if (windEl) windEl.textContent = `${Math.round(cur.wind_speed_10m)} km/j`;
+
+            // Find current hour index inside hourly array
+            let startIdx = 0;
+            const hourly = data.hourly || {};
+            if (Array.isArray(hourly.time) && hourly.time.length && cur.time) {
+                const curHourKey = String(cur.time).slice(0, 13);
+                const foundIdx = hourly.time.findIndex(t => String(t).slice(0, 13) >= curHourKey);
+                if (foundIdx >= 0) startIdx = foundIdx;
+            }
+
+            const curRainProb = Array.isArray(hourly.precipitation_probability)
+                ? (hourly.precipitation_probability[startIdx] ?? 0)
+                : (data.daily?.precipitation_probability_max?.[0] ?? 0);
+            if (rainEl) rainEl.textContent = `${Math.round(curRainProb)}%`;
+
+            if (updatedEl) {
+                if (subtitleText) {
+                    updatedEl.textContent = subtitleText;
+                } else {
+                    const hh = String(new Date().getHours()).padStart(2, '0');
+                    const mm = String(new Date().getMinutes()).padStart(2, '0');
+                    updatedEl.textContent = `Diperbarui ${hh}:${mm} • Open-Meteo`;
+                }
+            }
+
+            // Render next 8 hours
+            const hourlyListEl = document.getElementById('weather-hourly-list');
+            if (hourlyListEl && Array.isArray(hourly.time)) {
+                const items = [];
+                for (let i = startIdx; i < Math.min(hourly.time.length, startIdx + 8); i++) {
+                    const tStr = String(hourly.time[i]).slice(11, 16);
+                    const hTemp = Math.round(hourly.temperature_2m?.[i] ?? cur.temperature_2m);
+                    const hCode = hourly.weather_code?.[i] ?? cur.weather_code;
+                    const hDay = hourly.is_day?.[i] ?? 1;
+                    const hProb = Math.round(hourly.precipitation_probability?.[i] ?? 0);
+                    const hMeta = getWeatherMeta(hCode, hDay);
+                    const isNow = i === startIdx;
+                    items.push(`
+                        <div class="rounded-2xl px-2.5 py-2 min-w-[58px] text-center flex flex-col items-center gap-1 border ${isNow ? 'bg-sky-500/15 border-sky-500/40' : 'bg-slate-100/80 dark:bg-slate-800/60 border-transparent'}">
+                            <span class="text-[10px] font-semibold ${isNow ? 'text-sky-700 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400'} tabular-nums">${isNow ? 'Kini' : tStr}</span>
+                            ${getWeatherSvg(hMeta.type, 'w-5 h-5')}
+                            <span class="text-xs font-bold text-slate-900 dark:text-white tabular-nums">${hTemp}°</span>
+                            <span class="text-[9px] font-semibold ${hProb >= 30 ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400 dark:text-slate-500'} tabular-nums">${hProb}%</span>
+                        </div>
+                    `);
+                }
+                hourlyListEl.innerHTML = items.join('');
+            }
+
+            // Render 5-day forecast
+            const dailyListEl = document.getElementById('weather-daily-list');
+            const daily = data.daily || {};
+            if (dailyListEl && Array.isArray(daily.time)) {
+                const dayFmt = new Intl.DateTimeFormat('id-ID', { weekday: 'short' });
+                const rows = [];
+                for (let i = 0; i < Math.min(daily.time.length, 5); i++) {
+                    const dDate = new Date(`${daily.time[i]}T12:00:00`);
+                    const dayName = i === 0 ? 'Hari ini' : (i === 1 ? 'Besok' : dayFmt.format(dDate));
+                    const dMeta = getWeatherMeta(daily.weather_code?.[i] ?? 3, 1);
+                    const dMin = Math.round(daily.temperature_2m_min?.[i] ?? 0);
+                    const dMax = Math.round(daily.temperature_2m_max?.[i] ?? 0);
+                    const dProb = Math.round(daily.precipitation_probability_max?.[i] ?? 0);
+                    rows.push(`
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-800/60 px-3 py-2 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 w-16 shrink-0">${escapeHtml(dayName)}</span>
+                            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                                ${getWeatherSvg(dMeta.type, 'w-5 h-5 shrink-0')}
+                                <span class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${escapeHtml(dMeta.label)}</span>
+                            </div>
+                            <span class="text-[10px] font-semibold ${dProb >= 30 ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400 dark:text-slate-500'} tabular-nums w-8 text-right shrink-0">${dProb}%</span>
+                            <span class="text-xs font-bold text-slate-900 dark:text-white tabular-nums w-14 text-right shrink-0">${dMin}° / ${dMax}°</span>
+                        </div>
+                    `);
+                }
+                dailyListEl.innerHTML = rows.join('');
+            }
+        }
+
+        async function fetchWeather(lat, lon, label, showToastOnDone = false) {
+            if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) return;
+            const cacheKey = `weather_last_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+            updateWeatherLocationLabel(label || currentCityName);
+
+            const icon = document.getElementById('weather-refresh-icon');
+            if (icon) icon.classList.add('animate-spin');
+
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('API cuaca gagal');
+                const json = await res.json();
+                if (!json?.current) throw new Error('Data cuaca tidak valid');
+
+                await idbSet(cacheKey, { savedAt: Date.now(), data: json });
+                renderWeather(json);
+                if (showToastOnDone) showToast('Prakiraan cuaca diperbarui');
+            } catch (e) {
+                const cached = await idbGet(cacheKey);
+                if (cached?.data) {
+                    const dt = cached.savedAt ? new Date(cached.savedAt) : null;
+                    const stamp = dt
+                        ? `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`
+                        : '';
+                    renderWeather(cached.data, stamp ? `Data tersimpan (${stamp})` : 'Data cuaca tersimpan (offline)');
+                } else {
+                    const condEl = document.getElementById('weather-condition');
+                    const updEl = document.getElementById('weather-updated-label');
+                    if (condEl) condEl.textContent = 'Cuaca tidak tersedia';
+                    if (updEl) updEl.textContent = 'Cek koneksi internet lalu tekan muat ulang.';
+                }
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
+            }
+        }
+
+        function refreshWeather() {
+            fetchWeather(currentLat, currentLon, currentCityName, true);
+        }
+
         async function fetchPrayerTimes(lat, lon, label, isGps = false) {
             currentCityName = label;
+            currentLat = lat;
+            currentLon = lon;
             document.getElementById('location-badge').textContent = isGps ? 'GPS' : label;
             document.getElementById('location-status').textContent = `Memuat jadwal ${label}...`;
             updateQiblaUI(lat, lon, label);
+            fetchWeather(lat, lon, label);
 
             try {
                 const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=20`);
@@ -2173,6 +2455,7 @@
                     const place = await reverseGeocodePlace(lat, lon);
                     if (place?.short) {
                         currentCityName = place.full;
+                        updateWeatherLocationLabel(place.full);
                         safeSet('mc_gps_label', place.short);
                         document.getElementById('location-badge').textContent = place.short;
                         document.getElementById('location-status').textContent = `Jadwal ${place.full} diperbarui otomatis via GPS (Kemenag RI).`;

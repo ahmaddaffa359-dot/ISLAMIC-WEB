@@ -1,0 +1,26 @@
+{
+  "name": "Muslim Companion",
+  "short_name": "Muslim Companion",
+  "description": "Jadwal shalat, Al-Qur'an 30 juz, arah kiblat, tasbih digital, doa harian, cuaca, dan hikmah islami.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

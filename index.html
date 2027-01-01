@@ -803,6 +803,12 @@
                         <option value="04">Ibrahim Al-Dossari</option>
                         <option value="06">Yasser Al-Dosari</option>
                     </select>
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/60">
+                        <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Lanjut otomatis ke surah berikutnya</span>
+                        <button id="auto-next-surah-btn" onclick="toggleAutoNextSurah()" aria-label="Aktifkan lanjut otomatis ke surah berikutnya" role="switch" aria-checked="true" class="w-9 h-5 shrink-0 rounded-full bg-emerald-600 p-0.5 transition-colors flex items-center">
+                            <span id="auto-next-surah-knob" class="w-4 h-4 rounded-full bg-white shadow transform translate-x-4 transition-transform duration-200"></span>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="reader-bismillah" class="hidden text-center py-2 border-b border-slate-200/70 dark:border-slate-700/70">
@@ -2507,6 +2513,7 @@
             const next = safeGet('mc_azan_autoplay', 'off') !== 'on';
             safeSet('mc_azan_autoplay', next ? 'on' : 'off');
             initAzanUI();
+            initAutoNextSurahUI();
             showToast(next ? 'Auto-play azan diaktifkan' : 'Auto-play azan dimatikan');
         }
 
@@ -2909,6 +2916,57 @@
             document.getElementById('audio-icon-pause').classList.add('hidden');
         }
 
+        let autoNextSurah = safeGet('mc_auto_next_surah', 'on') !== 'off';
+
+        function initAutoNextSurahUI() {
+            const btn = document.getElementById('auto-next-surah-btn');
+            const knob = document.getElementById('auto-next-surah-knob');
+            if (!btn || !knob) return;
+            btn.setAttribute('aria-checked', String(autoNextSurah));
+            btn.classList.toggle('bg-emerald-600', autoNextSurah);
+            btn.classList.toggle('bg-slate-300', !autoNextSurah);
+            btn.classList.toggle('dark:bg-slate-700', !autoNextSurah);
+            knob.classList.toggle('translate-x-4', autoNextSurah);
+            knob.classList.toggle('translate-x-0', !autoNextSurah);
+        }
+
+        function toggleAutoNextSurah() {
+            autoNextSurah = !autoNextSurah;
+            safeSet('mc_auto_next_surah', autoNextSurah ? 'on' : 'off');
+            initAutoNextSurahUI();
+            showToast(autoNextSurah ? 'Auto-lanjut surah aktif' : 'Auto-lanjut surah dimatikan');
+        }
+
+        function updateMediaSessionMeta() {
+            if (!('mediaSession' in navigator) || !currentSurahDetail) return;
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `${currentSurahDetail.nomor}. ${currentSurahDetail.namaLatin}`,
+                    artist: QARI_NAMES[currentQari] || 'Murattal',
+                    album: "Al-Qur'an Digital • Muslim Companion"
+                });
+            } catch (e) {}
+        }
+
+        function playMurattalNow() {
+            const audio = document.getElementById('murattal-audio');
+            if (!audio || !audio.src) {
+                document.getElementById('audio-status').textContent = 'Audio belum tersedia untuk surah ini.';
+                return;
+            }
+            document.getElementById('audio-status').textContent = 'Memuat audio...';
+            audio.play().then(() => {
+                document.getElementById('audio-icon-play').classList.add('hidden');
+                document.getElementById('audio-icon-pause').classList.remove('hidden');
+                document.getElementById('audio-status').textContent = `Memutar • ${QARI_NAMES[currentQari] || 'Qari'}`;
+                updateMediaSessionMeta();
+            }).catch(() => {
+                document.getElementById('audio-icon-play').classList.remove('hidden');
+                document.getElementById('audio-icon-pause').classList.add('hidden');
+                document.getElementById('audio-status').textContent = 'Ketuk tombol putar untuk melanjutkan audio.';
+            });
+        }
+
         function toggleMurattal() {
             const audio = document.getElementById('murattal-audio');
             stopAyahAudio();
@@ -2922,6 +2980,7 @@
                     document.getElementById('audio-icon-play').classList.add('hidden');
                     document.getElementById('audio-icon-pause').classList.remove('hidden');
                     document.getElementById('audio-status').textContent = `Memutar • ${QARI_NAMES[currentQari] || 'Qari'}`;
+                    updateMediaSessionMeta();
                 }).catch(() => {
                     document.getElementById('audio-status').textContent = 'Gagal memutar audio (cek koneksi internet).';
                 });
@@ -3210,17 +3269,30 @@
                 syncQuranDesktopLayout();
             });
 
-            document.getElementById('murattal-audio').addEventListener('ended', () => {
+            document.getElementById('murattal-audio').addEventListener('ended', async () => {
+                if (autoNextSurah && currentSurahDetail && currentSurahDetail.nomor < 114) {
+                    const nextSurah = currentSurahDetail.nomor + 1;
+                    document.getElementById('audio-status').textContent = `Beralih ke surah ${nextSurah}...`;
+                    await openSurah(nextSurah);
+                    playMurattalNow();
+                    if (currentSurahDetail) showToast(`Memutar ${currentSurahDetail.namaLatin}`);
+                    return;
+                }
                 document.getElementById('audio-icon-play').classList.remove('hidden');
                 document.getElementById('audio-icon-pause').classList.add('hidden');
                 document.getElementById('audio-status').textContent = `Selesai • ${QARI_NAMES[currentQari] || 'Qari'}`;
             });
 
-            document.getElementById('ayah-audio').addEventListener('ended', () => {
+            document.getElementById('ayah-audio').addEventListener('ended', async () => {
                 if (!currentSurahDetail || playingAyahNum === null) return;
                 const nextNum = playingAyahNum + 1;
                 if (nextNum <= currentSurahDetail.jumlahAyat) {
                     playAyahAudio(nextNum);
+                } else if (autoNextSurah && currentSurahDetail.nomor < 114) {
+                    const nextSurah = currentSurahDetail.nomor + 1;
+                    await openSurah(nextSurah);
+                    playAyahAudio(1);
+                    if (currentSurahDetail) showToast(`Lanjut ke ${currentSurahDetail.namaLatin}`);
                 } else {
                     stopAyahAudio();
                     showToast(`Selesai memutar ${currentSurahDetail.namaLatin}`);

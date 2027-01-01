@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020617">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Editor news.json • Muslim Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html { background-color: #f8fafc; color-scheme: light; }
+        html.dark { background-color: #020617; color-scheme: dark; }
+        html, body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        * { box-sizing: border-box; }
+        .ambient-bg {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.13) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.12) 0%, transparent 45%);
+        }
+        html.dark .ambient-bg {
+            background-color: #020617;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(5, 150, 105, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.15) 0%, transparent 45%);
+        }
+        .panel-card {
+            background-color: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        html.dark .panel-card {
+            background-color: rgba(15, 23, 42, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        }
+        #toast { transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="min-h-screen ambient-bg text-slate-900 dark:text-slate-100 pb-28 transition-colors duration-200">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 dark:border-white/10 bg-slate-50/90 dark:bg-slate-950/88 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 lg:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Editor Hikmah Harian</h1>
+                    <span id="status-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 shrink-0">Draf Lokal</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Kelola Mutiara Pagi &amp; Hikmah Malam → <code class="font-mono">news.json</code></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="./index.html" title="Kembali ke Muslim Companion" class="panel-card h-9 px-3 rounded-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 hover:opacity-90 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    <span class="hidden sm:inline">Web Utama</span>
+                </a>
+                <button onclick="toggleTheme()" aria-label="Ganti tema" class="panel-card w-9 h-9 rounded-full flex items-center justify-center hover:scale-105 transition">
+                    <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 lg:px-6 pt-4 space-y-4">
+
+        <!-- Kelola File & Panduan Upload Manual -->
+        <section class="panel-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-bold">Mode Upload Manual (Tanpa Token)</h2>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Semua perubahan tersimpan otomatis sebagai draf di browser ini.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="loadSiteNews()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">Muat dari Situs</button>
+                    <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-300/80 dark:hover:bg-slate-700 transition">
+                        Impor JSON
+                        <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" onchange="importLocalJson(event)">
+                    </label>
+                    <button onclick="resetToDefault()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-500/25 transition">Reset 14 Bawaan</button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 p-3.5 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p class="font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">Cara update ke GitHub Pages (3 langkah):</p>
+                <ol class="list-decimal list-inside space-y-1">
+                    <li>Edit isi <strong>Mutiara Pagi</strong> dan <strong>Hikmah Malam</strong> di bawah.</li>
+                    <li>Klik <strong>Unduh news.json</strong> (atau <strong>Salin JSON</strong> jika mau tempel langsung).</li>
+                    <li>Buka repo <a href="https://github.com/ahmaddaffa359-dot/ISLAMIC-WEB" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-emerald-700 dark:text-emerald-400">ISLAMIC-WEB</a> → <strong>Add file → Upload files</strong> (timpa <code class="font-mono">news.json</code>) → <strong>Commit changes</strong>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Toolbar Filter & Aksi -->
+        <section class="panel-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white transition">Semua</button>
+                <button onclick="setFilter('Mutiara Pagi')" data-filter="Mutiara Pagi" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Mutiara Pagi</button>
+                <button onclick="setFilter('Hikmah Malam')" data-filter="Hikmah Malam" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Hikmah Malam</button>
+                <span id="item-count-label" class="text-[11px] text-slate-500 dark:text-slate-400 ml-1 tabular-nums">0 entri</span>
+            </div>
+            <div class="flex gap-2">
+                <input id="search-input" type="text" oninput="renderList()" placeholder="Cari hari / judul / isi..." class="flex-1 sm:w-52 min-w-0 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="addEntry()" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">+ Tambah</button>
+            </div>
+        </section>
+
+        <!-- Daftar Editor Entri -->
+        <section id="entries-container" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></section>
+    </main>
+
+    <!-- Bottom Sticky Action Bar -->
+    <div class="fixed bottom-4 inset-x-0 z-40 px-4">
+        <div class="max-w-xl mx-auto panel-card rounded-2xl p-3 flex items-center justify-between gap-2.5 shadow-2xl border-emerald-500/30">
+            <span id="draft-saved-label" class="text-[11px] text-slate-500 dark:text-slate-400 pl-1 truncate">Draf siap</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="copyJson()" class="px-3.5 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-xs font-semibold transition">Salin JSON</button>
+                <button onclick="downloadJson()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 transition">Unduh news.json</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/92 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none -translate-y-2 whitespace-nowrap"></div>
+
+    <script>
+        const DRAFT_KEY = 'mc_admin_draft_news';
+
+        const DEFAULT_ENTRIES = (() => {
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const list = [];
+            days.forEach((day) => {
+                list.push({
+                    dayLabel: `${day} • Sesi Pagi (07:00)`,
+                    session: 'Mutiara Pagi',
+                    title: `Awali Hari dengan Keberkahan (${day})`,
+                    content: 'Pagi hari adalah waktu di mana pintu-pintu rahmat dan rezeki dibuka. Mari senantiasa bersyukur dan memasang niat ikhlas dalam setiap aktivitas hari ini.'
+                });
+                list.push({
+                    dayLabel: `${day} • Sesi Malam (20:00)`,
+                    session: 'Hikmah Malam',
+                    title: `Merenung di Penghujung Hari (${day})`,
+                    content: 'Evaluasi diri (muhasabah) sebelum beristirahat akan membersihkan hati dari keluh kesah dan menyiapkan jiwa untuk ketenangan malam yang diberkahi.'
+                });
+            });
+            return list;
+        })();
+
+        let entries = [];
+        let activeFilter = 'all';
+
+        function safeGet(k, fb = '') {
+            try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; }
+        }
+        function safeSet(k, v) {
+            try { localStorage.setItem(k, String(v)); } catch (e) {}
+        }
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', '-translate-y-2'), 2400);
+        }
+
+        function setBadge(text, mode = 'local') {
+            const b = document.getElementById('status-badge');
+            if (!b) return;
+            b.textContent = text;
+            b.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ' + (
+                mode === 'live'
+                    ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400'
+                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+            );
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            safeSet('mc_theme', isDark ? 'dark' : 'light');
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+        }
+
+        function saveDraftLocal() {
+            safeSet(DRAFT_KEY, JSON.stringify(entries));
+            const lbl = document.getElementById('draft-saved-label');
+            if (lbl) {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                lbl.textContent = `Draf tersimpan • ${hh}:${mm}`;
+            }
+        }
+
+        function getFormattedJson() {
+            return JSON.stringify(entries, null, 2);
+        }
+
+        async function loadSiteNews(silent = false) {
+            try {
+                const res = await fetch('./news.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error('news.json tidak ditemukan');
+                const parsed = await res.json();
+                if (!Array.isArray(parsed) || !parsed.length) throw new Error('Format bukan array JSON');
+                entries = parsed;
+                saveDraftLocal();
+                renderList();
+                setBadge('Dari Situs', 'live');
+                if (!silent) showToast(`Berhasil memuat ${entries.length} entri dari situs`);
+                return true;
+            } catch (e) {
+                if (!silent) showToast('news.json situs tidak ditemukan. Memakai draf lokal.');
+                return false;
+            }
+        }
+
+        function downloadJson() {
+            const content = getFormattedJson();
+            const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'news.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('File news.json diunduh — siap di-upload ke GitHub');
+        }
+
+        async function copyJson() {
+            const content = getFormattedJson();
+            try {
+                await navigator.clipboard.writeText(content);
+                showToast('Isi JSON disalin ke clipboard');
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = content;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Isi JSON disalin ke clipboard');
+                } catch (err) {
+                    showToast('Gagal menyalin. Gunakan tombol Unduh news.json');
+                }
+                ta.remove();
+            }
+        }
+
+        function importLocalJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result));
+                    if (!Array.isArray(parsed)) throw new Error('Format JSON harus berupa array [...]');
+                    entries = parsed;
+                    saveDraftLocal();
+                    renderList();
+                    setBadge('Impor Lokal', 'local');
+                    showToast(`Berhasil impor ${entries.length} entri`);
+                } catch (e) {
+                    showToast(`File tidak valid: ${e.message}`);
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+            event.target.value = '';
+        }
+
+        function resetToDefault() {
+            if (!confirm('Kembalikan daftar ke 14 entri bawaan (Minggu–Sabtu, Pagi & Malam)?')) return;
+            entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+            saveDraftLocal();
+            renderList();
+            setBadge('Draf Bawaan', 'local');
+            showToast('Dikembalikan ke 14 entri bawaan');
+        }
+
+        function setFilter(val) {
+            activeFilter = val;
+            document.querySelectorAll('.filter-chip').forEach((btn) => {
+                const active = btn.getAttribute('data-filter') === val;
+                btn.classList.toggle('bg-emerald-600', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-slate-200/80', !active);
+                btn.classList.toggle('dark:bg-slate-800', !active);
+                btn.classList.toggle('text-slate-700', !active);
+                btn.classList.toggle('dark:text-slate-300', !active);
+            });
+            renderList();
+        }
+
+        function updateField(idx, field, value) {
+            if (!entries[idx]) return;
+            entries[idx][field] = value;
+            saveDraftLocal();
+        }
+
+        function addEntry() {
+            const session = activeFilter === 'Hikmah Malam' ? 'Hikmah Malam' : 'Mutiara Pagi';
+            entries.push({
+                dayLabel: session === 'Hikmah Malam' ? 'Hari • Sesi Malam (20:00)' : 'Hari • Sesi Pagi (07:00)',
+                session,
+                title: 'Judul Hikmah Baru',
+                content: 'Tuliskan pesan hikmah atau mutiara di sini...'
+            });
+            saveDraftLocal();
+            renderList();
+            showToast('Entri baru ditambahkan');
+        }
+
+        function deleteEntry(idx) {
+            const item = entries[idx];
+            if (!item) return;
+            if (!confirm(`Hapus entri "${item.title || 'tanpa judul'}"?`)) return;
+            entries.splice(idx, 1);
+            saveDraftLocal();
+            renderList();
+            showToast('Entri dihapus');
+        }
+
+        function moveEntry(idx, delta) {
+            const target = idx + delta;
+            if (target < 0 || target >= entries.length) return;
+            const tmp = entries[idx];
+            entries[idx] = entries[target];
+            entries[target] = tmp;
+            saveDraftLocal();
+            renderList();
+        }
+
+        function renderList() {
+            const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const container = document.getElementById('entries-container');
+            const filtered = entries
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    const fMatch = activeFilter === 'all' || item.session === activeFilter;
+                    const qMatch = !q ||
+                        (item.dayLabel || '').toLowerCase().includes(q) ||
+                        (item.title || '').toLowerCase().includes(q) ||
+                        (item.content || '').toLowerCase().includes(q) ||
+                        (item.session || '').toLowerCase().includes(q);
+                    return fMatch && qMatch;
+                });
+
+            document.getElementById('item-count-label').textContent = `${filtered.length} / ${entries.length} entri`;
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="lg:col-span-2 panel-card rounded-3xl p-8 text-center text-xs text-slate-500 dark:text-slate-400">Tidak ada entri yang cocok.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ item, idx }) => {
+                const isMalam = item.session === 'Hikmah Malam';
+                return `
+                    <article class="panel-card rounded-3xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold flex items-center justify-center tabular-nums">${idx + 1}</span>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isMalam ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}">${escapeHtml(item.session || 'Umum')}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="moveEntry(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Naikkan urutan" class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-slate-800 disabled:opacity-35 text-xs font-bold hover:bg-emerald-500/20 transition">↑</button>
+                                <button onclick="moveEntry(${idx}, 1)" ${idx === entries.length - 1 ? 'disabled' : ''} title="Turunkan urutan" class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-slate-800 disabled:opacity-35 text-xs font-bold hover:bg-emerald-500/20 transition">↓</button>
+                                <button onclick="deleteEntry(${idx})" title="Hapus entri" class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/25 transition">✕</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Label Hari / Waktu</label>
+                                <input type="text" value="${escapeHtml(item.dayLabel)}" oninput="updateField(${idx}, 'dayLabel', this.value)" class="w-full rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Sesi</label>
+                                <select onchange="updateField(${idx}, 'session', this.value); renderList();" class="w-full rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Mutiara Pagi" ${item.session === 'Mutiara Pagi' ? 'selected' : ''}>Mutiara Pagi</option>
+                                    <option value="Hikmah Malam" ${item.session === 'Hikmah Malam' ? 'selected' : ''}>Hikmah Malam</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Judul</label>
+                            <input type="text" value="${escapeHtml(item.title)}" oninput="updateField(${idx}, 'title', this.value)" class="w-full rounded-xl px-3 py-1.5 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Isi Hikmah / Mutiara</label>
+                            <textarea rows="3" oninput="updateField(${idx}, 'content', this.value)" class="w-full rounded-xl px-3 py-2 text-xs leading-relaxed bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y">${escapeHtml(item.content)}</textarea>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', async () => {
+            const isDark = safeGet('mc_theme', 'dark') !== 'light';
+            document.documentElement.classList.toggle('dark', isDark);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+
+            const draft = safeGet(DRAFT_KEY, '');
+            if (draft) {
+                try {
+                    const parsed = JSON.parse(draft);
+                    if (Array.isArray(parsed) && parsed.length) {
+                        entries = parsed;
+                        setBadge('Draf Lokal', 'local');
+                        renderList();
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            const loaded = await loadSiteNews(true);
+            if (!loaded) {
+                entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+                setBadge('Draf Bawaan', 'local');
+                renderList();
+            }
+        });
+    </script>
+</body>
+</html>

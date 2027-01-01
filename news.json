@@ -1,86 +1,2482 @@
 [
   {
-    "dayLabel": "Minggu • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 1,
+    "dayLabel": "1 Januari • Pagi (1/5)",
     "session": "Mutiara Pagi",
-    "title": "Hati yang Tenang di Awal Pekan",
-    "content": "Pagi Minggu adalah waktu terbaik untuk mengisi ulang ketenangan batin. Kurangi tergesa-gesa, perbanyak rasa syukur atas hal-hal kecil di rumah, dan niatkan setiap langkah hari ini sebagai kebaikan. Ketika hati lapang, urusan sederhana pun terasa nikmat."
+    "title": "Luruskan Niat di Awal Bulan",
+    "content": "Setiap langkah besar dimulai dari niat yang tulus. Sebelum memulai hari pertama ini, hadirkan Allah dalam setiap rencana agar lelahmu bernilai ibadah."
   },
   {
-    "dayLabel": "Minggu • Sesi Malam (20:00)",
-    "session": "Hikmah Malam",
-    "title": "Menyerahkan Esok kepada Allah",
-    "content": "Rencana boleh tersusun rapi, tetapi rasa cemas tentang hari esok sering membuat malam terasa berat. Setelah berusaha menyiapkan segalanya, serahkan hasilnya kepada Allah. Tidur yang tenang lahir dari keyakinan bahwa kita berada dalam penjagaan-Nya."
-  },
-  {
-    "dayLabel": "Senin • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 2,
+    "dayLabel": "1 Januari • Pagi (2/5)",
     "session": "Mutiara Pagi",
-    "title": "Mulai dengan Langkah Kecil yang Konsisten",
-    "content": "Tidak semua hal besar harus selesai dalam satu hari. Di pagi Senin ini, fokuslah menyelesaikan satu tanggung jawab dengan sungguh-sungguh dan penuh kejujuran. Amal kecil yang dijaga terus-menerus jauh lebih dicintai Allah daripada semangat besar yang cepat padam."
+    "title": "Pagi Baru, Kesempatan Baru",
+    "content": "Fajar hari ini adalah tanda bahwa Allah masih memberi ruang untuk memperbaiki diri. Jangan bebani pagi dengan sesal kemarin; isi ia dengan doa dan langkah ringan."
   },
   {
-    "dayLabel": "Senin • Sesi Malam (20:00)",
-    "session": "Hikmah Malam",
-    "title": "Belajar Ikhlas dari Hal yang Tidak Sesuai Rencana",
-    "content": "Jika hari ini ada rencana yang meleset atau hasil yang belum memuaskan, jangan terlalu keras pada diri sendiri. Bisa jadi di balik penundaan itu ada perlindungan yang belum kita lihat. Tutup hari dengan istighfar dan beri ruang bagi hati untuk beristirahat."
-  },
-  {
-    "dayLabel": "Selasa • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 3,
+    "dayLabel": "1 Januari • Pagi (3/5)",
     "session": "Mutiara Pagi",
-    "title": "Menjaga Lisan di Tengah Kesibukan",
-    "content": "Di saat pikiran sibuk, kata-kata mudah keluar tanpa disaring. Jadikan Selasa ini latihan menjaga lisan: ucapkan yang baik, tahan yang menyakitkan, dan hindari memperpanjang keluhan. Lisan yang lembut menjaga kedamaian diri sendiri sekaligus orang di sekitar."
+    "title": "Bismillah Sebelum Melangkah",
+    "content": "Satu kata sederhana di awal aktivitas mampu mengubah rutinitas biasa menjadi perjalanan penuh keberkahan. Mulailah dengan tenang dan penuh harap."
   },
   {
-    "dayLabel": "Selasa • Sesi Malam (20:00)",
-    "session": "Hikmah Malam",
-    "title": "Nikmat Sehat yang Sering Terlupa",
-    "content": "Kadang kita baru benar-benar sadar betapa mahalnya kesehatan saat tubuh mulai lelah atau sakit. Malam ini, sebelum terlelap, syukuri napas yang masih lega, mata yang bisa membaca, dan tubuh yang sanggup menopang aktivitas sepanjang hari."
-  },
-  {
-    "dayLabel": "Rabu • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 4,
+    "dayLabel": "1 Januari • Pagi (4/5)",
     "session": "Mutiara Pagi",
-    "title": "Kejujuran Membawa Ketenangan Panjang",
-    "content": "Jalan pintas yang tidak jujur mungkin terasa cepat, tetapi selalu meninggalkan rasa gelisah. Kejujuran justru menjaga hati tetap ringan dan kepercayaan orang lain tetap utuh. Mari pilih cara yang benar dalam setiap urusan di pertengahan pekan ini."
+    "title": "Cukup Fokus pada Satu Kebaikan",
+    "content": "Kamu tidak perlu menjadi sempurna hari ini. Cukup pilih satu kebaikan kecil untuk dimulai dan jalani dengan sepenuh hati."
   },
   {
-    "dayLabel": "Rabu • Sesi Malam (20:00)",
-    "session": "Hikmah Malam",
-    "title": "Menjauhi Prasangka yang Melelahkan",
-    "content": "Terlalu sering menebak niat buruk orang lain hanya akan membebani pikiran kita sendiri. Belajarlah berbaik sangka selama tidak ada bukti nyata. Malam ini, lepaskan asumsi yang tidak perlu agar tidurmu terasa lebih damai."
-  },
-  {
-    "dayLabel": "Kamis • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 5,
+    "dayLabel": "1 Januari • Pagi (5/5)",
     "session": "Mutiara Pagi",
-    "title": "Ilmu yang Diamalkan Menjadi Cahaya",
-    "content": "Membaca satu ayat atau satu nasihat baik setiap pagi sudah cukup berarti jika kita coba terapkan dalam sikap sehari-hari. Tidak perlu menunggu hafal banyak hal—amalkan saja yang sudah dipahami dengan tulus."
+    "title": "Doa Pagi Menjaga Arah",
+    "content": "Mintalah kepada Allah petunjuk agar kaki melangkah ke tempat yang diridhai, tangan mengerjakan yang bermanfaat, dan lisan mengucapkan yang menyejukkan."
   },
   {
-    "dayLabel": "Kamis • Sesi Malam (20:00)",
+    "day": 1,
+    "slide": 1,
+    "dayLabel": "1 Januari • Malam (1/5)",
     "session": "Hikmah Malam",
-    "title": "Menghidupkan Malam Jumat dengan Dzikir",
-    "content": "Malam Jumat adalah kesempatan indah untuk menenangkan jiwa dengan memperbanyak shalawat dan doa. Luangkan waktu sejenak jauh dari layar ponsel untuk berdzikir, memohon ampun, dan mendoakan kebaikan bagi orang tua serta orang-orang tercinta."
+    "title": "Tutup Hari Pertama dengan Syukur",
+    "content": "Apa pun yang terjadi hari ini—lancar maupun tertunda—semuanya tercatat dalam rahmat Allah. Ucapkan alhamdulillah sebelum memejamkan mata."
   },
   {
-    "dayLabel": "Jumat • Sesi Pagi (07:00)",
+    "day": 1,
+    "slide": 2,
+    "dayLabel": "1 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Lepaskan yang Tak Terkendali",
+    "content": "Malam adalah waktu untuk mengembalikan semua urusan ke tangan Allah. Tidurlah dengan hati ringan karena Dia tidak pernah tidur menjaga hamba-Nya."
+  },
+  {
+    "day": 1,
+    "slide": 3,
+    "dayLabel": "1 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Muhasabah Tanpa Menyalahkan Diri",
+    "content": "Cukup perhatikan satu hal yang bisa diperbaiki esok hari. Allah mencintai hamba yang terus berusaha, bukan yang terus tenggelam dalam rasa bersalah."
+  },
+  {
+    "day": 1,
+    "slide": 4,
+    "dayLabel": "1 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Istighfar Membersihkan Hati",
+    "content": "Sejenak hening dan ucapkan astaghfirullah. Biarkan kesalahan kecil hari ini gugur sebelum kamu memasuki istirahat malam."
+  },
+  {
+    "day": 1,
+    "slide": 5,
+    "dayLabel": "1 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Niatkan Tidur sebagai Ibadah",
+    "content": "Beristirahat dengan niat agar kuat beribadah dan menebar manfaat esok pagi menjadikan setiap jam tidurmu bernilai kebaikan."
+  },
+  {
+    "day": 2,
+    "slide": 1,
+    "dayLabel": "2 Januari • Pagi (1/5)",
     "session": "Mutiara Pagi",
-    "title": "Berbagi Kebaikan di Hari Jumat",
-    "content": "Di hari Jumat yang penuh berkah ini, jangan lewatkan kesempatan untuk membaca Surah Al-Kahfi, memperbanyak shalawat, dan berbagi sesuai kemampuan. Sekecil apa pun kebaikan yang kita beri dengan ikhlas, insyaAllah akan kembali dalam bentuk keberkahan."
+    "title": "Syukur di Hal yang Sederhana",
+    "content": "Udara segar, tubuh yang masih mampu bergerak, dan atap tempat bernaung sering luput disyukuri. Awali pagi dengan menyadari nikmat yang paling dekat."
   },
   {
-    "dayLabel": "Jumat • Sesi Malam (20:00)",
-    "session": "Hikmah Malam",
-    "title": "Menghargai Proses Diri Sendiri",
-    "content": "Satu pekan sudah hampir selesai. Mungkin masih ada target yang tertunda, tetapi jangan lupa mengapresiasi hal-hal baik yang berhasil kamu jalani. Bersyukur atas proses membuat kita lebih siap memperbaiki langkah pada pekan berikutnya."
-  },
-  {
-    "dayLabel": "Sabtu • Sesi Pagi (07:00)",
+    "day": 2,
+    "slide": 2,
+    "dayLabel": "2 Januari • Pagi (2/5)",
     "session": "Mutiara Pagi",
-    "title": "Waktu Berkualitas untuk Orang Terdekat",
-    "content": "Akhir pekan adalah momen berharga untuk benar-benar hadir bagi keluarga atau sahabat. Mendengarkan cerita mereka dengan penuh perhatian tanpa terganggu layar adalah bentuk kasih sayang yang sederhana namun sangat berarti."
+    "title": "Nikmat Kecil yang Besar Nilainya",
+    "content": "Secangkir air hangat dan hati yang tenang lebih berharga daripada harta yang membuat gelisah. Belajarlah menikmati apa yang sudah ada di genggaman."
   },
   {
-    "dayLabel": "Sabtu • Sesi Malam (20:00)",
+    "day": 2,
+    "slide": 3,
+    "dayLabel": "2 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hati yang Bersyukur Mudah Tenang",
+    "content": "Semakin sering kamu menghitung nikmat, semakin sedikit ruang bagi keluhan. Latih lisan mengucap alhamdulillah sebelum memulai kesibukan."
+  },
+  {
+    "day": 2,
+    "slide": 4,
+    "dayLabel": "2 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Pagi Tanpa Perbandingan",
+    "content": "Setiap orang berjalan di jadwalnya sendiri. Syukuri progresmu hari ini tanpa perlu menimbang hidupmu dengan pencapaian orang lain."
+  },
+  {
+    "day": 2,
+    "slide": 5,
+    "dayLabel": "2 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Rezeki Tak Hanya Berupa Uang",
+    "content": "Kesehatan, keluarga yang peduli, waktu luang untuk salat, dan teman yang jujur adalah bagian dari rezeki terbaik pagi ini."
+  },
+  {
+    "day": 2,
+    "slide": 1,
+    "dayLabel": "2 Januari • Malam (1/5)",
     "session": "Hikmah Malam",
-    "title": "Evaluasi Lembut Sebelum Pekan Baru",
-    "content": "Sebelum tidur di malam Sabtu, renungkan tiga hal: apa yang paling kamu syukuri minggu ini, pelajaran apa yang didapat, dan satu kebiasaan baik apa yang ingin kamu lanjutkan minggu depan. Semoga Allah memberkahi istirahat dan langkahmu ke depan."
+    "title": "Catat Tiga Hal yang Disyukuri",
+    "content": "Sebelum tidur, ingat tiga hal sederhana yang membuatmu tersenyum hari ini. Kebiasaan kecil ini melatih hati melihat sisi terang kehidupan."
+  },
+  {
+    "day": 2,
+    "slide": 2,
+    "dayLabel": "2 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Syukur Saat Rencana Berubah",
+    "content": "Boleh jadi yang gagal hari ini adalah cara Allah menjauhkanmu dari kesulitan yang tidak kamu lihat."
+  },
+  {
+    "day": 2,
+    "slide": 3,
+    "dayLabel": "2 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Berterima Kasih pada Diri Sendiri",
+    "content": "Hari ini kamu sudah bertahan dan berusaha sebaik mungkin. Berikan ruang tenang bagi tubuh dan pikiranmu malam ini."
+  },
+  {
+    "day": 2,
+    "slide": 4,
+    "dayLabel": "2 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Rela dengan Bagian Hari Ini",
+    "content": "Apa yang ditakdirkan untukmu tidak akan melewatkanmu. Malam ini belajarlah merasa cukup dengan apa yang sudah diterima."
+  },
+  {
+    "day": 2,
+    "slide": 5,
+    "dayLabel": "2 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur dalam Keadaan Lapang",
+    "content": "Hati yang penuh syukur tidak mudah gelisah. Biarkan alhamdulillah menjadi kalimat terakhir sebelum lelap."
+  },
+  {
+    "day": 3,
+    "slide": 1,
+    "dayLabel": "3 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Sabar Itu Aktif, Bukan Menyerah",
+    "content": "Bersabar berarti tetap berbuat baik dan melangkah maju meski keadaan belum sesuai harapan. Mulailah pagi ini dengan keteguhan hati."
+  },
+  {
+    "day": 3,
+    "slide": 2,
+    "dayLabel": "3 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tarik Napas, Tenangkan Langkah",
+    "content": "Tidak semua hal harus selesai dalam satu jam. Kerjakan yang di depan mata dengan tenang agar hasilnya tetap rapi dan penuh berkah."
+  },
+  {
+    "day": 3,
+    "slide": 3,
+    "dayLabel": "3 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ujian Menguatkan Akar",
+    "content": "Seperti pohon yang menghadapi angin pagi, kesulitan yang datang bukan untuk menjatuhkan, melainkan memperdalam ketahanan jiwa."
+  },
+  {
+    "day": 3,
+    "slide": 4,
+    "dayLabel": "3 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Respon yang Lembut Menyelamatkan",
+    "content": "Saat situasi pagi memancing emosi, beri jeda beberapa detik. Diam sejenak lebih baik daripada ucapan yang disesali."
+  },
+  {
+    "day": 3,
+    "slide": 5,
+    "dayLabel": "3 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Allah Bersama Orang yang Sabar",
+    "content": "Kamu tidak pernah menanggung beban sendirian. Setiap kesabaran yang kamu jaga dilihat dan dicatat oleh Yang Maha Mengetahui."
+  },
+  {
+    "day": 3,
+    "slide": 1,
+    "dayLabel": "3 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Lelah Hari Ini Pasti Terbayar",
+    "content": "Setiap usaha yang kamu lakukan dengan sabar tidak pernah sia-sia di sisi Allah. Istirahatkan tubuhmu malam ini dengan tenang."
+  },
+  {
+    "day": 3,
+    "slide": 2,
+    "dayLabel": "3 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Sabar Menunggu Jawaban Doa",
+    "content": "Doa yang belum tampak hasilnya bukan ditolak, melainkan sedang disiapkan pada waktu yang paling tepat."
+  },
+  {
+    "day": 3,
+    "slide": 3,
+    "dayLabel": "3 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Maafkan Hari yang Berat",
+    "content": "Jika hari ini terasa penuh tekanan, lepaskan pelan-pelan di penghujung malam. Esok hari membawa halaman yang baru."
+  },
+  {
+    "day": 3,
+    "slide": 4,
+    "dayLabel": "3 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Kelapangan Datang Setelah Kesempitan",
+    "content": "Malam selalu tampak paling gelap sebelum fajar tiba. Yakinlah bahwa kemudahan sudah semakin dekat."
+  },
+  {
+    "day": 3,
+    "slide": 5,
+    "dayLabel": "3 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tenang dalam Dzikir Sebelum Tidur",
+    "content": "Perbanyak subhanallah dan alhamdulillah agar ketegangan sepanjang hari luruh menjadi kedamaian."
+  },
+  {
+    "day": 4,
+    "slide": 1,
+    "dayLabel": "4 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Lisan Sejak Bangun Tidur",
+    "content": "Kalimat pertama yang kita ucapkan sering menentukan suasana hati sepanjang hari. Mulailah dengan doa, salam, dan kata-kata baik."
+  },
+  {
+    "day": 4,
+    "slide": 2,
+    "dayLabel": "4 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Bicara Jika Membawa Kebaikan",
+    "content": "Sebelum menyampaikan sesuatu, tanyakan pada diri sendiri: apakah ini benar, perlu, dan tidak menyakiti orang lain?"
+  },
+  {
+    "day": 4,
+    "slide": 3,
+    "dayLabel": "4 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Satu Kata Baik Bisa Menguatkan",
+    "content": "Boleh jadi pujian tulus atau sapaan hangatmu pagi ini adalah hal yang paling dibutuhkan seseorang di sekitarmu."
+  },
+  {
+    "day": 4,
+    "slide": 4,
+    "dayLabel": "4 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hindari Komentar yang Tak Perlu",
+    "content": "Menjaga lisan berarti juga menjaga jari saat menulis pesan atau komentar di layar. Kebaikan hari ini diukur juga dari sana."
+  },
+  {
+    "day": 4,
+    "slide": 5,
+    "dayLabel": "4 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Lisan yang Bersih, Hati yang Tenang",
+    "content": "Ketika lidah terbiasa menjauhi ghibah dan keluhan, jiwa akan terasa lebih ringan dan lapang sepanjang hari."
+  },
+  {
+    "day": 4,
+    "slide": 1,
+    "dayLabel": "4 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Tinjau Kembali Ucapan Hari Ini",
+    "content": "Jika ada kata-kata yang sempat menyinggung seseorang hari ini, niatkan untuk meminta maaf atau mendoakan kebaikannya."
+  },
+  {
+    "day": 4,
+    "slide": 2,
+    "dayLabel": "4 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Diam yang Penuh Hikmah",
+    "content": "Kadang menyimpan komentar tajam di penghujung hari justru menjaga persaudaraan tetap utuh hingga esok pagi."
+  },
+  {
+    "day": 4,
+    "slide": 3,
+    "dayLabel": "4 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Ganti Keluhan dengan Doa",
+    "content": "Saat ingin mengeluhkan lelah, coba ubah menjadi doa agar Allah menguatkan langkah dan melapangkan urusanmu."
+  },
+  {
+    "day": 4,
+    "slide": 4,
+    "dayLabel": "4 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Malam dengan Perkataan Baik",
+    "content": "Sampaikan terima kasih atau doa sederhana kepada keluarga sebelum tidur. Kalimat hangat membekas lama di hati."
+  },
+  {
+    "day": 4,
+    "slide": 5,
+    "dayLabel": "4 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Beristirahat dari Kebisingan",
+    "content": "Matikan sejenak obrolan yang melelahkan pikiran. Beri ruang bagi hatimu untuk mendengar ketenangan malam."
+  },
+  {
+    "day": 5,
+    "slide": 1,
+    "dayLabel": "5 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ikhlas Membebaskan dari Beban",
+    "content": "Berbuat baik tanpa menunggu pujian membuat hati jauh lebih ringan. Kerjakan tugasmu hari ini cukup karena ingin Allah ridha."
+  },
+  {
+    "day": 5,
+    "slide": 2,
+    "dayLabel": "5 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Amal Tersembunyi Paling Berharga",
+    "content": "Tidak semua kebaikan perlu diceritakan. Kebaikan yang hanya diketahui Allah sering menjadi penolong terbesar di saat sulit."
+  },
+  {
+    "day": 5,
+    "slide": 3,
+    "dayLabel": "5 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tulus dalam Urusan Kecil",
+    "content": "Merapikan tempat tidur, membantu keluarga, atau menjawab pesan dengan ramah—semuanya bernilai tinggi bila disertai keikhlasan."
+  },
+  {
+    "day": 5,
+    "slide": 4,
+    "dayLabel": "5 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Fokus pada Kualitas, Bukan Sorotan",
+    "content": "Jangan berkecil hati bila usahamu tak terlihat orang. Penilaian manusia bisa berubah, sedangkan catatan Allah tidak pernah keliru."
+  },
+  {
+    "day": 5,
+    "slide": 5,
+    "dayLabel": "5 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Perbaiki Niat Jika Mulai Lelah",
+    "content": "Setiap kali hati terasa ingin diperhatikan, kembalikan niat perlahan kepada Allah agar semangatmu kembali jernih."
+  },
+  {
+    "day": 5,
+    "slide": 1,
+    "dayLabel": "5 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Lepaskan Harapan Pujian Manusia",
+    "content": "Jika kebaikanmu hari ini tidak dibalas dengan terima kasih, tidak apa-apa. Balasan dari Allah selalu lebih sempurna."
+  },
+  {
+    "day": 5,
+    "slide": 2,
+    "dayLabel": "5 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Hati Ikhlas Mudah Tertidur",
+    "content": "Orang yang tidak memikirkan penilaian orang lain memiliki malam yang jauh lebih tenang dan damai."
+  },
+  {
+    "day": 5,
+    "slide": 3,
+    "dayLabel": "5 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Simpan Cerita Kebaikanmu",
+    "content": "Biarlah satu kebaikan yang kamu lakukan hari ini menjadi rahasia indah antara dirimu dan Tuhan."
+  },
+  {
+    "day": 5,
+    "slide": 4,
+    "dayLabel": "5 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Evaluasi Motivasi Hati",
+    "content": "Malam adalah saat terbaik untuk bertanya dengan jujur: apakah langkahku hari ini sudah menuju ridha-Nya?"
+  },
+  {
+    "day": 5,
+    "slide": 5,
+    "dayLabel": "5 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tenang dengan Kehendak Allah",
+    "content": "Setelah berusaha tulus sepanjang hari, serahkan hasilnya tanpa rasa cemas."
+  },
+  {
+    "day": 6,
+    "slide": 1,
+    "dayLabel": "6 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doa untuk Orang Tua di Pagi Hari",
+    "content": "Awali pagi dengan menghadiahkan doa tulus bagi ayah dan ibu. Keridhaan mereka adalah salah satu pintu keberkahan terbesar."
+  },
+  {
+    "day": 6,
+    "slide": 2,
+    "dayLabel": "6 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Suara Lembut untuk Keluarga",
+    "content": "Sesibuk apa pun pagi ini, usahakan berbicara dengan nada lembut dan penuh hormat kepada orang tua dan keluarga."
+  },
+  {
+    "day": 6,
+    "slide": 3,
+    "dayLabel": "6 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Pesan Singkat yang Menenangkan",
+    "content": "Menanyakan kabar orang tua di sela aktivitas adalah kebaikan sederhana yang bisa menghangatkan hati mereka sepanjang hari."
+  },
+  {
+    "day": 6,
+    "slide": 4,
+    "dayLabel": "6 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Bantu Tanpa Diminta",
+    "content": "Meringankan sedikit pekerjaan di rumah pagi ini sering lebih bermakna daripada janji besar yang tertunda."
+  },
+  {
+    "day": 6,
+    "slide": 5,
+    "dayLabel": "6 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Syukuri Nasihat yang Pernah Diterima",
+    "content": "Boleh jadi teguran yang dulu terasa berat justru menjadi pelindung langkahmu di masa sekarang."
+  },
+  {
+    "day": 6,
+    "slide": 1,
+    "dayLabel": "6 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Kenang Pengorbanan Orang Tua",
+    "content": "Sebelum tidur, luangkan sejenak untuk mengingat kebaikan orang tua dan doakan ampunan serta kesehatan bagi mereka."
+  },
+  {
+    "day": 6,
+    "slide": 2,
+    "dayLabel": "6 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Perbaiki Jika Tadi Terlalu Tergesa",
+    "content": "Bila pagi tadi sempat menjawab dengan terburu-buru atau bernada tinggi, malam ini saat yang tepat untuk melembutkan hati."
+  },
+  {
+    "day": 6,
+    "slide": 3,
+    "dayLabel": "6 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Rumah yang Hangat Dimulai dari Sabar",
+    "content": "Menahan diri dari perdebatan kecil di malam hari menjaga rumah tetap terasa seperti tempat paling damai."
+  },
+  {
+    "day": 6,
+    "slide": 4,
+    "dayLabel": "6 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Kebaikan Keluarga Tak Pernah Usai",
+    "content": "Bahkan jika orang tua sudah jauh atau tiada, doa seorang anak tetap sampai dan terus mengalirkan kebaikan."
+  },
+  {
+    "day": 6,
+    "slide": 5,
+    "dayLabel": "6 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Malam dengan Kasih Sayang",
+    "content": "Pastikan hati tidak menyimpan jarak dengan orang-orang yang paling menyayangimu."
+  },
+  {
+    "day": 7,
+    "slide": 1,
+    "dayLabel": "7 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Keberkahan Ada di Waktu Pagi",
+    "content": "Jam-jam awal setelah subuh memiliki kejernihan yang sulit tergantikan di siang hari. Manfaatkan sejenak untuk berzikir atau membaca."
+  },
+  {
+    "day": 7,
+    "slide": 2,
+    "dayLabel": "7 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Subuh Menentukan Ritme Hari",
+    "content": "Ketika salat subuh terjaga dengan tenang, seluruh jadwal harian terasa lebih tertata dan hati lebih siap menghadapi ujian."
+  },
+  {
+    "day": 7,
+    "slide": 3,
+    "dayLabel": "7 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Cahaya Pagi Menyegarkan Jiwa",
+    "content": "Buka jendela, hirup udara pagi, dan rasakan tanda kebesaran Allah pada pergantian gelap menuju terang."
+  },
+  {
+    "day": 7,
+    "slide": 4,
+    "dayLabel": "7 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Biarkan Pagi Berlalu Kosong",
+    "content": "Lima menit untuk membaca beberapa ayat Al-Qur'an di pagi hari sudah cukup memberi nutrisi bagi hatimu sepanjang hari."
+  },
+  {
+    "day": 7,
+    "slide": 5,
+    "dayLabel": "7 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Awali Produktivitas dengan Tenang",
+    "content": "Kerjakan tugas paling penting di waktu pagi selagi pikiran masih segar dan hati belum dipenuhi gangguan."
+  },
+  {
+    "day": 7,
+    "slide": 1,
+    "dayLabel": "7 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Hening Malam untuk Mendekat",
+    "content": "Saat suasana sekitar mulai sunyi, doa-doa yang terucap pelan terasa lebih dekat dan jujur di hadapan Allah."
+  },
+  {
+    "day": 7,
+    "slide": 2,
+    "dayLabel": "7 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur Lebih Awal demi Subuh",
+    "content": "Mengatur waktu istirahat malam adalah bentuk ikhtiar nyata agar kamu mudah bangun menyambut fajar esok hari."
+  },
+  {
+    "day": 7,
+    "slide": 3,
+    "dayLabel": "7 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Bawa Beban Siang ke Ranjang",
+    "content": "Akhiri guliran layar sejenak sebelum tidur agar pikiran benar-benar tenang dan tidur lebih berkualitas."
+  },
+  {
+    "day": 7,
+    "slide": 4,
+    "dayLabel": "7 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Malam sebagai Ruang Pemulihan",
+    "content": "Allah menciptakan malam sebagai pakaian penutup yang menenangkan jiwa setelah lelahnya aktivitas siang."
+  },
+  {
+    "day": 7,
+    "slide": 5,
+    "dayLabel": "7 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Pasang Niat Bangun Malam",
+    "content": "Jika ingin bangun lebih awal untuk tahajud atau persiapan subuh, niatkan dengan tulus sebelum memejamkan mata."
+  },
+  {
+    "day": 8,
+    "slide": 1,
+    "dayLabel": "8 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Halal Lebih Penting dari Banyak",
+    "content": "Rezeki yang halal meski sederhana membawa ketenangan dan kecukupan, sementara yang syubhat hanya meninggalkan resah."
+  },
+  {
+    "day": 8,
+    "slide": 2,
+    "dayLabel": "8 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ikhtiar Jujur di Tempat Kerja",
+    "content": "Datang tepat waktu, menepati janji, dan bekerja jujur adalah bentuk ibadah nyata sepanjang hari ini."
+  },
+  {
+    "day": 8,
+    "slide": 3,
+    "dayLabel": "8 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Rezeki Tak Pernah Tertukar",
+    "content": "Kamu tidak perlu menjatuhkan orang lain untuk mendapatkan bagianmu. Fokuslah memperbaiki usaha dan kualitas diri."
+  },
+  {
+    "day": 8,
+    "slide": 4,
+    "dayLabel": "8 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Niatkan Kerja untuk Menjaga Kehormatan",
+    "content": "Bekerja keras agar dapat mencukupi kebutuhan diri dan membantu keluarga bernilai mulia di sisi Allah."
+  },
+  {
+    "day": 8,
+    "slide": 5,
+    "dayLabel": "8 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doa Rezeki yang Bermanfaat",
+    "content": "Mintalah kepada Allah rezeki yang baik, ilmu yang bermanfaat, dan amal yang diterima pada setiap pagi."
+  },
+  {
+    "day": 8,
+    "slide": 1,
+    "dayLabel": "8 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Cukupkan Diri dengan Hasil Hari Ini",
+    "content": "Apa pun pemasukan dan hasil yang diraih hari ini, terimalah dengan syukur sambil terus memperbaiki ikhtiar esok."
+  },
+  {
+    "day": 8,
+    "slide": 2,
+    "dayLabel": "8 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Berkah Terlihat dari Ketenangan",
+    "content": "Jika hartamu membuatmu mudah tidur dan senang berbagi, itu tanda rezeki yang sedang diberkahi."
+  },
+  {
+    "day": 8,
+    "slide": 3,
+    "dayLabel": "8 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Lepaskan Cemas soal Esok Hari",
+    "content": "Yang memberi rezeki hari ini adalah Allah yang sama yang akan tetap menjagamu besok pagi."
+  },
+  {
+    "day": 8,
+    "slide": 4,
+    "dayLabel": "8 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Evaluasi Kejujuran Usaha",
+    "content": "Tanyakan dalam hati: apakah seluruh hasil yang kuperoleh hari ini sudah berasal dari cara yang bersih?"
+  },
+  {
+    "day": 8,
+    "slide": 5,
+    "dayLabel": "8 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur Tenang Tanpa Beban Iri",
+    "content": "Ikut senang melihat keberhasilan orang lain membuat pintu rezeki dan kelapangan hati ikut terbuka."
+  },
+  {
+    "day": 9,
+    "slide": 1,
+    "dayLabel": "9 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tawadhu Meninggikan Derajat",
+    "content": "Rendah hati bukan berarti merendahkan diri sendiri, melainkan sadar bahwa semua kelebihan hanyalah titipan Allah."
+  },
+  {
+    "day": 9,
+    "slide": 2,
+    "dayLabel": "9 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hormat kepada Semua Orang",
+    "content": "Sapa siapa pun yang kamu temui hari ini tanpa memandang status. Akhlak mulia terlihat dari cara memperlakukan yang sederhana."
+  },
+  {
+    "day": 9,
+    "slide": 3,
+    "dayLabel": "9 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Belajar dari Siapa Saja",
+    "content": "Hati yang rendah hati mudah menerima nasihat dan tidak gengsi mengakui ketika belum tahu sesuatu."
+  },
+  {
+    "day": 9,
+    "slide": 4,
+    "dayLabel": "9 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kelebihan untuk Membantu, Bukan Pamer",
+    "content": "Gunakan kecerdasan, tenaga, dan waktu luangmu pagi ini untuk memudahkan urusan orang lain."
+  },
+  {
+    "day": 9,
+    "slide": 5,
+    "dayLabel": "9 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tetap Membumi Saat Dipuji",
+    "content": "Ketika seseorang memuji hasil kerjamu, ucapkan dalam hati bahwa itu semata-mata karunia dari Allah."
+  },
+  {
+    "day": 9,
+    "slide": 1,
+    "dayLabel": "9 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Kikis Rasa Merasa Paling Benar",
+    "content": "Sebelum tidur, lepaskan keinginan untuk selalu menang dalam perbedaan pendapat. Kedamaian hati jauh lebih mahal."
+  },
+  {
+    "day": 9,
+    "slide": 2,
+    "dayLabel": "9 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Semua Manusia Sama di Hadapan Allah",
+    "content": "Malam mengingatkan kita bahwa jabatan dan gelar sementara saja; yang menetap adalah iman dan amal baik."
+  },
+  {
+    "day": 9,
+    "slide": 3,
+    "dayLabel": "9 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Syukuri Teguran yang Membangun",
+    "content": "Bila hari ini ada yang mengkritik atau mengingatkan, anggaplah itu hadiah untuk menjadi pribadi lebih baik."
+  },
+  {
+    "day": 9,
+    "slide": 4,
+    "dayLabel": "9 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Berdoa agar Dijauhkan dari Sombong",
+    "content": "Sombong bisa menyelinap halus bahkan dalam amal ibadah. Mintalah hati yang selalu lembut dan rendah hati."
+  },
+  {
+    "day": 9,
+    "slide": 5,
+    "dayLabel": "9 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Hari dengan Sederhana",
+    "content": "Hati yang tidak sibuk ingin diakui akan tidur dengan jauh lebih nyenyak."
+  },
+  {
+    "day": 10,
+    "slide": 1,
+    "dayLabel": "10 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tepati Janji Sekecil Apa Pun",
+    "content": "Kepercayaan dibangun dari hal-hal kecil yang ditepati setiap hari. Jika berjanji pagi ini, usahakan menunaikannya tepat waktu."
+  },
+  {
+    "day": 10,
+    "slide": 2,
+    "dayLabel": "10 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jujur Meski Tak Ada yang Melihat",
+    "content": "Kejujuran sejati diuji ketika tidak ada pengawas selain Allah. Jaga amanah di pundakmu hari ini."
+  },
+  {
+    "day": 10,
+    "slide": 3,
+    "dayLabel": "10 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Amanah Termasuk Waktu Kerjamu",
+    "content": "Menggunakan waktu dengan bertanggung jawab adalah bagian dari integritas seorang muslim."
+  },
+  {
+    "day": 10,
+    "slide": 4,
+    "dayLabel": "10 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berani Mengakui Kesalahan",
+    "content": "Jika keliru hari ini, jujur dan segera memperbaikinya justru membuat orang semakin menghormatimu."
+  },
+  {
+    "day": 10,
+    "slide": 5,
+    "dayLabel": "10 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hati yang Jujur Tidak Mudah Gelisah",
+    "content": "Orang yang menjaga kebenaran tidak perlu repot mengingat-ingat cerita buatan sendiri."
+  },
+  {
+    "day": 10,
+    "slide": 1,
+    "dayLabel": "10 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Periksa Amanah yang Belum Selesai",
+    "content": "Catat janji atau tugas yang tertunda agar bisa kamu selesaikan dengan rapi esok hari."
+  },
+  {
+    "day": 10,
+    "slide": 2,
+    "dayLabel": "10 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Ketenangan Buah dari Kejujuran",
+    "content": "Bila hari ini kamu sudah menjaga amanah dengan baik, itu adalah nikmat batin yang sangat berharga."
+  },
+  {
+    "day": 10,
+    "slide": 3,
+    "dayLabel": "10 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Kembalikan Hak Orang Lain",
+    "content": "Jangan biarkan urusan kecil yang masih menggantung membuat hati tidak tenang di malam hari."
+  },
+  {
+    "day": 10,
+    "slide": 4,
+    "dayLabel": "10 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Jujur pada Diri Sendiri",
+    "content": "Saat sendiri di malam hari, akui kelemahanmu dengan lapang agar kamu tahu apa yang perlu diperbaiki."
+  },
+  {
+    "day": 10,
+    "slide": 5,
+    "dayLabel": "10 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Berdoa untuk Keteguhan Amanah",
+    "content": "Mintalah kekuatan agar selalu bisa dipercaya baik dalam urusan kecil maupun besar."
+  },
+  {
+    "day": 11,
+    "slide": 1,
+    "dayLabel": "11 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Memaafkan untuk Ketenangan Sendiri",
+    "content": "Menyimpan dendam hanya melelahkan pikiranmu sendiri. Pagi ini beri ruang maaf agar langkahmu terasa jauh lebih ringan."
+  },
+  {
+    "day": 11,
+    "slide": 2,
+    "dayLabel": "11 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Semua Orang Pernah Khilaf",
+    "content": "Sebagaimana kamu berharap dimaafkan saat salah, belajarlah memberi kelapangan bagi kesalahan orang lain."
+  },
+  {
+    "day": 11,
+    "slide": 3,
+    "dayLabel": "11 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Buka Pagi Tanpa Luka Lama",
+    "content": "Jangan biarkan kekecewaan kemarin merusak kebahagiaan dan peluang baik hari ini."
+  },
+  {
+    "day": 11,
+    "slide": 4,
+    "dayLabel": "11 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doakan yang Menyakiti",
+    "content": "Mendoakan kebaikan bagi orang yang pernah mengecewakan adalah latihan tingkat tinggi untuk melunakkan hati."
+  },
+  {
+    "day": 11,
+    "slide": 5,
+    "dayLabel": "11 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Lapang Dada Mendatangkan Rahmat",
+    "content": "Semakin mudah kamu memaafkan, semakin besar pula keluasan hati yang Allah anugerahkan."
+  },
+  {
+    "day": 11,
+    "slide": 1,
+    "dayLabel": "11 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Bersihkan Hati Sebelum Tidur",
+    "content": "Maafkan siapa pun yang hari ini sempat membuatmu kesal atau lelah. Tidur tanpa amarah adalah nikmat besar."
+  },
+  {
+    "day": 11,
+    "slide": 2,
+    "dayLabel": "11 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Berdamai dengan Masa Lalu",
+    "content": "Hal yang sudah terjadi tidak bisa diubah, tetapi cara hatimu memaknainya bisa kamu pilih malam ini."
+  },
+  {
+    "day": 11,
+    "slide": 3,
+    "dayLabel": "11 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Minta Ampun untuk Diri Sendiri",
+    "content": "Di samping memaafkan orang lain, mintalah ampunan Allah atas kekuranganmu sepanjang hari."
+  },
+  {
+    "day": 11,
+    "slide": 4,
+    "dayLabel": "11 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidak Semua Masalah Harus Diperpanjang",
+    "content": "Biarkan kesalahpahaman kecil selesai malam ini tanpa harus dibawa ke esok pagi."
+  },
+  {
+    "day": 11,
+    "slide": 5,
+    "dayLabel": "11 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Hati yang Bersih Membawa Mimpi Tenang",
+    "content": "Lepaskan seluruh beban emosi agar istirahat malammu benar-benar memulihkan."
+  },
+  {
+    "day": 12,
+    "slide": 1,
+    "dayLabel": "12 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tambah Satu Ilmu Hari Ini",
+    "content": "Membaca satu halaman buku, menyimak kajian singkat, atau belajar keterampilan baru adalah investasi terbaik pagi ini."
+  },
+  {
+    "day": 12,
+    "slide": 2,
+    "dayLabel": "12 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ilmu Membawa Ketenteraman",
+    "content": "Semakin paham seseorang tentang agamanya, semakin lembut tutur katanya dan semakin bijak sikapnya."
+  },
+  {
+    "day": 12,
+    "slide": 3,
+    "dayLabel": "12 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Amalkan yang Sudah Diketahui",
+    "content": "Sedikit ilmu yang diamalkan setiap hari jauh lebih bermanfaat daripada banyak teori yang hanya tersimpan di kepala."
+  },
+  {
+    "day": 12,
+    "slide": 4,
+    "dayLabel": "12 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Berhenti Bertanya yang Baik",
+    "content": "Rasa ingin tahu terhadap hal bermanfaat menjaga pikiran tetap hidup dan produktif sepanjang hari."
+  },
+  {
+    "day": 12,
+    "slide": 5,
+    "dayLabel": "12 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Bagikan Ilmu yang Berguna",
+    "content": "Satu tips sederhana atau nasihat baik yang kamu bagikan pagi ini bisa terus mengalirkan manfaat bagi orang lain."
+  },
+  {
+    "day": 12,
+    "slide": 1,
+    "dayLabel": "12 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Apa Pelajaran Baru Hari Ini?",
+    "content": "Setiap hari selalu menyimpan hikmah—baik dari bacaan, percakapan, maupun pengalaman tak terduga."
+  },
+  {
+    "day": 12,
+    "slide": 2,
+    "dayLabel": "12 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Paham Belum Tentu Selalu Benar",
+    "content": "Malam mengingatkan kita untuk tetap terbuka belajar karena masih sangat banyak yang belum kita ketahui."
+  },
+  {
+    "day": 12,
+    "slide": 3,
+    "dayLabel": "12 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Cahaya Ilmu Menyinari Jalan",
+    "content": "Doakan agar ilmu yang kamu pelajari hari ini membawa keberkahan bagi dirimu dan orang di sekitarmu."
+  },
+  {
+    "day": 12,
+    "slide": 4,
+    "dayLabel": "12 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Simpan Catatan Hikmah",
+    "content": "Menulis satu kalimat pelajaran hari ini membantu pikiran tetap jernih sebelum istirahat."
+  },
+  {
+    "day": 12,
+    "slide": 5,
+    "dayLabel": "12 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Belajar Juga dari Kekeliruan",
+    "content": "Kesalahan hari ini adalah guru terbaik agar esok hari kamu melangkah lebih bijak."
+  },
+  {
+    "day": 13,
+    "slide": 1,
+    "dayLabel": "13 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hati Tenang dengan Mengingat Allah",
+    "content": "Di tengah jadwal padat dan notifikasi tanpa henti, selipkan tasbih pelan untuk menjaga ketenangan batin."
+  },
+  {
+    "day": 13,
+    "slide": 2,
+    "dayLabel": "13 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Zikir Ringan di Sela Aktivitas",
+    "content": "Subhanallah, alhamdulillah, allahu akbar—kalimat ringan di lisan tetapi berat nilainya di sisi Allah."
+  },
+  {
+    "day": 13,
+    "slide": 3,
+    "dayLabel": "13 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jeda Lima Menit dari Layar",
+    "content": "Sebelum membuka media sosial pagi ini, beri waktu bagi hatimu untuk berdoa dan merasakan hadirnya pagi."
+  },
+  {
+    "day": 13,
+    "slide": 4,
+    "dayLabel": "13 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ketenangan Dimulai dari Dalam",
+    "content": "Suasana di luar tidak selalu tenang, tetapi hati yang dekat dengan Allah selalu memiliki tempat pulang."
+  },
+  {
+    "day": 13,
+    "slide": 5,
+    "dayLabel": "13 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Napas Panjang, Hati Tenang",
+    "content": "Setiap kali merasa tergesa-gesa hari ini, berhenti sejenak dan ingat bahwa semua berada dalam genggaman Allah."
+  },
+  {
+    "day": 13,
+    "slide": 1,
+    "dayLabel": "13 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Dzikir Pengantar Tidur",
+    "content": "Perbanyak tasbih, tahmid, dan takbir sebelum tidur agar hati merasa terlindungi sepanjang malam."
+  },
+  {
+    "day": 13,
+    "slide": 2,
+    "dayLabel": "13 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Beri Istirahat bagi Pikiran",
+    "content": "Kamu tidak harus menyelesaikan seluruh kekhawatiran hidup malam ini. Biarkan Allah yang mengaturnya."
+  },
+  {
+    "day": 13,
+    "slide": 3,
+    "dayLabel": "13 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Hati yang Dekat Tak Merasa Sepi",
+    "content": "Sekalipun hari ini kamu melewati banyak hal sendirian, Allah selalu dekat mendengar doa paling lirih."
+  },
+  {
+    "day": 13,
+    "slide": 4,
+    "dayLabel": "13 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Keheningan Malam Adalah Anugerah",
+    "content": "Nikmati beberapa menit tanpa suara gawai untuk merasakan betapa damainya malam."
+  },
+  {
+    "day": 13,
+    "slide": 5,
+    "dayLabel": "13 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Hari dengan Shalawat",
+    "content": "Sejenak bershalawat kepada Nabi Muhammad SAW menghangatkan hati dan mendatangkan ketenteraman."
+  },
+  {
+    "day": 14,
+    "slide": 1,
+    "dayLabel": "14 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Persaudaraan dengan Sapaan",
+    "content": "Satu pesan sederhana untuk menanyakan kabar sahabat atau kerabat mampu menjaga tali silaturahmi tetap erat."
+  },
+  {
+    "day": 14,
+    "slide": 2,
+    "dayLabel": "14 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Fokus pada Kebaikan Orang Lain",
+    "content": "Setiap orang memiliki kelebihan dan kekurangan. Pagi ini pilihlah untuk melihat sisi baik dari orang di sekitarmu."
+  },
+  {
+    "day": 14,
+    "slide": 3,
+    "dayLabel": "14 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hargai Perbedaan Pendapat",
+    "content": "Berbeda cara bukan berarti bermusuhan. Kedewasaan terlihat dari cara tetap saling menghormati."
+  },
+  {
+    "day": 14,
+    "slide": 4,
+    "dayLabel": "14 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tebarkan Energi Positif",
+    "content": "Senyum tulus dan sikap ramahmu pagi ini bisa meringankan beban orang yang sedang berjuang."
+  },
+  {
+    "day": 14,
+    "slide": 5,
+    "dayLabel": "14 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doakan Teman Secara Diam-Diam",
+    "content": "Mendoakan kebaikan bagi saudara seiman tanpa sepengetahuannya adalah wujud kasih sayang yang paling tulus."
+  },
+  {
+    "day": 14,
+    "slide": 1,
+    "dayLabel": "14 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Biarkan Salah Paham Mengendap",
+    "content": "Jika ada komunikasi yang kurang enak hari ini, niatkan untuk meluruskannya dengan baik esok hari."
+  },
+  {
+    "day": 14,
+    "slide": 2,
+    "dayLabel": "14 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Syukuri Kehadiran Orang Baik",
+    "content": "Teman yang jujur dan mengingatkan dalam kebaikan adalah harta berharga yang patut dijaga."
+  },
+  {
+    "day": 14,
+    "slide": 3,
+    "dayLabel": "14 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Aib Sesama",
+    "content": "Sebagaimana Allah menutup kekurangan kita, jagalah pula rahasia dan kehormatan saudara kita."
+  },
+  {
+    "day": 14,
+    "slide": 4,
+    "dayLabel": "14 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Kebaikan yang Dibagi Akan Kembali",
+    "content": "Usahamu memudahkan urusan orang lain hari ini akan menjadi sebab datangnya pertolongan di saat kamu butuh."
+  },
+  {
+    "day": 14,
+    "slide": 5,
+    "dayLabel": "14 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Berdoa untuk Kebaikan Bersama",
+    "content": "Sertakan keluarga, sahabat, dan seluruh kaum muslimin dalam doa penutup malammu."
+  },
+  {
+    "day": 15,
+    "slide": 1,
+    "dayLabel": "15 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ikhtiar Maksimal, Hasil Serahkan",
+    "content": "Pertengahan bulan adalah waktu yang tepat untuk mengevaluasi rencana. Lakukan bagianmu sebaik mungkin lalu bertawakal."
+  },
+  {
+    "day": 15,
+    "slide": 2,
+    "dayLabel": "15 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tawakal Bukan Berarti Diam",
+    "content": "Berdoa saja tanpa usaha belum lengkap, begitu pula usaha tanpa doa. Jalankan keduanya secara seimbang hari ini."
+  },
+  {
+    "day": 15,
+    "slide": 3,
+    "dayLabel": "15 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Percaya pada Pengaturan Allah",
+    "content": "Ada pintu yang tertutup hari ini agar pintu yang lebih baik bisa terbuka pada waktunya."
+  },
+  {
+    "day": 15,
+    "slide": 4,
+    "dayLabel": "15 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kurangi Cemas Berlebih",
+    "content": "Kebanyakan hal yang dikhawatirkan di pagi hari bahkan tidak pernah benar-benar terjadi."
+  },
+  {
+    "day": 15,
+    "slide": 5,
+    "dayLabel": "15 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Melangkah dengan Yakin",
+    "content": "Selama tujuanmu baik dan caramu jujur, melangkahlah dengan berani disertai tawakal penuh."
+  },
+  {
+    "day": 15,
+    "slide": 1,
+    "dayLabel": "15 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Cukup Sudah Usaha Hari Ini",
+    "content": "Kamu sudah melakukan apa yang mampu kamu kerjakan hari ini. Sekarang waktunya menyerahkan sisanya kepada Allah."
+  },
+  {
+    "day": 15,
+    "slide": 2,
+    "dayLabel": "15 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Tawakal Menenangkan Pikiran",
+    "content": "Ketika hati yakin bahwa Allah tidak pernah keliru mengatur, rasa gelisah di malam hari perlahan menghilang."
+  },
+  {
+    "day": 15,
+    "slide": 3,
+    "dayLabel": "15 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Pertengahan Bulan untuk Rehat Sejenak",
+    "content": "Ambil jeda untuk melihat seberapa jauh kamu sudah melangkah sejak awal Januari—hargai setiap prosesnya."
+  },
+  {
+    "day": 15,
+    "slide": 4,
+    "dayLabel": "15 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Doa Saat Buntu",
+    "content": "Jika ada persoalan yang belum ketemu jalan keluarnya, titipkan dalam sujud dan biarkan Allah membukakan jalan."
+  },
+  {
+    "day": 15,
+    "slide": 5,
+    "dayLabel": "15 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tenang Menyambut Esok",
+    "content": "Apa pun agenda esok hari, Allah akan memampukanmu melewatinya satu per satu."
+  },
+  {
+    "day": 16,
+    "slide": 1,
+    "dayLabel": "16 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Konsisten di Langkah Kecil",
+    "content": "Amal sedikit yang dilakukan setiap hari jauh lebih dicintai daripada semangat besar yang hanya bertahan sehari."
+  },
+  {
+    "day": 16,
+    "slide": 2,
+    "dayLabel": "16 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Bangun Kebiasaan Baik Pagi Ini",
+    "content": "Mulailah dari kebiasaan sederhana: doa bangun tidur, dua menit dzikir, dan minum air dengan bismillah."
+  },
+  {
+    "day": 16,
+    "slide": 3,
+    "dayLabel": "16 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Remehkan Progres Kecil",
+    "content": "Tetesan air yang rutin bisa melubangi batu. Begitu pula kebaikan kecil yang dijaga terus-menerus."
+  },
+  {
+    "day": 16,
+    "slide": 4,
+    "dayLabel": "16 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Semangat Boleh Naik Turun, Arah Jangan",
+    "content": "Jika hari ini terasa kurang bersemangat, tetap lakukan versi paling ringannya agar kebiasaan baikmu tidak putus."
+  },
+  {
+    "day": 16,
+    "slide": 5,
+    "dayLabel": "16 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Ritme Hidupmu",
+    "content": "Istiqamah bukan soal berlari paling cepat, melainkan terus berjalan tanpa berhenti di jalan kebaikan."
+  },
+  {
+    "day": 16,
+    "slide": 1,
+    "dayLabel": "16 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Apresiasi Konsistensimu Hari Ini",
+    "content": "Satu hari lagi berhasil kamu lewati sambil menjaga niat baik. Pertahankan ritme itu esok hari."
+  },
+  {
+    "day": 16,
+    "slide": 2,
+    "dayLabel": "16 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Kembali Lagi Jika Sempat Terputus",
+    "content": "Jika ada kebiasaan baik yang terlewat hari ini, tidak perlu menyerah—mulai lagi besok pagi tanpa menunda."
+  },
+  {
+    "day": 16,
+    "slide": 3,
+    "dayLabel": "16 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Stabilitas Hati Lebih Penting",
+    "content": "Menjaga salat dan doa rutin jauh lebih utama daripada mengejar target yang membuatmu cepat lelah."
+  },
+  {
+    "day": 16,
+    "slide": 4,
+    "dayLabel": "16 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Malam untuk Mengisi Ulang Energi",
+    "content": "Istiqamah juga butuh tubuh yang cukup istirahat agar semangat tetap terjaga dalam jangka panjang."
+  },
+  {
+    "day": 16,
+    "slide": 5,
+    "dayLabel": "16 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Doa Agar Hati Tetap Teguh",
+    "content": "Mintalah kepada Allah keteguhan hati untuk terus berada di jalan yang membawa kebaikan."
+  },
+  {
+    "day": 17,
+    "slide": 1,
+    "dayLabel": "17 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Pandangan, Jaga Hati",
+    "content": "Apa yang sering kita lihat akan memengaruhi cara hati merasa. Pilih tontonan dan informasi yang menenangkan pagi ini."
+  },
+  {
+    "day": 17,
+    "slide": 2,
+    "dayLabel": "17 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kurangi Bandingkan Hidup di Layar",
+    "content": "Media sosial hanya menampilkan potongan terbaik orang lain. Kembalikan fokus pada berkah hidupmu sendiri."
+  },
+  {
+    "day": 17,
+    "slide": 3,
+    "dayLabel": "17 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Pilih Lingkungan yang Menyejukkan",
+    "content": "Dekatkan diri pada bacaan, musik tenang atau murattal, dan obrolan yang membawa semangat positif."
+  },
+  {
+    "day": 17,
+    "slide": 4,
+    "dayLabel": "17 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hati Adalah Pusat Ketenangan",
+    "content": "Merawat kebersihan hati sama pentingnya dengan menjaga kebersihan rumah dan pakaian setiap hari."
+  },
+  {
+    "day": 17,
+    "slide": 5,
+    "dayLabel": "17 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tahan Diri dari Hal Sia-Sia",
+    "content": "Bertanyalah pagi ini: apakah hal yang sedang kulakukan ini membuatku lebih baik atau hanya membuang energi?"
+  },
+  {
+    "day": 17,
+    "slide": 1,
+    "dayLabel": "17 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Saring Pikiran Sebelum Tidur",
+    "content": "Jangan biarkan berita buruk atau perbandingan tak perlu memenuhi kepalamu tepat sebelum memejamkan mata."
+  },
+  {
+    "day": 17,
+    "slide": 2,
+    "dayLabel": "17 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Bersihkan Hati dari Iri",
+    "content": "Jika hari ini hati sempat merasa kurang saat melihat milik orang lain, doakan agar Allah memberkahinya dan mencukupkanmu."
+  },
+  {
+    "day": 17,
+    "slide": 3,
+    "dayLabel": "17 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Rasa Cukup adalah Penjaga Hati",
+    "content": "Menjaga pandangan dari yang tak perlu membuat hati jauh lebih damai dan mudah bersyukur."
+  },
+  {
+    "day": 17,
+    "slide": 4,
+    "dayLabel": "17 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Ganti Layar dengan Ayat Pendek",
+    "content": "Membaca satu surah pendek sebelum tidur membantu menenangkan pikiran yang terlalu ramai."
+  },
+  {
+    "day": 17,
+    "slide": 5,
+    "dayLabel": "17 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Istirahat dengan Batin yang Jernih",
+    "content": "Biarkan malam ini menjadi waktu untuk mengosongkan pikiran dari segala hal yang tidak penting."
+  },
+  {
+    "day": 18,
+    "slide": 1,
+    "dayLabel": "18 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berbagi Tak Pernah Mengurangi",
+    "content": "Sedekah pagi tidak harus besar. Memberi senyum, membantu rekan, atau menyisihkan sedikit uang sudah membuka pintu berkah."
+  },
+  {
+    "day": 18,
+    "slide": 2,
+    "dayLabel": "18 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Harta yang Dibagi Menjadi Abadi",
+    "content": "Apa yang kamu makan akan habis, tetapi apa yang kamu sedekahkan akan terus menjadi tabungan kebaikan."
+  },
+  {
+    "day": 18,
+    "slide": 3,
+    "dayLabel": "18 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berikan Perhatian Terbaik",
+    "content": "Berbagi waktu untuk mendengarkan seseorang dengan tulus sering lebih berharga daripada pemberian materi."
+  },
+  {
+    "day": 18,
+    "slide": 4,
+    "dayLabel": "18 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Sedekah Melapangkan Dada",
+    "content": "Saat hati terasa sempit atau penuh cemas, cobalah membantu satu orang hari ini dan rasakan perubahan rasanya."
+  },
+  {
+    "day": 18,
+    "slide": 5,
+    "dayLabel": "18 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Niatkan Kebaikan Tanpa Pamrih",
+    "content": "Memberi dengan hati yang ikhlas akan menghadirkan kegembiraan tersendiri yang tidak bisa dibeli."
+  },
+  {
+    "day": 18,
+    "slide": 1,
+    "dayLabel": "18 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Sudahkah Berbuat Baik Hari Ini?",
+    "content": "Sekalipun hanya menyingkirkan duri dari jalan atau membantu anggota keluarga, itu sudah menjadi sedekah yang indah."
+  },
+  {
+    "day": 18,
+    "slide": 2,
+    "dayLabel": "18 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Syukuri Kemampuan untuk Memberi",
+    "content": "Bisa menjadi tangan di atas, meski sedikit, adalah nikmat besar yang patut disyukuri."
+  },
+  {
+    "day": 18,
+    "slide": 3,
+    "dayLabel": "18 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Doakan Mereka yang Kekurangan",
+    "content": "Saat menikmati tempat tidur yang nyaman malam ini, selipkan doa bagi saudara-saudara yang sedang diuji kesulitan."
+  },
+  {
+    "day": 18,
+    "slide": 4,
+    "dayLabel": "18 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Harta Terbaik yang Menenangkan",
+    "content": "Jangan terlalu khawatir tentang kekurangan; kebaikan yang kamu tanam akan selalu menemukan jalan kembali."
+  },
+  {
+    "day": 18,
+    "slide": 5,
+    "dayLabel": "18 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur dengan Hati Ringan",
+    "content": "Hati yang gemar berbagi jarang merasa terbebani oleh rasa takut kehilangan."
+  },
+  {
+    "day": 19,
+    "slide": 1,
+    "dayLabel": "19 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Perbaiki Satu Kekurangan Kemarin",
+    "content": "Setiap pagi adalah kesempatan untuk memperbaiki satu kebiasaan kecil agar hari ini sedikit lebih baik dari kemarin."
+  },
+  {
+    "day": 19,
+    "slide": 2,
+    "dayLabel": "19 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kenali Apa yang Menguras Energimu",
+    "content": "Atur jadwal pagi dengan bijak agar tenagamu terpakai untuk hal yang benar-benar penting."
+  },
+  {
+    "day": 19,
+    "slide": 3,
+    "dayLabel": "19 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Takut Mulai Ulang",
+    "content": "Jika beberapa hari lalu sempat meleset dari target, hari ini tetap hari yang tepat untuk kembali ke jalur."
+  },
+  {
+    "day": 19,
+    "slide": 4,
+    "dayLabel": "19 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Cermin Terbaik Adalah Kejujuran",
+    "content": "Evaluasi diri bukan untuk merasa rendah, melainkan agar langkah berikutnya menjadi lebih terarah."
+  },
+  {
+    "day": 19,
+    "slide": 5,
+    "dayLabel": "19 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Minta Petunjuk Setiap Pagi",
+    "content": "Allah selalu membuka pintu perbaikan bagi hamba yang tulus ingin menjadi lebih baik."
+  },
+  {
+    "day": 19,
+    "slide": 1,
+    "dayLabel": "19 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Lima Menit Muhasabah Malam",
+    "content": "Duduk sejenak dan renungkan: apa yang berjalan baik hari ini, dan apa yang perlu diperbaiki besok?"
+  },
+  {
+    "day": 19,
+    "slide": 2,
+    "dayLabel": "19 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Menghukum Diri Berlebihan",
+    "content": "Mengakui kekurangan adalah tanda kedewasaan; cukup perbaiki dengan lembut dan penuh harapan."
+  },
+  {
+    "day": 19,
+    "slide": 3,
+    "dayLabel": "19 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Cek Kembali Hubungan dengan Allah",
+    "content": "Apakah salatku hari ini sudah dikerjakan dengan hati yang hadir, atau masih terlalu tergesa-gesa?"
+  },
+  {
+    "day": 19,
+    "slide": 4,
+    "dayLabel": "19 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Cek Kembali Hubungan dengan Sesama",
+    "content": "Adakah ucapan atau sikapku hari ini yang perlu diluruskan agar tidak meninggalkan luka?"
+  },
+  {
+    "day": 19,
+    "slide": 5,
+    "dayLabel": "19 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Evaluasi dengan Optimisme",
+    "content": "Setelah bercermin malam ini, tidurlah dengan keyakinan bahwa esok akan menjadi hari yang lebih baik."
+  },
+  {
+    "day": 20,
+    "slide": 1,
+    "dayLabel": "20 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berbaik Sangka kepada Allah",
+    "content": "Allah selalu lebih dekat dan lebih penyayang dari apa yang kita bayangkan. Awali hari ini dengan harapan baik."
+  },
+  {
+    "day": 20,
+    "slide": 2,
+    "dayLabel": "20 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Di Balik Penundaan Ada Hikmah",
+    "content": "Jika suatu urusan belum juga terwujud pagi ini, percayalah bahwa Allah sedang menyiapkan waktu yang paling matang."
+  },
+  {
+    "day": 20,
+    "slide": 3,
+    "dayLabel": "20 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berpikiran Baik Menjaga Semangat",
+    "content": "Husnudzan membuat hati lebih berani melangkah karena yakin pertolongan Allah tidak akan pernah terlambat."
+  },
+  {
+    "day": 20,
+    "slide": 4,
+    "dayLabel": "20 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Setiap Ujian Ada Batasnya",
+    "content": "Tidak ada kesulitan yang berlangsung selamanya. Teruslah berharap kepada rahmat Allah yang luas."
+  },
+  {
+    "day": 20,
+    "slide": 5,
+    "dayLabel": "20 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Lihat Peluang di Tengah Tantangan",
+    "content": "Hati yang berbaik sangka mampu menemukan celah kebaikan bahkan pada hari yang tampak sibuk."
+  },
+  {
+    "day": 20,
+    "slide": 1,
+    "dayLabel": "20 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Yakinlah Hari Ini Sudah Yang Terbaik",
+    "content": "Mungkin tidak semua berjalan sesuai skenariomu, tetapi semuanya tetap berada dalam skenario Allah yang lebih bijak."
+  },
+  {
+    "day": 20,
+    "slide": 2,
+    "dayLabel": "20 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Menebak-nebak Masa Depan dengan Cemas",
+    "content": "Berbaik sangka membuatmu bisa tidur tenang tanpa sibuk memikirkan kemungkinan buruk yang belum tentu terjadi."
+  },
+  {
+    "day": 20,
+    "slide": 3,
+    "dayLabel": "20 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Allah Tidak Pernah Menyia-nyiakan",
+    "content": "Setiap doa, kesabaran, dan kebaikanmu hari ini sudah tersimpan rapi di sisi-Nya."
+  },
+  {
+    "day": 20,
+    "slide": 4,
+    "dayLabel": "20 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Hati yang Husnudzan Mudah Bahagia",
+    "content": "Malam terasa lebih hangat ketika kamu percaya bahwa kasih sayang Allah jauh lebih besar daripada masalahmu."
+  },
+  {
+    "day": 20,
+    "slide": 5,
+    "dayLabel": "20 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Istirahat dengan Penuh Harapan",
+    "content": "Tidurlah dengan doa terbaik untuk esok pagi."
+  },
+  {
+    "day": 21,
+    "slide": 1,
+    "dayLabel": "21 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Waktu Tidak Pernah Berulang",
+    "content": "Satu jam pagi yang berlalu tidak bisa dibeli kembali. Gunakan waktumu hari ini untuk hal yang memberi nilai."
+  },
+  {
+    "day": 21,
+    "slide": 2,
+    "dayLabel": "21 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Dahulukan yang Paling Penting",
+    "content": "Menulis dua atau tiga prioritas di pagi hari membantu harimu terasa terarah dan tidak kewalahan."
+  },
+  {
+    "day": 21,
+    "slide": 3,
+    "dayLabel": "21 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hindari Menunda Kebaikan",
+    "content": "Jika bisa membantu, menelepon keluarga, atau mulai bekerja sekarang, lakukan tanpa menunggu nanti."
+  },
+  {
+    "day": 21,
+    "slide": 4,
+    "dayLabel": "21 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Waktu Luang adalah Nikmat Besar",
+    "content": "Isi jeda singkat di sela aktivitas dengan istighfar atau membaca beberapa baris yang bermanfaat."
+  },
+  {
+    "day": 21,
+    "slide": 5,
+    "dayLabel": "21 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hargai Waktu Orang Lain",
+    "content": "Datang tepat waktu dan memberi kabar bila terlambat adalah wujud akhlak mulia dalam keseharian."
+  },
+  {
+    "day": 21,
+    "slide": 1,
+    "dayLabel": "21 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Syukuri Waktu yang Sudah Terpakai",
+    "content": "Meski tidak semua rencana selesai, hargai setiap jam yang telah kamu gunakan untuk kebaikan hari ini."
+  },
+  {
+    "day": 21,
+    "slide": 2,
+    "dayLabel": "21 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Istirahat Tepat Waktu Juga Disiplin",
+    "content": "Menghargai waktu berarti juga tahu kapan harus berhenti bekerja dan memberi tubuh hak untuk beristirahat."
+  },
+  {
+    "day": 21,
+    "slide": 3,
+    "dayLabel": "21 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Lepaskan Penyesalan tentang Jam yang Lewat",
+    "content": "Fokuskan energi untuk merencanakan esok pagi dengan lebih ringan dan rapi."
+  },
+  {
+    "day": 21,
+    "slide": 4,
+    "dayLabel": "21 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Sisihkan Jeda Hening Setiap Malam",
+    "content": "Lima menit tanpa kesibukan sebelum tidur membantu otak dan hati benar-benar mereda."
+  },
+  {
+    "day": 21,
+    "slide": 5,
+    "dayLabel": "21 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Doakan Keberkahan Usia",
+    "content": "Mintalah kepada Allah umur yang panjang namun juga penuh manfaat dan kebaikan."
+  },
+  {
+    "day": 22,
+    "slide": 1,
+    "dayLabel": "22 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Salat Adalah Tempat Pulang",
+    "content": "Jangan jadikan salat sebagai beban di sela jadwal, tetapi jadikan ia jeda untuk menenangkan hati di tengah kesibukan."
+  },
+  {
+    "day": 22,
+    "slide": 2,
+    "dayLabel": "22 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Perbaiki Kualitas, Bukan Hanya Waktu",
+    "content": "Coba nikmati setiap bacaan salat pagi ini dengan lebih perlahan dan hadirkan pikiran di sana."
+  },
+  {
+    "day": 22,
+    "slide": 3,
+    "dayLabel": "22 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Awal Waktu Bila Mampu",
+    "content": "Menyegerakan salat saat adzan berkumandang membantu hari terasa jauh lebih tertata dan tenang."
+  },
+  {
+    "day": 22,
+    "slide": 4,
+    "dayLabel": "22 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Wudhu Menyegarkan Jiwa",
+    "content": "Air wudhu tidak hanya membersihkan fisik, tetapi juga membantu meredakan pikiran yang mulai penat."
+  },
+  {
+    "day": 22,
+    "slide": 5,
+    "dayLabel": "22 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doa Setelah Salat Jangan Terlewat",
+    "content": "Berhenti sejenak beberapa detik untuk berdzikir dan berdoa setelah salam membawa ketenteraman lama."
+  },
+  {
+    "day": 22,
+    "slide": 1,
+    "dayLabel": "22 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Hari dengan Isya yang Tenang",
+    "content": "Sebelum tidur, pastikan salat malam ini sudah terlaksana dengan baik agar batin benar-benar lapang."
+  },
+  {
+    "day": 22,
+    "slide": 2,
+    "dayLabel": "22 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Salat Meringankan Beban Hidup",
+    "content": "Setiap kali hati terasa penuh, curahkan semuanya dalam sujud—Allah Maha Mendengar tanpa pernah bosan."
+  },
+  {
+    "day": 22,
+    "slide": 3,
+    "dayLabel": "22 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Evaluasi Salat Sepanjang Hari",
+    "content": "Jika hari ini ada waktu salat yang sempat terlambat, niatkan untuk memperbaikinya besok pagi."
+  },
+  {
+    "day": 22,
+    "slide": 4,
+    "dayLabel": "22 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Wudhu Sebelum Tidur",
+    "content": "Berwudhu sebelum beristirahat membuat tubuh terasa segar dan hati lebih siap untuk tidur yang tenang."
+  },
+  {
+    "day": 22,
+    "slide": 5,
+    "dayLabel": "22 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Minta Dimudahkan Menjaga Salat",
+    "content": "Doakan diri sendiri dan keluarga agar selalu diberi kekuatan untuk mendirikan salat tepat waktu."
+  },
+  {
+    "day": 23,
+    "slide": 1,
+    "dayLabel": "23 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Semua Keberhasilan Ada Izin Allah",
+    "content": "Saat rencana berjalan mulus pagi ini, ingatlah bahwa doa dan pertolongan Allah ikut berperan di baliknya."
+  },
+  {
+    "day": 23,
+    "slide": 2,
+    "dayLabel": "23 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tetap Ramah Saat Berada di Atas",
+    "content": "Kebaikan karakter seseorang paling terlihat saat ia sedang memiliki kemudahan dan keberhasilan."
+  },
+  {
+    "day": 23,
+    "slide": 3,
+    "dayLabel": "23 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Berbagi Kredit Kebaikan",
+    "content": "Ucapkan terima kasih kepada orang-orang yang ikut membantu perjalananmu, sekecil apa pun perannya."
+  },
+  {
+    "day": 23,
+    "slide": 4,
+    "dayLabel": "23 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jaga Kerendahan Hati Setiap Saat",
+    "content": "Keberhasilan adalah amanah yang patut disyukuri, bukan alasan untuk memandang rendah orang lain."
+  },
+  {
+    "day": 23,
+    "slide": 5,
+    "dayLabel": "23 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Terus Belajar Meski Sudah Bisa",
+    "content": "Orang yang tetap mau belajar di saat berhasil akan terus tumbuh dengan indah."
+  },
+  {
+    "day": 23,
+    "slide": 1,
+    "dayLabel": "23 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Ucapkan Alhamdulillah atas Pencapaian",
+    "content": "Rayakan hasil baik hari ini dengan rasa syukur yang tenang dan rendah hati."
+  },
+  {
+    "day": 23,
+    "slide": 2,
+    "dayLabel": "23 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Keberhasilan Hari Ini Bukan Jaminan Esok",
+    "content": "Tetap jaga doa dan kewaspadaan agar hati tidak lengah ketika keadaan sedang nyaman."
+  },
+  {
+    "day": 23,
+    "slide": 3,
+    "dayLabel": "23 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Bagikan Semangat kepada yang Belum Sampai",
+    "content": "Gunakan pengalamanmu untuk membantu orang lain yang sedang menghadapi proses serupa."
+  },
+  {
+    "day": 23,
+    "slide": 4,
+    "dayLabel": "23 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Kemenangan dengan Kebaikan",
+    "content": "Menjadikan keberhasilan sebagai jalan untuk bersedekah atau membantu akan melipatgandakan keberkahannya."
+  },
+  {
+    "day": 23,
+    "slide": 5,
+    "dayLabel": "23 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur Nyenyak Tanpa Rasa Bangga Diri",
+    "content": "Kembalikan seluruh pujian hanya kepada Allah sebelum terlelap."
+  },
+  {
+    "day": 24,
+    "slide": 1,
+    "dayLabel": "24 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Mulai Hari dengan Senjata Utama",
+    "content": "Doa pagi adalah perlindungan halus bagi setiap langkahmu sepanjang hari. Jangan pernah meremehkannya."
+  },
+  {
+    "day": 24,
+    "slide": 2,
+    "dayLabel": "24 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Sampaikan Keinginanmu dengan Jujur",
+    "content": "Allah mengerti bahkan doa yang tidak pandai kamu rangkai dengan kata-kata indah."
+  },
+  {
+    "day": 24,
+    "slide": 3,
+    "dayLabel": "24 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Doakan Hal Kecil Sekalipun",
+    "content": "Dari kemudahan bekerja hingga keselamatan di jalan, tak ada permintaan yang terlalu kecil di hadapan Allah."
+  },
+  {
+    "day": 24,
+    "slide": 4,
+    "dayLabel": "24 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hadirkan Keyakinan Saat Berdoa",
+    "content": "Berdoalah dengan yakin bahwa Allah mendengar dan akan memberikan yang terbaik bagi kehidupanmu."
+  },
+  {
+    "day": 24,
+    "slide": 5,
+    "dayLabel": "24 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Aamiin yang Tulus Menguatkan Hati",
+    "content": "Setiap doa yang terucap dengan tenang membuat langkah kaki pagi ini terasa lebih mantap."
+  },
+  {
+    "day": 24,
+    "slide": 1,
+    "dayLabel": "24 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Doa Malam Memiliki Keistimewaan",
+    "content": "Ketika dunia sudah sunyi, sampaikan seluruh isi hatimu kepada Allah tanpa perlu menahan diri."
+  },
+  {
+    "day": 24,
+    "slide": 2,
+    "dayLabel": "24 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidak Ada Doa yang Sia-Sia",
+    "content": "Jika belum terwujud sekarang, doa itu bisa jadi sedang menyelamatkanmu dari keburukan atau disimpan untuk nanti."
+  },
+  {
+    "day": 24,
+    "slide": 3,
+    "dayLabel": "24 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Sertakan Nama Orang Tersayang",
+    "content": "Mendoakan keluarga dan teman sebelum tidur adalah hadiah paling lembut yang bisa kamu berikan."
+  },
+  {
+    "day": 24,
+    "slide": 4,
+    "dayLabel": "24 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Mohon Petunjuk untuk Keputusan Esok",
+    "content": "Jika sedang bingung menentukan pilihan, mintalah kelapangan dan kejelasan hati dalam doamu malam ini."
+  },
+  {
+    "day": 24,
+    "slide": 5,
+    "dayLabel": "24 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur dalam Lindungan Doa",
+    "content": "Baca doa sebelum tidur dan serahkan penjagaan dirimu sepenuhnya kepada Allah."
+  },
+  {
+    "day": 25,
+    "slide": 1,
+    "dayLabel": "25 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kendalikan Emosi Sebelum Beraksi",
+    "content": "Orang yang kuat bukan yang paling keras suaranya, melainkan yang mampu menahan diri saat sedang marah."
+  },
+  {
+    "day": 25,
+    "slide": 2,
+    "dayLabel": "25 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Beri Jeda Tiga Napas",
+    "content": "Jika ada hal yang membuat kesal pagi ini, tarik napas dalam-dalam dan hitung perlahan sebelum merespons."
+  },
+  {
+    "day": 25,
+    "slide": 3,
+    "dayLabel": "25 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Ucapkan Ta'awudz Saat Panas",
+    "content": "Berlindung kepada Allah dari gangguan amarah membantu pikiran kembali jernih dengan cepat."
+  },
+  {
+    "day": 25,
+    "slide": 4,
+    "dayLabel": "25 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Pilih Tenang daripada Benar yang Kasar",
+    "content": "Menyampaikan kebenaran dengan nada lembut jauh lebih mudah diterima daripada ucapan yang melukai."
+  },
+  {
+    "day": 25,
+    "slide": 5,
+    "dayLabel": "25 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kedamaian Hati Jauh Lebih Mahal",
+    "content": "Jangan serahkan suasana hatimu sepanjang hari hanya karena satu momen yang tidak menyenangkan."
+  },
+  {
+    "day": 25,
+    "slide": 1,
+    "dayLabel": "25 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Tidur Membawa Amarah",
+    "content": "Kemarahan yang dibawa ke tempat tidur hanya menguras energi dan mengganggu kualitas istirahatmu."
+  },
+  {
+    "day": 25,
+    "slide": 2,
+    "dayLabel": "25 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Turunkan Nada di Akhir Hari",
+    "content": "Berbicara lembut pada diri sendiri dan keluarga malam ini membantu suasana rumah kembali teduh."
+  },
+  {
+    "day": 25,
+    "slide": 3,
+    "dayLabel": "25 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Pelajari Pemicu Emosi Hari Ini",
+    "content": "Dengan memahami apa yang membuatmu mudah kesal, kamu bisa lebih siap mengelolanya esok hari."
+  },
+  {
+    "day": 25,
+    "slide": 4,
+    "dayLabel": "25 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Minta Kelembutan Hati",
+    "content": "Berdoalah agar Allah mengganti kekerasan hati dengan kelapangan dan kesabaran yang luas."
+  },
+  {
+    "day": 25,
+    "slide": 5,
+    "dayLabel": "25 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Istirahat dengan Wajah Tenang",
+    "content": "Lepaskan kerutan di kening dan bahu yang tegang; malam ini saatnya benar-benar rileks."
+  },
+  {
+    "day": 26,
+    "slide": 1,
+    "dayLabel": "26 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Pintu Taubat Selalu Terbuka",
+    "content": "Tidak pernah ada kata terlambat untuk kembali kepada Allah. Awali pagi ini dengan tekad baru yang bersih."
+  },
+  {
+    "day": 26,
+    "slide": 2,
+    "dayLabel": "26 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Perbanyak Istighfar Ringan",
+    "content": "Istighfar yang diucapkan berulang kali tidak hanya menghapus dosa, tetapi juga melapangkan urusan yang sempit."
+  },
+  {
+    "day": 26,
+    "slide": 3,
+    "dayLabel": "26 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Takut pada Masa Lalu",
+    "content": "Kasih sayang Allah jauh lebih luas daripada kekeliruan yang pernah kita lakukan di masa lalu."
+  },
+  {
+    "day": 26,
+    "slide": 4,
+    "dayLabel": "26 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kembalilah dengan Langkah Sederhana",
+    "content": "Tidak perlu menunggu sempurna untuk mendekat kepada Allah—datanglah dengan apa adanya hatimu hari ini."
+  },
+  {
+    "day": 26,
+    "slide": 5,
+    "dayLabel": "26 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hati yang Bertaubat Mudah Merasa Damai",
+    "content": "Menyadari kesalahan dan segera memperbaiki diri membawa kelegaan luar biasa di pagi hari."
+  },
+  {
+    "day": 26,
+    "slide": 1,
+    "dayLabel": "26 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Sayyidul Istighfar atau Istighfar Singkat",
+    "content": "Ucapkan astaghfirullah al-azhim dengan sungguh-sungguh sebelum tidur untuk menutup hari dengan bersih."
+  },
+  {
+    "day": 26,
+    "slide": 2,
+    "dayLabel": "26 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Hapus Beban Rasa Bersalah Berlebih",
+    "content": "Setelah memohon ampun dan berniat memperbaiki diri, percayalah pada keluasan ampunan Allah."
+  },
+  {
+    "day": 26,
+    "slide": 3,
+    "dayLabel": "26 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Mulai Bersih Setiap Malam",
+    "content": "Jangan menumpuk kekhilafan dari hari ke hari; bersihkan sedikit demi sedikit setiap penghujung malam."
+  },
+  {
+    "day": 26,
+    "slide": 4,
+    "dayLabel": "26 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Mohon Hati yang Lembut dan Mudah Ingat",
+    "content": "Hati yang peka terhadap kebaikan akan lebih mudah menjauhi hal-hal yang tidak bermanfaat."
+  },
+  {
+    "day": 26,
+    "slide": 5,
+    "dayLabel": "26 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur dalam Rahmat dan Ampunan",
+    "content": "Tiada ketenangan lebih indah daripada tidur setelah berdamai dengan Allah."
+  },
+  {
+    "day": 27,
+    "slide": 1,
+    "dayLabel": "27 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Qanaah Adalah Kekayaan Sejati",
+    "content": "Merasa cukup dengan apa yang Allah berikan membuatmu jauh lebih kaya daripada orang yang selalu merasa kurang."
+  },
+  {
+    "day": 27,
+    "slide": 2,
+    "dayLabel": "27 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hargai Prosesmu Sendiri",
+    "content": "Setiap bunga mekar di waktunya sendiri. Kamu tidak terlambat dan tidak tertinggal dalam perjalananmu."
+  },
+  {
+    "day": 27,
+    "slide": 3,
+    "dayLabel": "27 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Sederhana Itu Menenangkan",
+    "content": "Mengurangi keinginan yang tidak penting membuat hidup pagi ini terasa lebih ringan dan lapang."
+  },
+  {
+    "day": 27,
+    "slide": 4,
+    "dayLabel": "27 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Syukuri Nikmat Hari Ini",
+    "content": "Fokus pada apa yang sudah kamu punya hari ini, bukan pada daftar panjang yang belum tercapai."
+  },
+  {
+    "day": 27,
+    "slide": 5,
+    "dayLabel": "27 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Cukup Bukan Berarti Berhenti Berusaha",
+    "content": "Qanaah membuatmu tetap berusaha giat sambil menjaga hati agar tidak serakah dan tidak cemas."
+  },
+  {
+    "day": 27,
+    "slide": 1,
+    "dayLabel": "27 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Apa yang Cukup Hari Ini?",
+    "content": "Jika hari ini masih ada makanan, tempat aman untuk tidur, dan kesehatan, itu sudah nikmat yang luar biasa besar."
+  },
+  {
+    "day": 27,
+    "slide": 2,
+    "dayLabel": "27 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Lepaskan Iri pada Cerita Orang",
+    "content": "Setiap orang memiliki ujiannya masing-masing yang tidak selalu tampak dari luar."
+  },
+  {
+    "day": 27,
+    "slide": 3,
+    "dayLabel": "27 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Hati yang Puas Mudah Bersantai",
+    "content": "Malam ini beri izin pada dirimu untuk berhenti mengejar sejenak dan menikmati ketenangan."
+  },
+  {
+    "day": 27,
+    "slide": 4,
+    "dayLabel": "27 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Rencana Esok dengan Hati Lapang",
+    "content": "Ingin lebih maju itu baik, selama hati tetap rela dengan takdir terbaik dari Allah."
+  },
+  {
+    "day": 27,
+    "slide": 5,
+    "dayLabel": "27 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Malam dengan Perasaan Cukup",
+    "content": "Alhamdulillah atas semua yang sudah ada dan yang sedang dalam perjalanan."
+  },
+  {
+    "day": 28,
+    "slide": 1,
+    "dayLabel": "28 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tubuhmu Adalah Amanah Allah",
+    "content": "Menjaga pola makan, minum cukup air, dan bergerak ringan pagi ini adalah bentuk rasa syukur atas nikmat sehat."
+  },
+  {
+    "day": 28,
+    "slide": 2,
+    "dayLabel": "28 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Sehat Memudahkan Ibadah",
+    "content": "Tubuh yang bugar membantu kamu salat dengan tenang, bekerja dengan fokus, dan melayani keluarga dengan penuh cinta."
+  },
+  {
+    "day": 28,
+    "slide": 3,
+    "dayLabel": "28 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Dengarkan Tanda Lelah Tubuh",
+    "content": "Jangan memaksakan diri melampaui batas setiap hari; keseimbangan menjaga semangat tetap awet."
+  },
+  {
+    "day": 28,
+    "slide": 4,
+    "dayLabel": "28 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Awali Pagi dengan Air & Peregangan",
+    "content": "Perhatian sederhana pada tubuh di pagi hari membawa suasana hati yang jauh lebih segar."
+  },
+  {
+    "day": 28,
+    "slide": 5,
+    "dayLabel": "28 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Syukuri Nikmat Sehat yang Sering Terlupa",
+    "content": "Saat bisa bernapas lega tanpa sakit, itu adalah karunia besar yang pantut dijaga sebaik mungkin."
+  },
+  {
+    "day": 28,
+    "slide": 1,
+    "dayLabel": "28 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur Cukup Adalah Ibadah",
+    "content": "Jangan korbankan waktu istirahat malam hanya untuk kebiasaan yang tidak memberi manfaat."
+  },
+  {
+    "day": 28,
+    "slide": 2,
+    "dayLabel": "28 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Rawat Pikiran Agar Tubuh Tenang",
+    "content": "Stres yang menumpuk memengaruhi kesehatan; lepaskan sejenak seluruh urusan sebelum berbaring."
+  },
+  {
+    "day": 28,
+    "slide": 3,
+    "dayLabel": "28 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Doakan Kesembuhan bagi yang Sakit",
+    "content": "Saat tubuh terasa nyaman malam ini, selipkan doa bagi mereka yang sedang diuji sakit."
+  },
+  {
+    "day": 28,
+    "slide": 4,
+    "dayLabel": "28 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Terima Kasih pada Tubuhmu",
+    "content": "Tubuh ini sudah membawamu melewati berbagai aktivitas hari ini—berikan haknya untuk beristirahat."
+  },
+  {
+    "day": 28,
+    "slide": 5,
+    "dayLabel": "28 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Jaga Ritme Tidur untuk Fajar Esok",
+    "content": "Kualitas malam ini akan menentukan kesegaranmu menyambut subuh dan pagi esok hari."
+  },
+  {
+    "day": 29,
+    "slide": 1,
+    "dayLabel": "29 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jadilah Sumber Manfaat Hari Ini",
+    "content": "Sebaik-baik manusia adalah yang paling bermanfaat bagi sesamanya. Cari satu cara sederhana untuk membantu hari ini."
+  },
+  {
+    "day": 29,
+    "slide": 2,
+    "dayLabel": "29 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Kebaikan Tak Harus Megah",
+    "content": "Membantu membawa barang, menunjukkan arah, atau mendengarkan teman curhat sudah sangat berarti."
+  },
+  {
+    "day": 29,
+    "slide": 3,
+    "dayLabel": "29 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tebarkan Kemudahan, Bukan Kerumitan",
+    "content": "Permudah urusan orang lain pagi ini dan lihat betapa Allah akan memudahkan urusanmu pula."
+  },
+  {
+    "day": 29,
+    "slide": 4,
+    "dayLabel": "29 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Hadir Sepenuh Hati",
+    "content": "Ketika sedang berbicara dengan seseorang, dengarkan dengan baik—perhatian tulus adalah kebaikan langka."
+  },
+  {
+    "day": 29,
+    "slide": 5,
+    "dayLabel": "29 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Nilai Dirimu dari Kontribusimu",
+    "content": "Hidup terasa jauh lebih bermakna ketika kamu tahu keberadaanmu membawa kebaikan bagi sekitar."
+  },
+  {
+    "day": 29,
+    "slide": 1,
+    "dayLabel": "29 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Siapa yang Tersenyum Karenamu Hari Ini?",
+    "content": "Satu momen kebaikan yang kamu bagikan menjadi jejak indah yang menyejukkan hati sebelum tidur."
+  },
+  {
+    "day": 29,
+    "slide": 2,
+    "dayLabel": "29 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Lelah untuk Kebaikan Terasa Manis",
+    "content": "Penat yang muncul karena membantu keluarga atau orang lain selalu meninggalkan rasa puas yang tenang."
+  },
+  {
+    "day": 29,
+    "slide": 3,
+    "dayLabel": "29 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Jangan Menghitung Kebaikan yang Diberi",
+    "content": "Cukup lakukan lalu lupakan, agar keikhlasanmu tetap terjaga murni."
+  },
+  {
+    "day": 29,
+    "slide": 4,
+    "dayLabel": "29 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Doakan Kebaikan bagi Sekitar",
+    "content": "Mintalah agar langkahmu esok hari selalu diarahkan menjadi pembawa solusi dan ketenangan."
+  },
+  {
+    "day": 29,
+    "slide": 5,
+    "dayLabel": "29 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tutup Malam dengan Semangat Berbagi",
+    "content": "Kebaikan sekecil biji zarrah pun tidak akan pernah hilang dari catatan Allah."
+  },
+  {
+    "day": 30,
+    "slide": 1,
+    "dayLabel": "30 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Optimis Adalah Tanda Iman",
+    "content": "Menghadapi hari dengan harapan baik membuat langkah lebih ringan dan solusi lebih mudah terlihat."
+  },
+  {
+    "day": 30,
+    "slide": 2,
+    "dayLabel": "30 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Setiap Masalah Membawa Peluang Belajar",
+    "content": "Percayalah bahwa apa pun tantangan yang muncul hari ini bisa kamu lewati dengan pertolongan Allah."
+  },
+  {
+    "day": 30,
+    "slide": 3,
+    "dayLabel": "30 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Jangan Biarkan Hari Kemarin Membayangi",
+    "content": "Meski kemarin terasa berat, pagi ini selalu datang membawa warna dan kekuatan yang baru."
+  },
+  {
+    "day": 30,
+    "slide": 4,
+    "dayLabel": "30 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Rahmat Allah Lebih Luas dari Khawatirmu",
+    "content": "Setiap kali rasa pesimis datang, ingatlah kebaikan-kebaikan tak terduga yang dulu pernah Allah berikan."
+  },
+  {
+    "day": 30,
+    "slide": 5,
+    "dayLabel": "30 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Senyum di Awal Hari Mengubah Suasana",
+    "content": "Mulai pagi ini dengan keyakinan bahwa akan ada kebaikan yang menanti di depan sana."
+  },
+  {
+    "day": 30,
+    "slide": 1,
+    "dayLabel": "30 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Hargai Ketahanan Dirimu",
+    "content": "Sudah tiga puluh hari di bulan ini kamu terus berjalan, belajar, dan bertahan. Itu bukan hal kecil."
+  },
+  {
+    "day": 30,
+    "slide": 2,
+    "dayLabel": "30 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Berharap yang Terbaik untuk Bulan Baru",
+    "content": "Malam ini lepaskan segala kelelahan lama agar kamu bisa melangkah ke hari baru dengan hati segar."
+  },
+  {
+    "day": 30,
+    "slide": 3,
+    "dayLabel": "30 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Kebaikan Masih Sangat Banyak di Depan",
+    "content": "Jangan pernah merasa perjalanan terbaikmu sudah lewat—Allah selalu mampu menghadirkan kejutan indah."
+  },
+  {
+    "day": 30,
+    "slide": 4,
+    "dayLabel": "30 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Bersandar pada Yang Maha Kuat",
+    "content": "Kamu tidak perlu selalu terlihat kuat sendirian; istirahat dan bersandarlah dalam doa malam ini."
+  },
+  {
+    "day": 30,
+    "slide": 5,
+    "dayLabel": "30 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Tidur dengan Senyum Tenang",
+    "content": "Yakinlah bahwa hari esok selalu membawa rahmat yang baru."
+  },
+  {
+    "day": 31,
+    "slide": 1,
+    "dayLabel": "31 Januari • Pagi (1/5)",
+    "session": "Mutiara Pagi",
+    "title": "Tutup Bulan dengan Terbaik",
+    "content": "Hari terakhir bulan Januari adalah kesempatan indah untuk menuntaskan satu kebaikan kecil yang sempat tertunda."
+  },
+  {
+    "day": 31,
+    "slide": 2,
+    "dayLabel": "31 Januari • Pagi (2/5)",
+    "session": "Mutiara Pagi",
+    "title": "Syukuri 31 Hari Perjalanan",
+    "content": "Dari tawa hingga air mata, dari lancar hingga tertunda—semua adalah bagian dari kasih sayang Allah sepanjang bulan ini."
+  },
+  {
+    "day": 31,
+    "slide": 3,
+    "dayLabel": "31 Januari • Pagi (3/5)",
+    "session": "Mutiara Pagi",
+    "title": "Bawa Pulang Pelajarannya",
+    "content": "Pilih satu kebiasaan baik yang paling terasa manfaatnya bulan ini agar terus kamu bawa ke bulan berikutnya."
+  },
+  {
+    "day": 31,
+    "slide": 4,
+    "dayLabel": "31 Januari • Pagi (4/5)",
+    "session": "Mutiara Pagi",
+    "title": "Lepaskan yang Sudah Tidak Relevan",
+    "content": "Tidak perlu membawa penyesalan bulan Januari ke Februari. Mulai babak berikutnya dengan jiwa yang ringan."
+  },
+  {
+    "day": 31,
+    "slide": 5,
+    "dayLabel": "31 Januari • Pagi (5/5)",
+    "session": "Mutiara Pagi",
+    "title": "Niatkan Langkah Lebih Baik ke Depan",
+    "content": "Tutup pagi terakhir bulan ini dengan doa agar bulan depan dipenuhi kesehatan, kelapangan, dan keberkahan."
+  },
+  {
+    "day": 31,
+    "slide": 1,
+    "dayLabel": "31 Januari • Malam (1/5)",
+    "session": "Hikmah Malam",
+    "title": "Alhamdulillah atas Bulan Januari",
+    "content": "Satu bulan penuh telah berhasil dilalui. Ucapkan terima kasih yang tulus kepada Allah atas setiap penjagaan-Nya."
+  },
+  {
+    "day": 31,
+    "slide": 2,
+    "dayLabel": "31 Januari • Malam (2/5)",
+    "session": "Hikmah Malam",
+    "title": "Maafkan Diri di Penghujung Bulan",
+    "content": "Bila masih ada target yang belum tercapai, jangan kecewa. Perjalanan kebaikan tidak berakhir malam ini."
+  },
+  {
+    "day": 31,
+    "slide": 3,
+    "dayLabel": "31 Januari • Malam (3/5)",
+    "session": "Hikmah Malam",
+    "title": "Evaluasi Ringan untuk Februari",
+    "content": "Tuliskan satu doa utama dan satu kebiasaan baik sederhana yang ingin kamu jaga mulai esok hari."
+  },
+  {
+    "day": 31,
+    "slide": 4,
+    "dayLabel": "31 Januari • Malam (4/5)",
+    "session": "Hikmah Malam",
+    "title": "Bersihkan Hati Sebelum Pergantian Bulan",
+    "content": "Maafkan kesalahan orang lain dan mintalah ampun atas kekhilafanmu selama sebulan penuh ini."
+  },
+  {
+    "day": 31,
+    "slide": 5,
+    "dayLabel": "31 Januari • Malam (5/5)",
+    "session": "Hikmah Malam",
+    "title": "Selamat Istirahat, Menyambut Awal Baru",
+    "content": "Tidurlah dengan hati yang damai dan penuh syukur—esok pagi lembar baru siap dibuka dengan bismillah."
   }
 ]

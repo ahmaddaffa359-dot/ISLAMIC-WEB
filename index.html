@@ -878,30 +878,38 @@
                 </section>
             </div>
             <div class="space-y-5 lg:space-y-6 lg:col-span-7">
-                <!-- Kartu Wawasan & Hikmah Islam -->
-                <section class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 relative">
-                    <div class="flex justify-between items-center mb-3">
-                        <span id="news-badge" class="text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full">
-                            Wawasan & Hikmah Islam
-                        </span>
-                        <div class="flex gap-1">
-                            <button onclick="prevNews()" aria-label="Hikmah sebelumnya" title="Sebelumnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                <!-- Kartu Wawasan & Hikmah Islam (5 Slide Mutiara Pagi & 5 Slide Hikmah Malam per Hari) -->
+                <section id="news-card" class="liquid-glass spotlight-card scroll-reveal revealed rounded-3xl p-5 lg:p-6 relative select-none">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="inline-flex rounded-full bg-slate-200/75 dark:bg-slate-800/80 p-0.5">
+                            <button id="news-tab-pagi" onclick="switchNewsSession('Mutiara Pagi')" class="tap-feedback px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600 text-white transition">Mutiara Pagi</button>
+                            <button id="news-tab-malam" onclick="switchNewsSession('Hikmah Malam')" class="tap-feedback px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-600 dark:text-slate-300 transition">Hikmah Malam</button>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span id="news-slide-counter" class="text-[10px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 mr-0.5">1/5</span>
+                            <button onclick="prevNews()" aria-label="Slide sebelumnya" title="Sebelumnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                             </button>
-                            <button onclick="nextNews()" aria-label="Hikmah berikutnya" title="Berikutnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
+                            <button onclick="nextNews()" aria-label="Slide berikutnya" title="Berikutnya" class="tap-feedback p-1.5 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800/70">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                             </button>
                         </div>
                     </div>
 
-                    <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
-                    <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
-                        Mengambil data hikmah harian dari sistem rotasi...
-                    </p>
+                    <div id="news-slide-body" class="min-h-[96px] transition-opacity duration-200">
+                        <span id="news-badge" class="hidden">Mutiara Pagi</span>
+                        <h2 id="news-title" class="text-base font-bold mb-2 text-slate-900 dark:text-white">Memuat Wawasan Islam...</h2>
+                        <p id="news-content" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
+                            Mengambil data hikmah harian dari sistem rotasi...
+                        </p>
+                    </div>
 
-                    <div class="mt-4 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span id="news-day-indicator">Hari Ini</span>
-                        <div class="flex items-center gap-1.5">
+                    <!-- Indikator Slide (5 dot) -->
+                    <div id="news-dots" class="flex items-center justify-center gap-1.5 mt-3.5" aria-label="Pilih slide hikmah"></div>
+
+                    <div class="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/50 flex justify-between items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span id="news-day-indicator" class="truncate">Hari Ini</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
                             <button id="share-news-btn" onclick="shareCurrentNews(this)" aria-label="Bagikan hikmah" title="Bagikan" class="tap-feedback w-8 h-8 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 flex items-center justify-center">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                             </button>
@@ -3063,17 +3071,89 @@
             showToast('Tasbih direset ke 0');
         }
 
-        // ===== ROTASI NEWS.JSON & MODAL =====
+        // ===== ROTASI NEWS.JSON (5 SLIDE PAGI + 5 SLIDE MALAM PER HARI) & MODAL =====
+        let currentNewsSession = (() => {
+            const h = new Date().getHours();
+            return (h >= 16 || h < 4) ? 'Hikmah Malam' : 'Mutiara Pagi';
+        })();
+
+        function getActiveNewsList() {
+            if (!newsData.length) return [];
+            const todayNum = new Date().getDate();
+            const daily = newsData
+                .filter(item => Number(item.day) === todayNum && item.session === currentNewsSession)
+                .sort((a, b) => (Number(a.slide) || 0) - (Number(b.slide) || 0));
+            if (daily.length) return daily;
+
+            const bySession = newsData.filter(item => item.session === currentNewsSession);
+            if (bySession.length) return bySession.slice(0, 5);
+
+            return newsData.slice(0, 5);
+        }
+
+        function updateNewsSessionTabs() {
+            const pagiBtn = document.getElementById('news-tab-pagi');
+            const malamBtn = document.getElementById('news-tab-malam');
+            const isPagi = currentNewsSession === 'Mutiara Pagi';
+            if (pagiBtn) {
+                pagiBtn.classList.toggle('bg-emerald-600', isPagi);
+                pagiBtn.classList.toggle('text-white', isPagi);
+                pagiBtn.classList.toggle('text-slate-600', !isPagi);
+                pagiBtn.classList.toggle('dark:text-slate-300', !isPagi);
+            }
+            if (malamBtn) {
+                malamBtn.classList.toggle('bg-indigo-600', !isPagi);
+                malamBtn.classList.toggle('text-white', !isPagi);
+                malamBtn.classList.toggle('text-slate-600', isPagi);
+                malamBtn.classList.toggle('dark:text-slate-300', isPagi);
+            }
+        }
+
+        function switchNewsSession(session) {
+            currentNewsSession = session === 'Hikmah Malam' ? 'Hikmah Malam' : 'Mutiara Pagi';
+            currentNewsIndex = 0;
+            updateNewsSessionTabs();
+            displayCurrentNews();
+        }
+
+        function goToNewsSlide(index) {
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            currentNewsIndex = ((index % list.length) + list.length) % list.length;
+            displayCurrentNews();
+        }
+
+        function initNewsSwipe() {
+            const card = document.getElementById('news-card');
+            if (!card || card.dataset.swipeReady) return;
+            card.dataset.swipeReady = '1';
+            let startX = 0;
+            let startY = 0;
+            card.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            card.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx < 0) nextNews();
+                    else prevNews();
+                }
+            }, { passive: true });
+        }
+
         async function loadNews() {
+            initNewsSwipe();
+            updateNewsSessionTabs();
             const cachedNews = await idbGet('news_data');
             if (Array.isArray(cachedNews) && cachedNews.length) {
                 newsData = cachedNews;
-                const nowC = new Date();
-                currentNewsIndex = ((nowC.getDay() * 2) + (nowC.getHours() >= 16 || nowC.getHours() < 4 ? 1 : 0)) % newsData.length;
+                currentNewsIndex = 0;
                 displayCurrentNews();
             }
             try {
-                const res = await fetch('news.json');
+                const res = await fetch('news.json', { cache: 'no-cache' });
                 if (!res.ok) throw new Error('Gagal');
                 const parsed = await res.json();
                 if (!Array.isArray(parsed) || !parsed.length) throw new Error('Kosong');
@@ -3082,42 +3162,68 @@
             } catch (e) {
                 if (!newsData.length) newsData = generateDummyNews();
             }
-            const now = new Date();
-            currentNewsIndex = ((now.getDay() * 2) + (now.getHours() >= 16 || now.getHours() < 4 ? 1 : 0)) % newsData.length;
+            currentNewsIndex = 0;
             displayCurrentNews();
         }
 
         function displayCurrentNews() {
-            if (!newsData.length) return;
-            const item = newsData[currentNewsIndex];
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            if (currentNewsIndex >= list.length) currentNewsIndex = 0;
+            const item = list[currentNewsIndex];
+            const isMalam = item.session === 'Hikmah Malam';
+
             document.getElementById('news-title').textContent = item.title || 'Hikmah Hari Ini';
             document.getElementById('news-content').textContent = item.content || '';
-            document.getElementById('news-badge').textContent = item.session || 'Wawasan & Hikmah Islam';
+            const badge = document.getElementById('news-badge');
+            if (badge) badge.textContent = item.session || currentNewsSession;
             document.getElementById('news-day-indicator').textContent = item.dayLabel || 'Hari Ini';
+
+            const counter = document.getElementById('news-slide-counter');
+            if (counter) {
+                counter.textContent = `${currentNewsIndex + 1}/${list.length}`;
+                counter.className = `text-[10px] font-bold tabular-nums px-2 py-0.5 rounded-full mr-0.5 ${isMalam ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'}`;
+            }
+
+            const dotsEl = document.getElementById('news-dots');
+            if (dotsEl) {
+                dotsEl.innerHTML = list.map((_, idx) => {
+                    const active = idx === currentNewsIndex;
+                    const activeColor = isMalam ? 'bg-indigo-500' : 'bg-emerald-500';
+                    return `<button onclick="goToNewsSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all duration-200 ${active ? `w-5 ${activeColor}` : 'w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400'}"></button>`;
+                }).join('');
+            }
         }
 
         function nextNews() {
-            if (!newsData.length) return;
-            currentNewsIndex = (currentNewsIndex + 1) % newsData.length;
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            currentNewsIndex = (currentNewsIndex + 1) % list.length;
             displayCurrentNews();
         }
 
         function prevNews() {
-            if (!newsData.length) return;
-            currentNewsIndex = (currentNewsIndex - 1 + newsData.length) % newsData.length;
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            currentNewsIndex = (currentNewsIndex - 1 + list.length) % list.length;
             displayCurrentNews();
         }
 
         function shareCurrentNews(btn = null) {
-            if (!newsData.length) return;
-            const item = newsData[currentNewsIndex];
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            const item = list[currentNewsIndex];
             shareOrCopy(item.title, `${item.title}\n\n${item.content}\n— Muslim Companion`, btn);
         }
 
         function openNewsModal() {
-            if (!newsData.length) return;
-            const item = newsData[currentNewsIndex];
-            document.getElementById('modal-news-badge').textContent = item.session || 'Wawasan & Hikmah Islam';
+            const list = getActiveNewsList();
+            if (!list.length) return;
+            const item = list[currentNewsIndex];
+            const isMalam = item.session === 'Hikmah Malam';
+            const mBadge = document.getElementById('modal-news-badge');
+            mBadge.textContent = item.session || currentNewsSession;
+            mBadge.className = `text-[11px] font-semibold px-3 py-1 rounded-full ${isMalam ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'}`;
             document.getElementById('modal-news-title').textContent = item.title || 'Hikmah Hari Ini';
             document.getElementById('modal-news-day').textContent = item.dayLabel || 'Hari Ini';
             document.getElementById('modal-news-content').textContent = item.content || '';
@@ -3129,13 +3235,19 @@
         }
 
         function generateDummyNews() {
-            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            const list = [];
-            days.forEach((day) => {
-                list.push({ dayLabel: `${day} • Sesi Pagi (07:00)`, session: 'Mutiara Pagi', title: `Awali Hari dengan Keberkahan (${day})`, content: 'Pagi hari adalah waktu di mana pintu-pintu rahmat dan rezeki dibuka. Mari senantiasa bersyukur dan memasang niat ikhlas dalam setiap aktivitas hari ini.' });
-                list.push({ dayLabel: `${day} • Sesi Malam (20:00)`, session: 'Hikmah Malam', title: `Merenung di Penghujung Hari (${day})`, content: 'Evaluasi diri (muhasabah) sebelum beristirahat akan membersihkan hati dari keluh kesah dan menyiapkan jiwa untuk ketenangan malam yang diberkahi.' });
-            });
-            return list;
+            const today = new Date().getDate();
+            return [
+                { day: today, slide: 1, dayLabel: `${today} • Pagi (1/5)`, session: 'Mutiara Pagi', title: 'Awali Hari dengan Keberkahan', content: 'Pagi hari adalah waktu di mana pintu-pintu rahmat dan rezeki dibuka. Mari bersyukur dan memasang niat ikhlas dalam setiap aktivitas.' },
+                { day: today, slide: 2, dayLabel: `${today} • Pagi (2/5)`, session: 'Mutiara Pagi', title: 'Bismillah Sebelum Melangkah', content: 'Satu kata sederhana di awal aktivitas mampu mengubah rutinitas biasa menjadi perjalanan penuh keberkahan.' },
+                { day: today, slide: 3, dayLabel: `${today} • Pagi (3/5)`, session: 'Mutiara Pagi', title: 'Fokus pada Kebaikan Hari Ini', content: 'Tidak perlu menjadi sempurna; cukup pilih satu kebaikan kecil dan jalani dengan sepenuh hati.' },
+                { day: today, slide: 4, dayLabel: `${today} • Pagi (4/5)`, session: 'Mutiara Pagi', title: 'Jaga Lisan, Tenangkan Hati', content: 'Ucapan yang lembut dan penuh doa akan membawa suasana teduh sepanjang hari.' },
+                { day: today, slide: 5, dayLabel: `${today} • Pagi (5/5)`, session: 'Mutiara Pagi', title: 'Ikhtiar & Tawakal', content: 'Lakukan bagian terbaikmu pagi ini, lalu serahkan hasil akhirnya kepada Allah dengan hati lapang.' },
+                { day: today, slide: 1, dayLabel: `${today} • Malam (1/5)`, session: 'Hikmah Malam', title: 'Tutup Hari dengan Syukur', content: 'Apa pun yang terjadi hari ini, semuanya berada dalam rahmat Allah. Ucapkan alhamdulillah sebelum tidur.' },
+                { day: today, slide: 2, dayLabel: `${today} • Malam (2/5)`, session: 'Hikmah Malam', title: 'Muhasabah Sebelum Istirahat', content: 'Renungkan satu hal yang bisa diperbaiki esok hari tanpa perlu menyalahkan diri berlebihan.' },
+                { day: today, slide: 3, dayLabel: `${today} • Malam (3/5)`, session: 'Hikmah Malam', title: 'Maafkan yang Sempat Melukai', content: 'Bersihkan hati dari amarah dan kekecewaan agar tidur malammu terasa lebih damai.' },
+                { day: today, slide: 4, dayLabel: `${today} • Malam (4/5)`, session: 'Hikmah Malam', title: 'Istighfar Penghapus Lelah', content: 'Sejenak beristighfar untuk membersihkan kekhilafan hari ini sebelum memasuki istirahat malam.' },
+                { day: today, slide: 5, dayLabel: `${today} • Malam (5/5)`, session: 'Hikmah Malam', title: 'Serahkan Urusan Esok', content: 'Tidurlah dengan tenang karena Allah tidak pernah tidur menjaga hamba-Nya.' }
+            ];
         }
 
         // ===== SCROLL REVEAL (1x), STICKY HEADER & BACK TO TOP =====

@@ -487,6 +487,30 @@
             transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
         }
 
+        /* ===== NEWS SLIDE: EXIT UP & TYPEWRITER ENTRANCE ===== */
+        #news-slide-body {
+            will-change: transform, opacity;
+        }
+        #news-slide-body.news-exit-up {
+            animation: newsSlideOutUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes newsSlideOutUp {
+            0% { opacity: 1; transform: translate3d(0, 0, 0); }
+            100% { opacity: 0; transform: translate3d(0, -28px, 0); }
+        }
+        .typewriter-cursor::after {
+            content: '|';
+            display: inline-block;
+            margin-left: 2px;
+            color: #10b981;
+            font-weight: 700;
+            animation: twBlink 0.72s step-end infinite;
+        }
+        @keyframes twBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .digit-char.exit-up,
@@ -2035,6 +2059,7 @@
             const trackerState = getPrayerTrackerState();
             if (trackerState.date !== getLocalDateKey(now)) renderPrayerTracker();
 
+            checkAutoNewsDateAndSession();
             checkPrayerAlert(`${h}:${m}`, getLocalDateKey(now));
         }
 
@@ -3072,10 +3097,82 @@
         }
 
         // ===== ROTASI NEWS.JSON (5 SLIDE PAGI + 5 SLIDE MALAM PER HARI) & MODAL =====
-        let currentNewsSession = (() => {
-            const h = new Date().getHours();
-            return (h >= 16 || h < 4) ? 'Hikmah Malam' : 'Mutiara Pagi';
-        })();
+        function getExpectedNewsSession(now = new Date()) {
+            const h = now.getHours();
+            return (h >= 19 || h < 4) ? 'Hikmah Malam' : 'Mutiara Pagi';
+        }
+        let currentNewsSession = getExpectedNewsSession();
+        let lastAutoNewsDate = new Date().getDate();
+        let lastAutoNewsSession = currentNewsSession;
+        let newsAutoSlideTimer = null;
+        let newsTypeTimer = null;
+        let newsExitTimer = null;
+        let newsAnimGen = 0;
+        let newsHasRenderedOnce = false;
+        let newsPaused = false;
+        const NEWS_READ_DELAY_MS = 10000;
+        const NEWS_EXIT_MS = 1100;
+        const NEWS_TYPE_TITLE_MS = 50;
+        const NEWS_TYPE_BODY_MS = 32;
+
+        function clearNewsAnimTimers() {
+            newsAnimGen += 1;
+            if (newsTypeTimer) { clearTimeout(newsTypeTimer); newsTypeTimer = null; }
+            if (newsExitTimer) { clearTimeout(newsExitTimer); newsExitTimer = null; }
+        }
+
+        function stopNewsAutoSlide() {
+            if (newsAutoSlideTimer) {
+                clearTimeout(newsAutoSlideTimer);
+                newsAutoSlideTimer = null;
+            }
+        }
+
+        function scheduleNextNewsSlide(delayMs = NEWS_READ_DELAY_MS) {
+            stopNewsAutoSlide();
+            newsAutoSlideTimer = setTimeout(() => {
+                if (newsPaused || document.hidden) {
+                    scheduleNextNewsSlide(1800);
+                    return;
+                }
+                const modal = document.getElementById('news-modal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    scheduleNextNewsSlide(1800);
+                    return;
+                }
+                const ibadahTab = document.getElementById('tab-ibadah');
+                if (ibadahTab && ibadahTab.classList.contains('hidden')) {
+                    scheduleNextNewsSlide(1800);
+                    return;
+                }
+                const list = getActiveNewsList();
+                if (list.length <= 1) return;
+                currentNewsIndex = (currentNewsIndex + 1) % list.length;
+                displayCurrentNews(true);
+            }, delayMs);
+        }
+
+        function startNewsAutoSlide() {
+            scheduleNextNewsSlide(NEWS_READ_DELAY_MS);
+        }
+
+        function restartNewsAutoSlide() {
+            // Timer dijadwalkan otomatis tepat setelah animasi ketik selesai
+        }
+
+        function checkAutoNewsDateAndSession() {
+            const now = new Date();
+            const d = now.getDate();
+            const expected = getExpectedNewsSession(now);
+            if (d !== lastAutoNewsDate || expected !== lastAutoNewsSession) {
+                lastAutoNewsDate = d;
+                lastAutoNewsSession = expected;
+                currentNewsSession = expected;
+                currentNewsIndex = 0;
+                updateNewsSessionTabs();
+                displayCurrentNews(true);
+            }
+        }
 
         function getActiveNewsList() {
             if (!newsData.length) return [];
@@ -3113,14 +3210,14 @@
             currentNewsSession = session === 'Hikmah Malam' ? 'Hikmah Malam' : 'Mutiara Pagi';
             currentNewsIndex = 0;
             updateNewsSessionTabs();
-            displayCurrentNews();
+            displayCurrentNews(true);
         }
 
         function goToNewsSlide(index) {
             const list = getActiveNewsList();
             if (!list.length) return;
             currentNewsIndex = ((index % list.length) + list.length) % list.length;
-            displayCurrentNews();
+            displayCurrentNews(true);
         }
 
         function initNewsSwipe() {
@@ -3133,12 +3230,18 @@
                 startX = e.touches[0].clientX;
                 startY = e.touches[0].clientY;
             }, { passive: true });
+            card.addEventListener('mouseenter', () => { newsPaused = true; });
+            card.addEventListener('mouseleave', () => { newsPaused = false; });
+            card.addEventListener('touchstart', () => { newsPaused = true; }, { passive: true });
             card.addEventListener('touchend', (e) => {
+                newsPaused = false;
                 const dx = e.changedTouches[0].clientX - startX;
                 const dy = e.changedTouches[0].clientY - startY;
                 if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
                     if (dx < 0) nextNews();
                     else prevNews();
+                } else {
+                    restartNewsAutoSlide();
                 }
             }, { passive: true });
         }
@@ -3163,18 +3266,73 @@
                 if (!newsData.length) newsData = generateDummyNews();
             }
             currentNewsIndex = 0;
-            displayCurrentNews();
+            displayCurrentNews(false);
         }
 
-        function displayCurrentNews() {
+        function runNewsTypewriter(titleText, bodyText, gen) {
+            const titleEl = document.getElementById('news-title');
+            const bodyEl = document.getElementById('news-content');
+            const wrapEl = document.getElementById('news-slide-body');
+            if (!titleEl || !bodyEl || !wrapEl) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            wrapEl.classList.remove('news-exit-up');
+            wrapEl.style.opacity = '1';
+            wrapEl.style.transform = 'translate3d(0, 0, 0)';
+
+            if (reduceMotion) {
+                titleEl.classList.remove('typewriter-cursor');
+                bodyEl.classList.remove('typewriter-cursor');
+                titleEl.textContent = titleText;
+                bodyEl.textContent = bodyText;
+                scheduleNextNewsSlide(NEWS_READ_DELAY_MS);
+                return;
+            }
+
+            titleEl.textContent = '';
+            bodyEl.textContent = '';
+            bodyEl.classList.remove('typewriter-cursor');
+            titleEl.classList.add('typewriter-cursor');
+
+            let ti = 0;
+            function typeTitle() {
+                if (gen !== newsAnimGen) return;
+                if (ti < titleText.length) {
+                    ti += 1;
+                    titleEl.textContent = titleText.slice(0, ti);
+                    newsTypeTimer = setTimeout(typeTitle, NEWS_TYPE_TITLE_MS);
+                } else {
+                    titleEl.classList.remove('typewriter-cursor');
+                    bodyEl.classList.add('typewriter-cursor');
+                    let bi = 0;
+                    function typeBody() {
+                        if (gen !== newsAnimGen) return;
+                        if (bi < bodyText.length) {
+                            bi += 1;
+                            bodyEl.textContent = bodyText.slice(0, bi);
+                            newsTypeTimer = setTimeout(typeBody, NEWS_TYPE_BODY_MS);
+                        } else {
+                            bodyEl.classList.remove('typewriter-cursor');
+                            scheduleNextNewsSlide(NEWS_READ_DELAY_MS);
+                        }
+                    }
+                    newsTypeTimer = setTimeout(typeBody, 180);
+                }
+            }
+            typeTitle();
+        }
+
+        function displayCurrentNews(animateExit = false) {
             const list = getActiveNewsList();
             if (!list.length) return;
             if (currentNewsIndex >= list.length) currentNewsIndex = 0;
             const item = list[currentNewsIndex];
             const isMalam = item.session === 'Hikmah Malam';
 
-            document.getElementById('news-title').textContent = item.title || 'Hikmah Hari Ini';
-            document.getElementById('news-content').textContent = item.content || '';
+            clearNewsAnimTimers();
+            stopNewsAutoSlide();
+            const gen = newsAnimGen;
+
             const badge = document.getElementById('news-badge');
             if (badge) badge.textContent = item.session || currentNewsSession;
             document.getElementById('news-day-indicator').textContent = item.dayLabel || 'Hari Ini';
@@ -3193,20 +3351,39 @@
                     return `<button onclick="goToNewsSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all duration-200 ${active ? `w-5 ${activeColor}` : 'w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400'}"></button>`;
                 }).join('');
             }
+
+            const titleText = item.title || 'Hikmah Hari Ini';
+            const bodyText = item.content || '';
+            const wrapEl = document.getElementById('news-slide-body');
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const shouldExit = animateExit && newsHasRenderedOnce && wrapEl && !reduceMotion;
+            newsHasRenderedOnce = true;
+
+            if (shouldExit) {
+                wrapEl.classList.remove('news-exit-up');
+                void wrapEl.offsetWidth;
+                wrapEl.classList.add('news-exit-up');
+                newsExitTimer = setTimeout(() => {
+                    if (gen !== newsAnimGen) return;
+                    runNewsTypewriter(titleText, bodyText, gen);
+                }, NEWS_EXIT_MS);
+            } else {
+                runNewsTypewriter(titleText, bodyText, gen);
+            }
         }
 
         function nextNews() {
             const list = getActiveNewsList();
             if (!list.length) return;
             currentNewsIndex = (currentNewsIndex + 1) % list.length;
-            displayCurrentNews();
+            displayCurrentNews(true);
         }
 
         function prevNews() {
             const list = getActiveNewsList();
             if (!list.length) return;
             currentNewsIndex = (currentNewsIndex - 1 + list.length) % list.length;
-            displayCurrentNews();
+            displayCurrentNews(true);
         }
 
         function shareCurrentNews(btn = null) {

@@ -236,41 +236,249 @@
 
         /* ===== HERO CLOCK BOX & MOSQUE SILHOUETTE ===== */
         .hero-clock-box {
-            background: linear-gradient(160deg, #059669 0%, #047857 42%, #0f766e 78%, #0e7490 100%);
-            border: 1px solid rgba(255, 255, 255, 0.30);
-            box-shadow: 0 18px 40px -14px rgba(5, 150, 105, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+            background: linear-gradient(160deg, #38bdf8 0%, #2563eb 45%, #3b82f6 78%, #4f46e5 100%);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow: 0 18px 40px -14px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
             transform-style: preserve-3d;
             transition: transform 0.25s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo);
         }
         .dark .hero-clock-box {
-            background: linear-gradient(160deg, #047857 0%, #0d7a60 40%, #0f5f75 78%, #1f3f63 100%);
-            border: 1px solid rgba(110, 231, 183, 0.44);
-            box-shadow: 0 18px 42px -14px rgba(8, 15, 28, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 44%, #1d4ed8 76%, #312e81 100%);
+            border: 1px solid rgba(191, 219, 254, 0.44);
+            box-shadow: 0 18px 42px -14px rgba(30, 58, 138, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
         .mosque-horizon-glow {
-            background: radial-gradient(ellipse 85% 65% at 50% 100%, rgba(167, 243, 208, 0.36) 0%, rgba(52, 211, 153, 0.14) 45%, transparent 75%);
+            background: radial-gradient(ellipse 85% 65% at 50% 100%, rgba(224, 242, 254, 0.46) 0%, rgba(125, 211, 252, 0.24) 45%, transparent 75%);
         }
         .dark .mosque-horizon-glow {
-            background: radial-gradient(ellipse 85% 68% at 50% 100%, rgba(110, 231, 183, 0.38) 0%, rgba(16, 185, 129, 0.20) 44%, transparent 76%);
+            background: radial-gradient(ellipse 85% 68% at 50% 100%, rgba(147, 197, 253, 0.40) 0%, rgba(96, 165, 250, 0.22) 44%, transparent 76%);
         }
         .mosque-silhouette {
-            opacity: 0.68;
+            opacity: 0.80;
         }
         .dark .mosque-silhouette {
-            opacity: 0.88;
+            opacity: 0.90;
         }
         .mosque-main-fill {
-            fill: #022c22;
-            stroke: rgba(209, 250, 229, 0.28);
-            stroke-width: 1;
+            fill: #1e3a8a;
+            stroke: rgba(224, 242, 254, 0.48);
+            stroke-width: 1.05;
             stroke-linejoin: round;
+            transition: fill 0.9s ease, stroke 0.9s ease;
         }
         .dark .mosque-main-fill {
-            fill: #021118;
-            stroke: rgba(110, 231, 183, 0.42);
-            stroke-width: 1.1;
+            fill: #0f2247;
+            stroke: rgba(191, 219, 254, 0.50);
+            stroke-width: 1.15;
             stroke-linejoin: round;
         }
+
+        /* ===== DYNAMIC SKY PHASES (AUTO BY CLOCK TIME) ===== */
+        .hero-clock-box,
+        .hero-clock-box .mosque-horizon-glow,
+        .hero-clock-box .mosque-silhouette,
+        .hero-clock-box .mosque-hills,
+        .hero-clock-box .mosque-arch-center,
+        .hero-clock-box .mosque-arch-side,
+        .hero-clock-box .mosque-arch-outer,
+        #sky-stars-layer,
+        #sky-sun-layer,
+        #sky-celestial-glow {
+            transition: background 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease, fill 0.9s ease, stroke 0.9s ease, opacity 0.9s ease;
+        }
+
+        /* 04:00 - 05:59 | Subuh / Fajar */
+        .hero-clock-box.sky-subuh,
+        .dark .hero-clock-box.sky-subuh {
+            background: linear-gradient(165deg, #312e81 0%, #4f46e5 44%, #a855f7 74%, #fdba74 100%);
+            border-color: rgba(254, 215, 170, 0.48);
+            box-shadow: 0 18px 42px -14px rgba(124, 58, 237, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        .hero-clock-box.sky-subuh .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-subuh .mosque-horizon-glow {
+            background: radial-gradient(ellipse 90% 70% at 50% 100%, rgba(254, 215, 170, 0.50) 0%, rgba(251, 146, 60, 0.22) 45%, transparent 76%);
+        }
+        .hero-clock-box.sky-subuh .mosque-silhouette,
+        .dark .hero-clock-box.sky-subuh .mosque-silhouette { opacity: 0.58; }
+        .hero-clock-box.sky-subuh .mosque-hills,
+        .dark .hero-clock-box.sky-subuh .mosque-hills { fill: rgba(254, 215, 170, 0.24); }
+        .hero-clock-box.sky-subuh .mosque-main-fill,
+        .dark .hero-clock-box.sky-subuh .mosque-main-fill {
+            fill: #312e81;
+            stroke: rgba(254, 215, 170, 0.50);
+        }
+        .hero-clock-box.sky-subuh .mosque-arch-center,
+        .dark .hero-clock-box.sky-subuh .mosque-arch-center { fill: #fed7aa; opacity: 0.72; }
+        .hero-clock-box.sky-subuh .mosque-arch-side,
+        .dark .hero-clock-box.sky-subuh .mosque-arch-side { fill: #fde68a; opacity: 0.62; }
+        .hero-clock-box.sky-subuh .mosque-arch-outer,
+        .dark .hero-clock-box.sky-subuh .mosque-arch-outer { fill: #e9d5ff; opacity: 0.48; }
+        .hero-clock-box.sky-subuh #sky-stars-layer { opacity: 0.55; }
+        .hero-clock-box.sky-subuh #sky-sun-layer { opacity: 0; }
+        .hero-clock-box.sky-subuh #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(221, 214, 254, 0.28) 0%, transparent 70%) !important;
+        }
+
+        /* 06:00 - 09:59 | Pagi (cerah & lembut) */
+        .hero-clock-box.sky-pagi,
+        .dark .hero-clock-box.sky-pagi {
+            background: linear-gradient(160deg, #0ea5e9 0%, #38bdf8 48%, #7dd3fc 82%, #fef08a 100%);
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 18px 40px -14px rgba(14, 165, 233, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        }
+        .hero-clock-box.sky-pagi .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-pagi .mosque-horizon-glow {
+            background: radial-gradient(ellipse 90% 68% at 50% 100%, rgba(254, 249, 195, 0.55) 0%, rgba(255, 255, 255, 0.28) 46%, transparent 76%);
+        }
+        .hero-clock-box.sky-pagi .mosque-silhouette,
+        .dark .hero-clock-box.sky-pagi .mosque-silhouette { opacity: 0.36; }
+        .hero-clock-box.sky-pagi .mosque-hills,
+        .dark .hero-clock-box.sky-pagi .mosque-hills { fill: rgba(255, 255, 255, 0.38); }
+        .hero-clock-box.sky-pagi .mosque-main-fill,
+        .dark .hero-clock-box.sky-pagi .mosque-main-fill {
+            fill: #0284c7;
+            stroke: rgba(255, 255, 255, 0.72);
+        }
+        .hero-clock-box.sky-pagi .mosque-arch-center,
+        .dark .hero-clock-box.sky-pagi .mosque-arch-center { fill: #fef9c3; opacity: 0.78; }
+        .hero-clock-box.sky-pagi .mosque-arch-side,
+        .dark .hero-clock-box.sky-pagi .mosque-arch-side { fill: #f0f9ff; opacity: 0.68; }
+        .hero-clock-box.sky-pagi .mosque-arch-outer,
+        .dark .hero-clock-box.sky-pagi .mosque-arch-outer { fill: #e0f2fe; opacity: 0.58; }
+        .hero-clock-box.sky-pagi #sky-stars-layer { opacity: 0; }
+        .hero-clock-box.sky-pagi #sky-sun-layer { opacity: 0.90; }
+        .hero-clock-box.sky-pagi #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(254, 249, 195, 0.34) 0%, transparent 70%) !important;
+        }
+
+        /* 10:00 - 14:59 | Siang (terang, segar, tanpa warna gelap/kusam) */
+        .hero-clock-box.sky-siang,
+        .dark .hero-clock-box.sky-siang {
+            background: linear-gradient(160deg, #0284c7 0%, #0ea5e9 46%, #38bdf8 82%, #60a5fa 100%);
+            border-color: rgba(255, 255, 255, 0.48);
+            box-shadow: 0 18px 40px -14px rgba(14, 165, 233, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+        .hero-clock-box.sky-siang .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-siang .mosque-horizon-glow {
+            background: radial-gradient(ellipse 90% 65% at 50% 100%, rgba(255, 255, 255, 0.42) 0%, rgba(186, 230, 253, 0.24) 46%, transparent 76%);
+        }
+        .hero-clock-box.sky-siang .mosque-silhouette,
+        .dark .hero-clock-box.sky-siang .mosque-silhouette { opacity: 0.38; }
+        .hero-clock-box.sky-siang .mosque-hills,
+        .dark .hero-clock-box.sky-siang .mosque-hills { fill: rgba(255, 255, 255, 0.32); }
+        .hero-clock-box.sky-siang .mosque-main-fill,
+        .dark .hero-clock-box.sky-siang .mosque-main-fill {
+            fill: #0369a1;
+            stroke: rgba(255, 255, 255, 0.65);
+        }
+        .hero-clock-box.sky-siang .mosque-arch-center,
+        .dark .hero-clock-box.sky-siang .mosque-arch-center { fill: #f0f9ff; opacity: 0.78; }
+        .hero-clock-box.sky-siang .mosque-arch-side,
+        .dark .hero-clock-box.sky-siang .mosque-arch-side { fill: #e0f2fe; opacity: 0.68; }
+        .hero-clock-box.sky-siang .mosque-arch-outer,
+        .dark .hero-clock-box.sky-siang .mosque-arch-outer { fill: #bae6fd; opacity: 0.56; }
+        .hero-clock-box.sky-siang #sky-stars-layer { opacity: 0; }
+        .hero-clock-box.sky-siang #sky-sun-layer { opacity: 0.92; }
+        .hero-clock-box.sky-siang #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(254, 249, 195, 0.24) 0%, transparent 70%) !important;
+        }
+
+        /* 15:00 - 17:29 | Sore (cerah keemasan) */
+        .hero-clock-box.sky-sore,
+        .dark .hero-clock-box.sky-sore {
+            background: linear-gradient(160deg, #2563eb 0%, #3b82f6 40%, #818cf8 70%, #fbbf24 100%);
+            border-color: rgba(254, 243, 199, 0.48);
+            box-shadow: 0 18px 40px -14px rgba(59, 130, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        }
+        .hero-clock-box.sky-sore .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-sore .mosque-horizon-glow {
+            background: radial-gradient(ellipse 90% 68% at 50% 100%, rgba(254, 240, 138, 0.48) 0%, rgba(251, 191, 36, 0.24) 45%, transparent 76%);
+        }
+        .hero-clock-box.sky-sore .mosque-silhouette,
+        .dark .hero-clock-box.sky-sore .mosque-silhouette { opacity: 0.48; }
+        .hero-clock-box.sky-sore .mosque-hills,
+        .dark .hero-clock-box.sky-sore .mosque-hills { fill: rgba(254, 240, 138, 0.26); }
+        .hero-clock-box.sky-sore .mosque-main-fill,
+        .dark .hero-clock-box.sky-sore .mosque-main-fill {
+            fill: #1e3a8a;
+            stroke: rgba(254, 243, 199, 0.52);
+        }
+        .hero-clock-box.sky-sore .mosque-arch-center,
+        .dark .hero-clock-box.sky-sore .mosque-arch-center { fill: #fef08a; opacity: 0.72; }
+        .hero-clock-box.sky-sore .mosque-arch-side,
+        .dark .hero-clock-box.sky-sore .mosque-arch-side { fill: #fef3c7; opacity: 0.60; }
+        .hero-clock-box.sky-sore .mosque-arch-outer,
+        .dark .hero-clock-box.sky-sore .mosque-arch-outer { fill: #e0e7ff; opacity: 0.48; }
+        .hero-clock-box.sky-sore #sky-stars-layer { opacity: 0; }
+        .hero-clock-box.sky-sore #sky-sun-layer { opacity: 0.80; }
+        .hero-clock-box.sky-sore #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.26) 0%, transparent 70%) !important;
+        }
+
+        /* 17:30 - 18:59 | Senja / Maghrib */
+        .hero-clock-box.sky-senja,
+        .dark .hero-clock-box.sky-senja {
+            background: linear-gradient(165deg, #3b0764 0%, #9d174d 38%, #e11d48 68%, #fb923c 100%);
+            border-color: rgba(253, 186, 116, 0.48);
+            box-shadow: 0 18px 42px -14px rgba(219, 39, 119, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .hero-clock-box.sky-senja .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-senja .mosque-horizon-glow {
+            background: radial-gradient(ellipse 90% 72% at 50% 100%, rgba(254, 215, 170, 0.50) 0%, rgba(249, 115, 22, 0.26) 45%, transparent 76%);
+        }
+        .hero-clock-box.sky-senja .mosque-silhouette,
+        .dark .hero-clock-box.sky-senja .mosque-silhouette { opacity: 0.62; }
+        .hero-clock-box.sky-senja .mosque-hills,
+        .dark .hero-clock-box.sky-senja .mosque-hills { fill: rgba(254, 215, 170, 0.22); }
+        .hero-clock-box.sky-senja .mosque-main-fill,
+        .dark .hero-clock-box.sky-senja .mosque-main-fill {
+            fill: #2e1065;
+            stroke: rgba(253, 186, 116, 0.52);
+        }
+        .hero-clock-box.sky-senja .mosque-arch-center,
+        .dark .hero-clock-box.sky-senja .mosque-arch-center { fill: #fde047; opacity: 0.78; }
+        .hero-clock-box.sky-senja .mosque-arch-side,
+        .dark .hero-clock-box.sky-senja .mosque-arch-side { fill: #fed7aa; opacity: 0.64; }
+        .hero-clock-box.sky-senja .mosque-arch-outer,
+        .dark .hero-clock-box.sky-senja .mosque-arch-outer { fill: #fbcfe8; opacity: 0.48; }
+        .hero-clock-box.sky-senja #sky-stars-layer { opacity: 0.45; }
+        .hero-clock-box.sky-senja #sky-sun-layer { opacity: 0; }
+        .hero-clock-box.sky-senja #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.24) 0%, transparent 70%) !important;
+        }
+
+        /* 19:00 - 03:59 | Malam */
+        .hero-clock-box.sky-malam,
+        .dark .hero-clock-box.sky-malam {
+            background: linear-gradient(160deg, #172554 0%, #1e3a8a 46%, #2563eb 78%, #312e81 100%);
+            border-color: rgba(191, 219, 254, 0.44);
+            box-shadow: 0 18px 42px -14px rgba(30, 58, 138, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .hero-clock-box.sky-malam .mosque-horizon-glow,
+        .dark .hero-clock-box.sky-malam .mosque-horizon-glow {
+            background: radial-gradient(ellipse 85% 68% at 50% 100%, rgba(147, 197, 253, 0.38) 0%, rgba(59, 130, 246, 0.20) 44%, transparent 76%);
+        }
+        .hero-clock-box.sky-malam .mosque-silhouette,
+        .dark .hero-clock-box.sky-malam .mosque-silhouette { opacity: 0.68; }
+        .hero-clock-box.sky-malam .mosque-hills,
+        .dark .hero-clock-box.sky-malam .mosque-hills { fill: rgba(191, 219, 254, 0.20); }
+        .hero-clock-box.sky-malam .mosque-main-fill,
+        .dark .hero-clock-box.sky-malam .mosque-main-fill {
+            fill: #0f172a;
+            stroke: rgba(191, 219, 254, 0.52);
+        }
+        .hero-clock-box.sky-malam .mosque-arch-center,
+        .dark .hero-clock-box.sky-malam .mosque-arch-center { fill: #fde047; opacity: 0.80; }
+        .hero-clock-box.sky-malam .mosque-arch-side,
+        .dark .hero-clock-box.sky-malam .mosque-arch-side { fill: #fde68a; opacity: 0.68; }
+        .hero-clock-box.sky-malam .mosque-arch-outer,
+        .dark .hero-clock-box.sky-malam .mosque-arch-outer { fill: #bfdbfe; opacity: 0.50; }
+        .hero-clock-box.sky-malam #sky-stars-layer { opacity: 0.92; }
+        .hero-clock-box.sky-malam #sky-sun-layer { opacity: 0; }
+        .hero-clock-box.sky-malam #sky-celestial-glow {
+            background: radial-gradient(circle, rgba(147, 197, 253, 0.24) 0%, transparent 70%) !important;
+        }
+
         .hero-clock-box.final-minute {
             border-color: rgba(252, 211, 77, 0.72) !important;
             box-shadow: 0 0 0 1px rgba(252, 211, 77, 0.35), 0 20px 46px -12px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(254, 243, 199, 0.28);
@@ -284,7 +492,7 @@
         .hero-clock-box.final-minute #next-prayer-countdown {
             background: rgba(254, 243, 199, 0.16);
             border-color: rgba(252, 211, 77, 0.4);
-            color: #d1fae5;
+            color: #fef3c7;
         }
 
         /* ===== MAGIC UI: BORDER BEAM & PROGRESS SHIMMER ===== */
@@ -429,8 +637,8 @@
             border: 1px solid rgba(255, 255, 255, 0.20);
         }
         .dark .seconds-pill {
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(52, 211, 153, 0.24);
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid rgba(147, 197, 253, 0.28);
         }
 
         /* Liquid Capsule Navbar (motiondivision/motion spring curve) */
@@ -628,20 +836,33 @@
             <!-- Baris Atas: Jam Utama -->
             <!-- BOKS JAM BESAR DENGAN ANIMASI ROLLING & SILUET MASJID -->
                 <section id="hero-clock-card" style="contain: layout paint;" class="hero-clock-box relative rounded-3xl overflow-hidden px-6 lg:px-8 pt-6 lg:pt-8 pb-7 lg:pb-9 text-white h-full flex flex-col justify-center">
-                    <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(110,231,183,0.18) 0%, transparent 70%);"></div>
-                    <div class="pointer-events-none absolute bottom-4 right-2 w-40 h-40 rounded-full" style="background: radial-gradient(circle, rgba(252,211,77,0.12) 0%, transparent 70%);"></div>
+                    <div id="sky-celestial-glow" class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(147,197,253,0.20) 0%, transparent 70%);"></div>
+                    <div class="pointer-events-none absolute bottom-4 right-2 w-40 h-40 rounded-full" style="background: radial-gradient(circle, rgba(252,211,77,0.14) 0%, transparent 70%);"></div>
 
-                    <!-- Stars & Crescent Moon SVG -->
-                    <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-28 opacity-80" viewBox="0 0 400 110" fill="none" aria-hidden="true">
+                    <!-- Sun Layer (tampil otomatis Pagi - Sore) -->
+                    <svg id="sky-sun-layer" class="pointer-events-none absolute inset-x-0 top-0 w-full h-28 opacity-0" viewBox="0 0 400 110" fill="none" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+                                <stop offset="45%" stop-color="#fde047" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="72" cy="52" r="28" fill="url(#sunGlowGrad)"/>
+                        <circle cx="72" cy="52" r="9" fill="#fef9c3" opacity="0.92"/>
+                    </svg>
+
+                    <!-- Stars & Crescent Moon SVG (tampil otomatis Subuh, Senja, Malam) -->
+                    <svg id="sky-stars-layer" class="pointer-events-none absolute inset-x-0 top-0 w-full h-28 opacity-80" viewBox="0 0 400 110" fill="none" aria-hidden="true">
                         <path d="M98 46a11 11 0 1 0 10 15 8.5 8.5 0 1 1-10-15z" fill="rgba(254, 243, 199, 0.78)"/>
                         <circle class="sky-star" style="--dur: 3.1s; --delay: 0.2s" cx="46" cy="24" r="1.4" fill="#fef3c7"/>
-                        <circle class="sky-star" style="--dur: 4.0s; --delay: 1.0s" cx="92" cy="18" r="1.0" fill="#d1fae5"/>
+                        <circle class="sky-star" style="--dur: 4.0s; --delay: 1.0s" cx="92" cy="18" r="1.0" fill="#e0f2fe"/>
                         <circle class="sky-star" style="--dur: 2.8s; --delay: 0.6s" cx="148" cy="30" r="1.2" fill="#fef3c7"/>
-                        <circle class="sky-star" style="--dur: 3.7s; --delay: 1.4s" cx="212" cy="14" r="1.5" fill="#ecfdf5"/>
+                        <circle class="sky-star" style="--dur: 3.7s; --delay: 1.4s" cx="212" cy="14" r="1.5" fill="#f0f9ff"/>
                         <circle class="sky-star" style="--dur: 4.3s; --delay: 0.4s" cx="268" cy="28" r="1.1" fill="#fef3c7"/>
-                        <circle class="sky-star" style="--dur: 3.4s; --delay: 1.8s" cx="304" cy="16" r="1.0" fill="#d1fae5"/>
+                        <circle class="sky-star" style="--dur: 3.4s; --delay: 1.8s" cx="304" cy="16" r="1.0" fill="#e0f2fe"/>
                         <circle class="sky-star" style="--dur: 2.9s; --delay: 0.9s" cx="372" cy="40" r="1.3" fill="#fef3c7"/>
-                        <circle class="sky-star" style="--dur: 3.8s; --delay: 1.2s" cx="24" cy="46" r="1.0" fill="#ecfdf5"/>
+                        <circle class="sky-star" style="--dur: 3.8s; --delay: 1.2s" cx="24" cy="46" r="1.0" fill="#f0f9ff"/>
                     </svg>
 
                     <!-- Soft Horizon Glow agar siluet masjid kontras di mode gelap & terang -->
@@ -649,7 +870,7 @@
 
                     <!-- Mosque Silhouette Background Layer -->
                     <svg class="mosque-silhouette pointer-events-none absolute inset-x-0 bottom-0 w-full h-40 lg:h-48" viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
-                        <path d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z" fill="rgba(209, 250, 229, 0.22)"/>
+                        <path class="mosque-hills" d="M0 140 V112 Q25 98 50 112 Q78 88 106 112 H314 Q342 88 370 112 Q395 98 420 112 V140 Z"/>
                         <path class="mosque-main-fill" d="M0 140 L0 118 L32 118 L32 96 L36 96 L36 52 L38 42 L40 34 L42 42 L44 52 L44 96 L48 96 L48 110 L62 110 Q78 90 94 110 L108 110 L108 98 L118 98 Q132 72 146 98 L156 98 L156 84 Q156 54 182 40 Q202 28 210 14 Q218 28 238 40 Q264 54 264 84 L264 98 L274 98 Q288 72 302 98 L312 98 L312 110 L326 110 Q342 90 358 110 L372 110 L372 96 L376 96 L376 52 L378 42 L380 34 L382 42 L384 52 L384 96 L388 96 L388 118 L420 118 L420 140 Z"/>
                         <circle class="mosque-main-fill" cx="40" cy="30" r="2.8"/>
                         <circle class="mosque-main-fill" cx="380" cy="30" r="2.8"/>
@@ -657,25 +878,25 @@
                         <circle cx="210" cy="4" r="2.8" fill="#fde68a" opacity="0.95"/>
                         <rect class="mosque-main-fill" x="33" y="64" width="14" height="3.2" rx="1"/>
                         <rect class="mosque-main-fill" x="373" y="64" width="14" height="3.2" rx="1"/>
-                        <path d="M196 140 V112 Q210 96 224 112 V140 Z" fill="#6ee7b7" opacity="0.42"/>
-                        <path d="M168 140 V118 Q176 108 184 118 V140 Z" fill="#fde68a" opacity="0.46"/>
-                        <path d="M236 140 V118 Q244 108 252 118 V140 Z" fill="#fde68a" opacity="0.46"/>
-                        <path d="M126 140 V120 Q132 112 138 120 V140 Z" fill="#6ee7b7" opacity="0.34"/>
-                        <path d="M282 140 V120 Q288 112 294 120 V140 Z" fill="#6ee7b7" opacity="0.34"/>
+                        <path class="mosque-arch-center" d="M196 140 V112 Q210 96 224 112 V140 Z"/>
+                        <path class="mosque-arch-side" d="M168 140 V118 Q176 108 184 118 V140 Z"/>
+                        <path class="mosque-arch-side" d="M236 140 V118 Q244 108 252 118 V140 Z"/>
+                        <path class="mosque-arch-outer" d="M126 140 V120 Q132 112 138 120 V140 Z"/>
+                        <path class="mosque-arch-outer" d="M282 140 V120 Q288 112 294 120 V140 Z"/>
                     </svg>
 
                     <!-- Content Foreground -->
                     <div class="relative z-10 flex flex-col items-center text-center">
                         <div class="w-full flex items-center justify-between gap-2 mb-3 lg:mb-5">
-                            <span id="next-prayer-label" class="text-[11px] lg:text-xs font-semibold tracking-wide text-emerald-100/95 truncate">Menghitung waktu shalat...</span>
-                            <span id="next-prayer-countdown" class="text-[11px] lg:text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-white/15 border border-white/15 text-amber-200 shrink-0">--:--:--</span>
+                            <span id="next-prayer-label" class="text-[11px] lg:text-xs font-semibold tracking-wide text-sky-100/95 truncate">Menghitung waktu shalat...</span>
+                            <span id="next-prayer-countdown" class="text-[11px] lg:text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-900/20 backdrop-blur-sm border border-white/25 text-white shrink-0">--:--:--</span>
                         </div>
 
                         <div id="hero-clock" aria-label="Jam saat ini" class="flex items-center justify-center gap-1 py-2 lg:py-3 select-none">
                             <div class="flex items-center font-extrabold tracking-tight leading-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.3)]" style="font-size: clamp(2.55rem, 11vw, 4.5rem);">
                                 <span class="digit-slot" id="clk-h1"><span class="digit-char">0</span></span>
                                 <span class="digit-slot" id="clk-h2"><span class="digit-char">0</span></span>
-                                <span class="clock-colon mx-0.5 text-emerald-200/90">:</span>
+                                <span class="clock-colon mx-0.5 text-sky-200/90">:</span>
                                 <span class="digit-slot" id="clk-m1"><span class="digit-char">0</span></span>
                                 <span class="digit-slot" id="clk-m2"><span class="digit-char">0</span></span>
                             </div>
@@ -685,7 +906,7 @@
                             </div>
                         </div>
 
-                        <p id="hero-timezone-label" class="text-[10px] lg:text-[11px] font-medium tracking-[0.18em] uppercase text-emerald-100/75 mt-1 lg:mt-2">Waktu Lokal</p>
+                        <p id="hero-timezone-label" class="text-[10px] lg:text-[11px] font-medium tracking-[0.18em] uppercase text-sky-100/75 mt-1 lg:mt-2">Waktu Lokal</p>
                     </div>
                 </section>
 
@@ -1885,17 +2106,52 @@
             }
         }
 
-        function updateTimezoneLabel() {
+        const SKY_PHASES = [
+            { cls: 'sky-subuh', label: 'Fajar' },
+            { cls: 'sky-pagi',  label: 'Pagi' },
+            { cls: 'sky-siang', label: 'Siang' },
+            { cls: 'sky-sore',  label: 'Sore' },
+            { cls: 'sky-senja', label: 'Senja' },
+            { cls: 'sky-malam', label: 'Malam' }
+        ];
+        let activeSkyPhaseClass = '';
+
+        function getSkyPhase(now = new Date()) {
+            const totalMin = now.getHours() * 60 + now.getMinutes();
+            if (totalMin >= 240 && totalMin < 360)  return { cls: 'sky-subuh', label: 'Fajar' }; // 04:00 - 05:59
+            if (totalMin >= 360 && totalMin < 600)  return { cls: 'sky-pagi',  label: 'Pagi' };  // 06:00 - 09:59
+            if (totalMin >= 600 && totalMin < 900)  return { cls: 'sky-siang', label: 'Siang' }; // 10:00 - 14:59
+            if (totalMin >= 900 && totalMin < 1050) return { cls: 'sky-sore',  label: 'Sore' };  // 15:00 - 17:29
+            if (totalMin >= 1050 && totalMin < 1140) return { cls: 'sky-senja', label: 'Senja' }; // 17:30 - 18:59
+            return { cls: 'sky-malam', label: 'Malam' };                                          // 19:00 - 03:59
+        }
+
+        function applySkyThemeByTime(now = new Date()) {
+            const heroCard = document.getElementById('hero-clock-card');
+            if (!heroCard) return;
+            const phase = getSkyPhase(now);
+            if (phase.cls !== activeSkyPhaseClass) {
+                SKY_PHASES.forEach(p => heroCard.classList.remove(p.cls));
+                heroCard.classList.add(phase.cls);
+                activeSkyPhaseClass = phase.cls;
+                updateTimezoneLabel(now);
+            }
+        }
+
+        function updateTimezoneLabel(now = new Date()) {
             const el = document.getElementById('hero-timezone-label');
             if (!el) return;
-            const offsetMin = -new Date().getTimezoneOffset();
-            if (offsetMin === 420) el.textContent = 'WIB • UTC+7';
-            else if (offsetMin === 480) el.textContent = 'WITA • UTC+8';
-            else if (offsetMin === 540) el.textContent = 'WIT • UTC+9';
+            const phase = getSkyPhase(now);
+            const offsetMin = -now.getTimezoneOffset();
+            let tz = '';
+            if (offsetMin === 420) tz = 'WIB • UTC+7';
+            else if (offsetMin === 480) tz = 'WITA • UTC+8';
+            else if (offsetMin === 540) tz = 'WIT • UTC+9';
             else {
                 const sign = offsetMin >= 0 ? '+' : '-';
-                el.textContent = `Waktu Lokal • UTC${sign}${Math.floor(Math.abs(offsetMin) / 60)}`;
+                tz = `Waktu Lokal • UTC${sign}${Math.floor(Math.abs(offsetMin) / 60)}`;
             }
+            el.textContent = `${phase.label} • ${tz}`;
         }
 
         // ===== PELACAK SHALAT WAJIB HARIAN (5 WAKTU + CHECK DRAW) =====
@@ -2103,6 +2359,7 @@
         let wasFinalMinute = false;
         function updateClockAndCountdown(animate = true) {
             const now = new Date();
+            applySkyThemeByTime(now);
             const h = String(now.getHours()).padStart(2, '0');
             const m = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
@@ -2138,7 +2395,7 @@
                 if (secPill) secPill.classList.remove('hidden');
                 labelEl.textContent = `Menuju ${next.name} (${next.time})`;
                 pillEl.textContent = next.countdown;
-                if (wasFinalMinute) updateTimezoneLabel();
+                if (wasFinalMinute) updateTimezoneLabel(now);
             }
             wasFinalMinute = isFinalMinute;
 
